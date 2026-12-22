@@ -1,0 +1,2072 @@
+/* Agent Workspace — the "Hex" direction with the "Islands" theme after IntelliJ Islands Dark (DESIGN.md). Components
+   use only the var(--aw-…) tokens. */
+
+/* --- fonts (local, no CDN) ------------------------------------------------------------------------------------- */
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;
+  src:url("/assets/fonts/IBMPlexSans-400-LatinExt.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;
+  src:url("/assets/fonts/IBMPlexSans-400-Latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:500;font-display:swap;
+  src:url("/assets/fonts/IBMPlexSans-500-LatinExt.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:500;font-display:swap;
+  src:url("/assets/fonts/IBMPlexSans-500-Latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:600;font-display:swap;
+  src:url("/assets/fonts/IBMPlexSans-600-LatinExt.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:600;font-display:swap;
+  src:url("/assets/fonts/IBMPlexSans-600-Latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;
+  src:url("/assets/fonts/IBMPlexMono-400-LatinExt.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;
+  src:url("/assets/fonts/IBMPlexMono-400-Latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;
+  src:url("/assets/fonts/IBMPlexMono-500-LatinExt.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;
+  src:url("/assets/fonts/IBMPlexMono-500-Latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Islands theme (§2.11): Inter (variable, one file for all weights) and JetBrains Mono — the browser loads them only
+   when the theme uses them */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;
+  src:url("/assets/fonts/Inter-LatinExt.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;
+  src:url("/assets/fonts/Inter-Latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;
+  src:url("/assets/fonts/JetBrainsMono-400-LatinExt.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;
+  src:url("/assets/fonts/JetBrainsMono-400-Latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;
+  src:url("/assets/fonts/JetBrainsMono-500-LatinExt.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;
+  src:url("/assets/fonts/JetBrainsMono-500-Latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* --- tokens: light (DESIGN.md §2). Hex colours are allowed ONLY in token blocks (`:root`, `body.body--dark`,
+   `body.aw-theme-*`). ---- */
+:root{
+  --aw-ui:"IBM Plex Sans","Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+  --aw-mono:"IBM Plex Mono","Cascadia Mono",Consolas,monospace;
+  /* surfaces, borders, text (§2.1) */
+  --aw-ink:#f3efee;--aw-surf:#fffcfc;--aw-code:#fffcfc;--aw-base:#fffcfc;--aw-term-bg:#fbf8f7;--aw-raise:#ffffff;
+  --aw-raise-ink:#e7e2e3;
+  --aw-line:#dbd7da;--aw-line-soft:#ecebee;--aw-line-dash:#d6d1d5;--aw-line-strong:#89828d;
+  --aw-text:#01011b;--aw-text-2:#43394c;--aw-mute:#5c6278;--aw-gutter:#646d84;
+  --aw-active-line:#f5f1f2;--aw-scrim:rgba(49,38,59,.28);--aw-shadow:0 12px 28px -10px rgba(49,38,59,.25);--aw-shadow-btn:0 1px 2px rgba(49,38,59,.06);
+  /* accent (§2.2): plum, no colour accent */
+  --aw-acc:#31263b;--aw-acc-text:#31263b;--aw-acc-btn:#31263b;--aw-acc-btn-hover:#43394c;
+  --aw-acc-btn-active:#1f1726;
+  --aw-acc-tint:#efebed;--aw-acc-ring:#a8a2ab;--aw-acc-halo:rgba(49,38,59,.14);--aw-on-acc:#fffcfc;
+  --aw-sel-quiet:#f3eff0;--aw-sel-quiet-bd:#e2dee1;--aw-tab-hover:#f5f1f2;
+  /* semantic colours (§2.3) */
+  --aw-ok:#2a7047;--aw-warn:#8d5a00;--aw-danger:#a3343d;--aw-info:#3b5ba5;
+  --aw-modified:#3b5ba5;--aw-renamed:#3b5ba5;--aw-untracked:#a1462e;
+  /* × button of the own title bar: the Windows 11 close red, the same in all themes */
+  --aw-win-close:#c42b1c;--aw-win-close-down:#a8271b;--aw-win-close-on:#ffffff;
+  /* HTML page preview: the default browser canvas (white) in all themes — a page without a background looks as in a
+   browser */
+  --aw-page:#ffffff;
+  --aw-cur-bg:#dcefe0;--aw-cur-ln:#2f7d4f;--aw-inc-bg:#f8ecc9;--aw-inc-ln:#a8801e;
+  --aw-unres-bg:#f8e6cf;--aw-unres-ln:#b5650a;--aw-done-bg:#e3f1e5;--aw-done-ln:#1f6f3c;
+  --aw-add-bg:#dff1e3;--aw-del-bg:#f8e1de;
+  --aw-mg-conf-bg:#f6e0e0;--aw-mg-conf-ln:#c2555a;--aw-mg-mod-bg:#e4e8f5;--aw-mg-mod-ln:#6f86c9;
+  --aw-mg-add-bg:#e0efe4;--aw-mg-add-ln:#569a6c;--aw-mg-del-bg:#eeebec;--aw-mg-del-ln:#8f8a92;
+  --aw-mg-sel:rgba(194,85,90,.13);
+  --aw-guide:#e2dee1;
+  --aw-lane-0:#3b5ba5;--aw-lane-1:#2f7d4f;--aw-lane-2:#b5650a;--aw-lane-3:#1f7a84;--aw-lane-4:#b0423a;
+  --aw-lane-5:#6f7d0a;--aw-lane-6:#8a6a60;--aw-lane-7:#a8356a;
+  /* commit and branch labels (icons, after JetBrains Log): current/HEAD, local, remote, tag */
+  --aw-ref-head:#9a6c00;--aw-ref-local:#2f7d4f;--aw-ref-remote:#1f7a84;--aw-ref-tag:#8a6a60;
+  --aw-tag-wait-bg:#f8e6cf;--aw-tag-wait-bd:#dcae74;--aw-tag-ready-bg:#e4e8f5;--aw-tag-ready-bd:#9eabd6;
+  --aw-tag-done-bg:#e3f1e5;--aw-tag-done-bd:#8fc3a0;
+  --aw-stripe:rgba(49,38,59,.06);
+  /* syntax (§2.4) */
+  --aw-syn-k:#3b4f9a;--aw-syn-s:#2f6f3f;--aw-syn-n:#3b5ba5;--aw-syn-c:#6a738b;--aw-syn-b:#1f6673;
+  /* syntax colours of the editor (assets/syntax.js), Chat and diffs (.aw-hl-*): vscodeLight, a little darker
+     where needed for ≥ 4.5 : 1 on code, active line and diff lines of every light theme (§2.4) */
+  --aw-cm-k:#0000ff;--aw-cm-kc:#a900d3;--aw-cm-a:#0000ff;--aw-cm-n:#08744c;--aw-cm-s:#a31515;--aw-cm-c:#007700;
+  --aw-cm-m:#007700;--aw-cm-t:#216e85;--aw-cm-cls:#216e85;--aw-cm-tag:#216e85;--aw-cm-f:#795e26;--aw-cm-v:#0068b3;
+  --aw-cm-p:#0068b3;--aw-cm-o:#383a42;--aw-cm-h:#0068b3;
+  /* scrollbars (§2.10) */
+  --aw-sb-size:10px;--aw-sb-track:transparent;--aw-sb-thumb:#d6d1d5;--aw-sb-thumb-hover:#89828d;
+  /* Quasar (§2.5) — `theme.apply_theme` links them with `ui.colors(...)` */
+  --aw-q-dark:#1f1926;--aw-q-dark-page:#17121c;
+  /* typography (§2.7) */
+  --aw-fs-title:18px;--aw-fs-head:14px;--aw-fs:13px;--aw-lh:18px;--aw-fs-tag:12px;--aw-fs-code:14px;--aw-fs-term:14px;
+  --aw-code-fs:var(--aw-fs-code);
+  /* spacing, radii, sizes (§2.8) */
+  --aw-s1:4px;--aw-s2:6px;--aw-s3:8px;--aw-s4:12px;--aw-s5:16px;--aw-s6:24px;
+  --aw-r-sm:3px;--aw-r:6px;--aw-r-btn:7px;--aw-r-top:9px;--aw-r-lg:6px;--aw-r-island:6px;--aw-gap:4px;
+  --aw-h-top:40px;--aw-h-head:32px;--aw-h-status:24px;--aw-w-rail:44px;--aw-rail-btn:32px;
+  --aw-row-h:24px;--aw-ctl-h:26px;--aw-btn-h:28px;--aw-ctl-h-lg:30px;--aw-pad-x:8px;
+  --aw-ic:16px;--aw-ic-rail:18px;--aw-ic-empty:22px;
+  --aw-t:100ms ease-out;
+}
+/* --- tokens: dark ---------------------------------------------------------------------------------------------- */
+body.body--dark{
+  --aw-ink:#17121c;--aw-surf:#1f1926;--aw-code:#1f1926;--aw-base:#1f1926;--aw-term-bg:#1a1520;--aw-raise:#2a2233;
+  --aw-raise-ink:#382f43;
+  --aw-line:#3a3142;--aw-line-soft:#2e2636;--aw-line-dash:#40364a;--aw-line-strong:#8f8599;
+  --aw-text:#f3eef0;--aw-text-2:#c9c1cf;--aw-mute:#a39bab;--aw-gutter:#8f8799;
+  --aw-active-line:#241d2b;--aw-scrim:rgba(0,0,0,.55);--aw-shadow:0 12px 28px -10px rgba(0,0,0,.6);--aw-shadow-btn:0 1px 2px rgba(0,0,0,.3);
+  --aw-acc:#ece6ee;--aw-acc-text:#ece6ee;--aw-acc-btn:#ece6ee;--aw-acc-btn-hover:#f8f4f9;
+  --aw-acc-btn-active:#d5cdd9;
+  --aw-acc-tint:#2f2738;--aw-acc-ring:#7d7386;--aw-acc-halo:rgba(236,230,238,.16);--aw-on-acc:#1f1926;
+  --aw-sel-quiet:#2a2233;--aw-sel-quiet-bd:#40364a;--aw-tab-hover:#261f2e;
+  --aw-ok:#6db083;--aw-warn:#d59637;--aw-danger:#f08a8e;--aw-info:#8fa8e0;
+  --aw-modified:#8fa8e0;--aw-renamed:#8fa8e0;--aw-untracked:#e8957f;
+  --aw-cur-bg:#17331f;--aw-cur-ln:#3f8f5c;--aw-inc-bg:#3a2e12;--aw-inc-ln:#b98a1e;
+  --aw-unres-bg:#3a2714;--aw-unres-ln:#e39a4a;--aw-done-bg:#182f20;--aw-done-ln:#5fc98a;
+  --aw-add-bg:#182f20;--aw-del-bg:#3c1d22;
+  --aw-mg-conf-bg:#47272c;--aw-mg-conf-ln:#c45a58;--aw-mg-mod-bg:#262c47;--aw-mg-mod-ln:#6f86c9;
+  --aw-mg-add-bg:#21372a;--aw-mg-add-ln:#5a9e6f;--aw-mg-del-bg:#322b39;--aw-mg-del-ln:#7d7386;
+  --aw-mg-sel:rgba(196,90,88,.18);
+  --aw-guide:#3a3142;
+  --aw-lane-0:#8fa8e0;--aw-lane-1:#6db083;--aw-lane-2:#e39a4a;--aw-lane-3:#5fc4cf;--aw-lane-4:#f08a8e;
+  --aw-lane-5:#b9c24a;--aw-lane-6:#bcaaa4;--aw-lane-7:#e592b3;
+  --aw-ref-head:#e0b55a;--aw-ref-local:#6db083;--aw-ref-remote:#5fc4cf;--aw-ref-tag:#bcaaa4;
+  --aw-tag-wait-bg:#3a2714;--aw-tag-wait-bd:#6b4520;--aw-tag-ready-bg:#262c47;--aw-tag-ready-bd:#44508a;
+  --aw-tag-done-bg:#182f20;--aw-tag-done-bd:#2a5a3a;
+  --aw-stripe:rgba(255,255,255,.06);
+  --aw-syn-k:#d39a7c;--aw-syn-s:#7fb58a;--aw-syn-n:#5fc4cf;--aw-syn-c:#8f8799;--aw-syn-b:#8fa8e0;
+  /* syntax colours: darcula, a little lighter where needed for ≥ 4.5 : 1 in every dark theme (§2.4) */
+  --aw-cm-k:#d08241;--aw-cm-kc:#d08241;--aw-cm-a:#bd93f9;--aw-cm-n:#bd93f9;--aw-cm-s:#7e9e6b;--aw-cm-c:#63a452;
+  --aw-cm-m:#a9b7c6;--aw-cm-t:#ffb86c;--aw-cm-cls:#a9b7c6;--aw-cm-tag:#ff79c6;--aw-cm-f:#a9b7c6;--aw-cm-v:#a9b7c6;
+  --aw-cm-p:#ffc66d;--aw-cm-o:#a9b7c6;--aw-cm-h:#f8f8f2;
+  --aw-sb-thumb:#4a4054;--aw-sb-thumb-hover:#8f8599;
+  --aw-q-dark:#1f1926;--aw-q-dark-page:#17121c;
+}
+/* "comfortable" density: sizes only, never colours */
+body.aw-comfortable{--aw-fs:14px;--aw-lh:20px;--aw-h-top:44px;--aw-h-head:36px;--aw-h-status:28px;--aw-w-rail:48px;
+  --aw-rail-btn:36px;--aw-row-h:28px;--aw-ctl-h:30px;--aw-btn-h:32px;--aw-ctl-h-lg:34px;--aw-pad-x:12px;--aw-r-island:8px;--aw-gap:6px}
+
+/* --- window background and base (level 0; no gradients, glows or glass) ---------------------------------------- */
+html,body{height:100%}
+body{margin:0;font-family:var(--aw-ui);font-size:var(--aw-fs);line-height:var(--aw-lh);color:var(--aw-text);
+  background:var(--aw-ink);color-scheme:light}
+body.body--dark{color-scheme:dark}
+/* --- extra themes (§2.11): the class `aw-theme-<key>` on <body> overrides only the tokens that differ from the base
+   light (`:root`) or dark (`body.body--dark`). The palettes derive from the base ones and are checked against the
+   same contrast thresholds (tests/test_style.py). Hex colours are allowed in these blocks too. ---- */
+body.aw-theme-graphite{
+  --aw-ink:#1e1f21;--aw-surf:#27282a;--aw-code:#27282a;--aw-base:#27282a;--aw-term-bg:#222325;--aw-raise:#313336;
+  --aw-raise-ink:#3f4145;--aw-line:#3f4145;--aw-line-soft:#343639;--aw-line-dash:#46484c;--aw-line-strong:#8a8d94;
+  --aw-text:#f0f0f1;--aw-text-2:#c6c7ca;--aw-mute:#aeb1b6;--aw-gutter:#90939a;--aw-active-line:#2b2c2f;
+  --aw-acc:#e9eaeb;--aw-acc-text:#e9eaeb;--aw-acc-btn:#e9eaeb;--aw-acc-btn-hover:#f6f6f7;
+  --aw-acc-btn-active:#d1d2d5;--aw-acc-tint:#36383b;--aw-acc-ring:#777b82;--aw-on-acc:#27282a;
+  --aw-sel-quiet:#313336;--aw-sel-quiet-bd:#46484c;--aw-tab-hover:#2d2f32;--aw-ok:#82bc95;--aw-warn:#dda657;
+  --aw-danger:#f29ca0;--aw-info:#97aee2;--aw-modified:#97aee2;--aw-renamed:#97aee2;--aw-untracked:#ea9c88;
+  --aw-mg-del-bg:#383a3e;--aw-mg-del-ln:#777b82;--aw-guide:#3f4145;--aw-syn-c:#90939a;--aw-sb-thumb:#4f5257;
+  --aw-sb-thumb-hover:#8a8d94;--aw-q-dark:#27282a;--aw-q-dark-page:#1e1f21;
+}
+body.aw-theme-midnight{
+  --aw-ink:#0c1019;--aw-surf:#111623;--aw-code:#111623;--aw-base:#111623;--aw-term-bg:#0e131d;--aw-raise:#171e2f;
+  --aw-raise-ink:#293143;--aw-line:#2a3144;--aw-line-soft:#192133;--aw-line-dash:#2e374b;--aw-line-strong:#7687a8;
+  --aw-text:#edeff4;--aw-text-2:#bcc4d4;--aw-mute:#8f9cb7;--aw-gutter:#7888a8;--aw-active-line:#131a28;
+  --aw-acc:#e5e8ef;--aw-acc-text:#e5e8ef;--aw-acc-btn:#e5e8ef;--aw-acc-btn-hover:#f5f6f8;
+  --aw-acc-btn-active:#c9d0dd;--aw-acc-tint:#1a2234;--aw-acc-ring:#617398;--aw-on-acc:#111623;
+  --aw-sel-quiet:#171e2f;--aw-sel-quiet-bd:#2e374b;--aw-tab-hover:#151b2a;--aw-mg-del-bg:#1b2337;
+  --aw-mg-del-ln:#617398;--aw-guide:#2a3144;--aw-syn-c:#7888a8;--aw-sb-thumb:#354057;--aw-sb-thumb-hover:#7687a8;
+  --aw-q-dark:#111623;--aw-q-dark-page:#0c1019;
+}
+body.aw-theme-contrast{
+  --aw-ink:#090909;--aw-surf:#0c0c0c;--aw-code:#0c0c0c;--aw-base:#0c0c0c;--aw-term-bg:#0a0a0a;--aw-raise:#101010;
+  --aw-raise-ink:#5a5a5a;--aw-line:#5b5b5b;--aw-line-soft:#111111;--aw-line-dash:#616161;--aw-line-strong:#aeaeae;
+  --aw-text:#ffffff;--aw-text-2:#e7e7e7;--aw-mute:#d6d6d6;--aw-gutter:#afafaf;--aw-active-line:#0e0e0e;
+  --aw-acc:#ffffff;--aw-acc-text:#ffffff;--aw-acc-btn:#ffffff;--aw-acc-btn-hover:#ffffff;
+  --aw-acc-btn-active:#f2f2f2;--aw-acc-tint:#121212;--aw-acc-ring:#9b9b9b;--aw-on-acc:#0c0c0c;
+  --aw-sel-quiet:#101010;--aw-sel-quiet-bd:#616161;--aw-tab-hover:#0f0f0f;--aw-ok:#badbc5;--aw-warn:#efd1a7;
+  --aw-danger:#f7c9cc;--aw-info:#cfd8f0;--aw-modified:#cfd8f0;--aw-renamed:#cfd8f0;--aw-untracked:#f5cfc7;
+  --aw-mg-del-bg:#131313;--aw-mg-del-ln:#9b9b9b;--aw-guide:#5b5b5b;--aw-syn-c:#afafaf;--aw-sb-thumb:#6b6b6b;
+  --aw-sb-thumb-hover:#aeaeae;--aw-q-dark:#0c0c0c;--aw-q-dark-page:#090909;
+}
+body.aw-theme-sand{
+  --aw-ink:#f1ebde;--aw-surf:#f9f6f0;--aw-code:#f9f6f0;--aw-base:#f9f6f0;--aw-term-bg:#f6f2ea;--aw-raise:#faf7f2;
+  --aw-raise-ink:#eae1cd;--aw-line:#e4d7bc;--aw-line-soft:#efe7d8;--aw-line-dash:#e1d2b5;--aw-line-strong:#8f816c;
+  --aw-text:#110e0b;--aw-text-2:#514234;--aw-mute:#755e4b;--aw-gutter:#746a59;--aw-active-line:#f3ede1;
+  --aw-acc:#3b3026;--aw-acc-text:#3b3026;--aw-acc-btn:#3b3026;--aw-acc-btn-hover:#514234;
+  --aw-acc-btn-active:#251e18;--aw-acc-tint:#efe8d9;--aw-acc-ring:#afa494;--aw-on-acc:#f9f6f0;
+  --aw-sel-quiet:#f2ebde;--aw-sel-quiet-bd:#e8ddc6;--aw-tab-hover:#f3ede1;--aw-warn:#835300;--aw-mg-del-bg:#efe7d8;
+  --aw-mg-del-ln:#998c78;--aw-guide:#e8ddc6;--aw-syn-c:#746a59;--aw-sb-thumb:#e1d2b5;--aw-sb-thumb-hover:#8f816c;
+}
+/* Islands (after IntelliJ Islands Dark; values measured on an IntelliJ screenshot): frame lighter than the islands,
+   text not pure white, blue selection and active tab (tint + ring), Inter, rounder islands. The only theme with a
+   colour accent; the shape the tokens do not carry is in the section "Islands theme — shape" at the end. */
+body.aw-theme-islands{
+  --aw-ui:"Inter","Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+  --aw-ink:#26282c;--aw-surf:#191a1c;--aw-code:#1e1f22;--aw-base:#191a1c;--aw-term-bg:#191a1c;--aw-raise:#2b2d30;
+  --aw-raise-ink:#393b40;--aw-line:#43454a;--aw-line-soft:#222326;--aw-line-dash:#393b40;--aw-line-strong:#7a7e85;
+  --aw-text:#d1d3d9;--aw-text-2:#b4b8bf;--aw-mute:#a2a6ad;--aw-gutter:#8d9097;--aw-active-line:#26282e;
+  --aw-acc:#ced0d6;--aw-acc-text:#7aa7fa;--aw-acc-btn:#2f6ae0;--aw-acc-btn-hover:#2a62d2;
+  --aw-acc-btn-active:#2557bd;--aw-acc-tint:#233558;--aw-acc-ring:#2e4d89;--aw-acc-halo:rgba(53,116,240,.3);
+  --aw-on-acc:#ffffff;--aw-sel-quiet:#33353b;--aw-sel-quiet-bd:#43454a;--aw-tab-hover:#2b2d30;
+  --aw-ok:#82bc95;--aw-warn:#dda657;--aw-danger:#f29ca0;--aw-info:#97aee2;--aw-modified:#8fb0f5;
+  --aw-renamed:#8fb0f5;--aw-untracked:#ea9c88;--aw-mg-del-bg:#2b2d30;--aw-mg-del-ln:#6f737a;--aw-guide:#2b2d30;
+  --aw-syn-c:#868a91;--aw-sb-thumb:#3c3f44;--aw-sb-thumb-hover:#7a7e85;--aw-q-dark:#191a1c;--aw-q-dark-page:#26282c;
+  /* file icons by kind (documents blue as in IntelliJ), border of a plain button */
+  --aw-ft-doc:#548af7;--aw-btn-bd:#5a5d63;
+  /* default editor text (IntelliJ); the CodeMirror darcula theme has almost white #f8f8f2 */
+  --aw-code-text:#bcbec4;
+  --aw-r-lg:8px;--aw-r-island:10px;--aw-gap:5px;
+}
+body.aw-theme-islands.aw-comfortable{--aw-r-island:12px;--aw-gap:6px}
+.q-layout,.q-page,.nicegui-content{background:transparent}
+.nicegui-content{padding:0;gap:0;align-items:stretch}
+.aw-mono{font-family:var(--aw-mono);font-variant-ligatures:none}
+.aw-win{min-height:100vh;display:flex;flex-direction:column;width:100%}
+/* text screens (theme.frame): header and footer are Quasar's, q-page gives the height — no 100vh, otherwise the page
+   overflows */
+.aw-win.aw-win--frame{min-height:0}
+.aw-num{font-variant-numeric:tabular-nums}
+h1.aw-h1,.aw-h1{font-size:var(--aw-fs-title);line-height:24px;font-weight:600;letter-spacing:-.01em;margin:0}
+.aw-h2{font-size:var(--aw-fs-head);line-height:20px;font-weight:600;margin:0}
+.aw-mute{color:var(--aw-mute)}
+/* section title (panel headers): mono, capitals — emphasis without colour */
+.aw-eyebrow{font:500 var(--aw-fs-tag)/16px var(--aw-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--aw-text-2)}
+.aw-note{font-size:var(--aw-fs);color:var(--aw-mute)}
+.aw-danger{color:var(--aw-danger)}
+.aw-dim{opacity:.6}
+.aw-fill{flex:1;min-height:0;width:100%}
+.aw-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a.aw-link,.aw-link{color:var(--aw-text);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+a.aw-link:hover,.aw-link:hover{text-decoration:underline}
+
+/* --- scrollbars: one global rule (§2.10). Do NOT add scrollbar-color / scrollbar-width. ------------------------- */
+*::-webkit-scrollbar{width:var(--aw-sb-size);height:var(--aw-sb-size);background:transparent}
+*::-webkit-scrollbar-track{background:var(--aw-sb-track)}
+*::-webkit-scrollbar-thumb{background-color:var(--aw-sb-thumb);background-clip:padding-box;border:2px solid transparent;
+  border-radius:5px}
+*::-webkit-scrollbar-thumb:vertical{min-height:32px}
+*::-webkit-scrollbar-thumb:horizontal{min-width:32px}
+*::-webkit-scrollbar-thumb:hover,*::-webkit-scrollbar-thumb:active{background-color:var(--aw-sb-thumb-hover)}
+*::-webkit-scrollbar-corner,*::-webkit-scrollbar-button{background:transparent;width:0;height:0}
+
+/* --- states: keyboard focus (§7) ------------------------------------------------------------------------------- */
+:focus-visible{outline:2px solid var(--aw-acc-text);outline-offset:1px}
+.aw-row:focus-visible,.aw-rail-btn:focus-visible,.aw-tabs .q-tab:focus-visible,.aw-tab-x:focus-visible,
+.aw-group:focus-visible,.aw-bm-item:focus-visible{outline-offset:-2px}
+.aw-term :focus-visible,.cm-editor :focus-visible,.cm-editor.cm-focused{outline:none}
+
+/* --- top bar, status bar (level 0) ----------------------------------------------------------------------------- */
+.aw-title{display:flex;flex-direction:row;align-items:center;gap:var(--aw-s3);height:var(--aw-h-top);
+  padding:0 var(--aw-s4);flex:none;flex-wrap:nowrap;min-width:0;overflow:hidden;
+  background:var(--aw-ink);border-bottom:1px solid var(--aw-line)}
+.aw-title .aw-logo{color:var(--aw-text);width:18px;height:18px}
+.aw-title b{font-weight:600;font-size:var(--aw-fs)}
+.aw-title>*{flex-shrink:0;white-space:nowrap}
+.aw-title>.aw-name{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.aw-title .q-btn__content{flex-wrap:nowrap;white-space:nowrap}
+.aw-grow{flex:1 1 0;min-width:0}
+body .q-header.aw-title{color:var(--aw-text);background:var(--aw-ink)}
+/* on the frame --aw-raise is almost the same as --aw-ink: hover and the on state there carry a stronger shade
+   (IntelliJ ActionButton.hoverBackground); menus and tooltips are not affected, as they live in <body> */
+.aw-title,.aw-rail,.aw-status{--aw-raise:var(--aw-raise-ink);--aw-tab-hover:var(--aw-raise-ink);--aw-acc-tint:var(--aw-raise-ink)}
+body .q-footer.aw-status{color:var(--aw-mute);background:var(--aw-ink)}
+
+/* Own title bar (title_bar.py, after JetBrains): the system one is hidden, the page's top bar replaces it.
+   Only in the real window — windows.js sets the class aw-titlebar-own on <html> when the window exposes aw_titlebar_*.
+   app-region: drag = dragging, double click, snap (WebView2). Since WebView2 152 it is inherited, so everything that
+   is clicked is explicitly no-drag; dialogs, menus and notifications are in <body> after the bar and cover it.
+   Notifications: no-drag only on a single .q-notification, never on the .q-notifications container — it always has
+   invisible lists across the whole window (--center, fixed) that would inherit no-drag, and WebView2 would subtract
+   dragging everywhere. The reset is `initial`, not `none` (Chromium computes `none` as no-drag). */
+.aw-titlebar-btns,.aw-titlebar-edge{display:none}
+html.aw-titlebar-own .aw-title{app-region:drag}
+html.aw-titlebar-own .aw-title :is(button,a,input,textarea,select,.q-btn,.q-field,[role=tab],[role=tablist],
+  [tabindex]),
+html.aw-titlebar-own :is(.q-dialog,.q-menu,.q-tooltip,.q-notification,.aw-titlebar-edge){app-region:no-drag}
+html.aw-titlebar-own .aw-titlebar-btns{display:flex;align-self:stretch;margin:0 calc(-1 * var(--aw-s4)) 0 0}
+.aw-titlebar-btn{display:flex;align-items:center;justify-content:center;width:46px;height:100%;padding:0;margin:0;
+  border:0;border-radius:0;background:transparent;color:var(--aw-text);cursor:default;outline:none}
+.aw-titlebar-btn>div{display:contents}
+.aw-titlebar-btn:hover{background:var(--aw-raise)}
+.aw-titlebar-btn:active{background:color-mix(in srgb,var(--aw-text) 16%,transparent)}
+.aw-titlebar-btn--close:hover{background:var(--aw-win-close);color:var(--aw-win-close-on)}
+.aw-titlebar-btn--close:active{background:var(--aw-win-close-down);color:var(--aw-win-close-on)}
+.aw-titlebar-ic--restore,html.aw-window-maximized .aw-titlebar-ic--maximize{display:none}
+html.aw-window-maximized .aw-titlebar-ic--restore{display:block}
+html.aw-window-inactive .aw-title,html.aw-window-inactive body .q-header.aw-title{color:var(--aw-mute)}
+html.aw-window-inactive :is(.aw-titlebar-btn:not(:hover),.aw-title .aw-logo,.aw-title>.font-semibold){
+  color:var(--aw-mute)}
+/* top resize edge: the window has no system frame at the top (it has one left, right and bottom) */
+html.aw-titlebar-own:not(.aw-window-maximized) .aw-titlebar-edge{display:flex;position:fixed;top:0;left:0;right:0;
+  height:4px;z-index:5000}
+.aw-titlebar-edge>[data-aw-titlebar-edge=top]{flex:1;cursor:ns-resize}
+.aw-titlebar-edge>[data-aw-titlebar-edge=top-left]{width:10px;cursor:nwse-resize}
+.aw-titlebar-edge>[data-aw-titlebar-edge=top-right]{width:10px;cursor:nesw-resize}
+.aw-sep{width:1px;height:16px;background:var(--aw-line);flex:none}
+.aw-status{display:flex;flex-direction:row;align-items:center;gap:var(--aw-s4);height:var(--aw-h-status);
+  padding:0 var(--aw-s3);flex:none;flex-wrap:nowrap;min-width:0;overflow:hidden;margin-top:auto;
+  background:var(--aw-ink);border-top:1px solid var(--aw-line);font-size:var(--aw-fs);color:var(--aw-mute)}
+.aw-status>*{flex-shrink:0;white-space:nowrap}
+.aw-status .q-icon{font-size:var(--aw-ic)}
+.aw-status--warn{color:var(--aw-warn)}
+.aw-main{width:100%;max-width:960px;padding:var(--aw-s6) 32px;gap:var(--aw-s5);flex:1}
+
+/* --- buttons (§6.1, §7) ---------------------------------------------------------------------------------------- */
+body .q-btn{text-transform:none;letter-spacing:0}
+body .q-btn .q-icon{font-size:var(--aw-ic)}
+/* Lucide icons (§2.9): Quasar's iconMapFn gives the class aw-ic aw-ic-<name>, which gives the mask address
+   (icons.head_html); the icon is in the text colour and 1em large, so font-size and color still set size and colour. */
+.q-icon.aw-ic{background:currentColor;-webkit-mask:var(--aw-ic-src) center/contain no-repeat;mask:var(--aw-ic-src) center/contain no-repeat}
+/* File icons (§2.9, an exception to the colour rule): the class aw-fi aw-fi-<name> carries an SVG image with its own
+   colours (Material Icon Theme); font-size still sets the size, color does not affect them. */
+.q-icon.aw-fi{background:var(--aw-fi-src) center/contain no-repeat}
+body .q-btn.aw-btn{font-weight:500;font-size:var(--aw-fs);line-height:var(--aw-lh);border-radius:var(--aw-r-btn);
+  min-height:var(--aw-btn-h);padding:0 10px;border:1px solid var(--aw-btn-bd,var(--aw-acc));background:var(--aw-surf);
+  color:var(--aw-text);transition:border-color var(--aw-t),background-color var(--aw-t)}
+body .q-btn.aw-btn:before{box-shadow:none}         /* q-btn--standard shadow; shadows only on floating layers */
+body .q-btn.aw-btn .q-btn__content{flex-wrap:nowrap;white-space:nowrap;gap:var(--aw-s2)}
+body .q-btn.aw-btn .q-btn__content .q-icon{margin:0}
+body .q-btn.aw-btn:hover{background:var(--aw-sel-quiet)}
+body .q-btn.aw-btn:active{background:var(--aw-line)}
+body .q-btn.aw-btn--ghost,body .q-btn.aw-btn--icon{border-color:transparent;background:transparent}
+body .q-btn.aw-btn--ghost:hover,body .q-btn.aw-btn--icon:hover{background:var(--aw-tab-hover)}
+body .q-btn.aw-btn--ghost:active,body .q-btn.aw-btn--icon:active{background:var(--aw-line)}
+body .q-btn.aw-btn--ghost{color:var(--aw-text-2)}
+body .q-btn.aw-btn--icon{width:var(--aw-ctl-h);min-width:var(--aw-ctl-h);min-height:var(--aw-ctl-h);padding:0;
+  color:var(--aw-mute);border-radius:var(--aw-r)}
+body .q-btn.aw-btn--icon:hover{color:var(--aw-text)}
+body .q-btn.aw-btn.aw-btn--pri{background:var(--aw-acc-btn);border-color:var(--aw-acc-btn);color:var(--aw-on-acc)}
+body .q-btn.aw-btn.aw-btn--pri:hover{background:var(--aw-acc-btn-hover);border-color:var(--aw-acc-btn-hover)}
+body .q-btn.aw-btn.aw-btn--pri:active{background:var(--aw-acc-btn-active);border-color:var(--aw-acc-btn-active)}
+body .q-btn.aw-btn.aw-btn--lg{min-height:var(--aw-ctl-h-lg);padding:0 var(--aw-s4)}
+body .q-btn.aw-btn.aw-btn--sm{min-height:24px;padding:0 var(--aw-s3)}
+body .q-btn.aw-btn.aw-btn--danger{color:var(--aw-danger);border-color:var(--aw-danger)}
+/* top bar: Fetch · Pull · Push · Commit are separate buttons; Commit is tinted (no colour accent) */
+body .q-btn.aw-btn--top{height:30px;min-height:30px;padding:0 var(--aw-s4);border-radius:var(--aw-r-top);
+  border:1px solid var(--aw-line);background:var(--aw-surf);font-weight:600;box-shadow:var(--aw-shadow-btn)}
+body .q-btn.aw-btn--top-acc{background:var(--aw-acc-tint);border-color:var(--aw-acc-ring)}
+body .q-btn.aw-btn--top-acc:hover{background:var(--aw-sel-quiet-bd)}
+/* pressed: rounding instead of a border (DESIGN) — the border stays transparent so the size does not change on toggle */
+body .q-btn.aw-btn.aw-btn--pressed,body .q-btn.aw-btn[aria-pressed="true"],body .q-btn.aw-btn.aw-row--on{
+  background:var(--aw-acc-tint);border-color:transparent;box-shadow:inset 0 0 0 1px var(--aw-acc-ring);
+  color:var(--aw-text)}
+/* Quasar has `.q-btn.disabled{opacity:.7!important}` in the quasar_importants layer; with !important a layer beats
+   unlayered style, so the rule lives in NiceGUI's `overrides` layer (it comes before quasar_importants) */
+@layer overrides{body .q-btn.aw-btn.disabled,body .q-btn.aw-btn[disabled],body .q-btn.aw-rail-btn.disabled,
+  body .q-item.disabled{opacity:.45 !important}}
+/* Quasar adds .no-outline to buttons (outline:0 !important in a layer) — the 2 px focus ring must be in overrides */
+@layer overrides{body .q-btn.aw-btn:focus-visible{outline:2px solid var(--aw-acc-text) !important;
+  outline-offset:1px}}
+body .q-btn.aw-btn.disabled,body .q-btn.aw-btn[disabled],body .q-btn.aw-rail-btn.disabled{cursor:default}
+body .q-btn.aw-btn.disabled:hover,body .q-btn.aw-btn[disabled]:hover{background:var(--aw-surf)}
+body .q-btn.aw-btn.aw-btn--ghost.disabled:hover,body .q-btn.aw-btn.aw-btn--ghost[disabled]:hover,
+body .q-btn.aw-btn.aw-btn--icon.disabled:hover,body .q-btn.aw-btn.aw-btn--icon[disabled]:hover{background:transparent}
+body .q-btn.aw-btn.aw-btn--top-acc.disabled:hover,body .q-btn.aw-btn.aw-btn--pressed.disabled:hover{
+  background:var(--aw-acc-tint)}
+body .q-btn.aw-btn.aw-btn--pri.disabled:hover{background:var(--aw-acc-btn)}
+body .q-btn .q-spinner{width:14px;height:14px}
+
+/* --- fields, selects, toggles ---------------------------------------------------------------------------------- */
+body .q-field--outlined .q-field__control{background:var(--aw-raise);border-radius:var(--aw-r);padding:0 var(--aw-s3)}
+body .q-field--outlined .q-field__control:before{border:1px solid var(--aw-line);transition:border-color var(--aw-t)}
+body .q-field--outlined:hover .q-field__control:before{border-color:var(--aw-line-strong)}
+body .q-field--outlined.q-field--focused .q-field__control:after{border:1px solid var(--aw-acc);
+  box-shadow:0 0 0 3px var(--aw-acc-halo)}
+body .q-field--outlined.q-field--error .q-field__control:before,
+body .q-field--outlined.aw-input--error .q-field__control:before{border-color:var(--aw-danger)}
+body .q-field--error .q-field__bottom{color:var(--aw-danger)}
+body .q-field--dense .q-field__control{min-height:var(--aw-ctl-h)}
+body .q-field--dense:not(.q-textarea) .q-field__control{height:var(--aw-ctl-h)}
+body .q-field__native,body .q-field__input,body .q-field__label{color:var(--aw-text);font-size:var(--aw-fs)}
+body .q-field__native::placeholder,body .q-field__input::placeholder{color:var(--aw-mute);opacity:1}
+body .q-field__native{min-height:0}
+body .q-field--dense .q-field__marginal{height:var(--aw-ctl-h);color:var(--aw-mute);font-size:var(--aw-ic)}
+body .q-field--disabled .q-field__control{opacity:.45}
+body .q-field__bottom{font-size:var(--aw-fs);padding-top:var(--aw-s1)}
+.aw-input--mono .q-field__native,.aw-select--mono .q-field__native{font-family:var(--aw-mono)}
+.aw-field .q-field__control{background:var(--aw-code)}
+body .q-toggle__inner--truthy .q-toggle__track{opacity:.9}
+body .q-toggle__label,body .q-checkbox__label,body .q-radio__label{font-size:var(--aw-fs)}
+/* 14 px, centred in the inner field regardless of `dense` (Quasar: 50 % or 100 % of the inner field) */
+body .q-checkbox__bg{border-color:var(--aw-line-strong);border-width:1px;border-radius:2px;width:14px;height:14px;
+  left:calc(50% - 7px);top:calc(50% - 7px)}
+body .q-checkbox__inner--truthy .q-checkbox__bg,body .q-checkbox__inner--indet .q-checkbox__bg{
+  background:var(--aw-acc);border-color:var(--aw-acc)}
+body .q-checkbox__svg{color:var(--aw-on-acc)}
+body .q-toggle__track{background:var(--aw-line-strong)}
+body .q-btn-group.aw-seg,body .q-btn-group.aw-toggle{box-shadow:none;border:1px solid var(--aw-line-strong);border-radius:var(--aw-r)}
+.aw-seg .q-btn,.aw-toggle .q-btn{font-size:var(--aw-fs);min-height:24px;padding:0 var(--aw-s3)}
+
+/* --- rows, groups, badges, cards (the same components in all panels) ------------------------------------------- */
+.aw-card{background:var(--aw-surf);border:0;border-radius:var(--aw-r-island);box-shadow:none;
+  overflow:hidden;padding:0}
+/* in the center (Merge Tool) a card lies on an island of the same colour, so it has a border */
+/* a card in an island (same colour as the island): a border, otherwise it would vanish — in every island, not only
+   in the center */
+.aw-center .aw-card,.aw-pane .aw-card,.aw-panel .aw-card,.aw-drawer .aw-card{border:1px solid var(--aw-line);
+  border-radius:var(--aw-r-lg)}
+.aw-card>.aw-card-head{display:flex;flex-direction:row;align-items:center;gap:var(--aw-s3);min-height:var(--aw-h-head);
+  padding:0 var(--aw-s4);border-bottom:1px solid var(--aw-line-soft);font-weight:600;font-size:var(--aw-fs)}
+.aw-row{display:flex;flex-direction:row;align-items:center;gap:var(--aw-s2);min-height:var(--aw-row-h);
+  padding:0 var(--aw-pad-x);border-radius:var(--aw-r);font-size:var(--aw-fs);min-width:0;
+  transition:background-color var(--aw-t)}
+.aw-row:hover{background:var(--aw-tab-hover)}
+.aw-row:active{background:var(--aw-line)}
+.aw-row--on,.aw-row--on:hover{background:var(--aw-acc-tint);font-weight:500;
+  box-shadow:inset 0 0 0 1px var(--aw-sel-quiet-bd)}
+.aw-row .q-icon{font-size:var(--aw-ic);color:var(--aw-mute);flex:none}
+.aw-row--on .q-icon{color:var(--aw-text)}
+/* panel without focus: the selection is grey (IntelliJ selection-bg-inactive) */
+.aw-pane:not(:focus-within) .aw-row--on{background:var(--aw-sel-quiet)}
+.aw-pane:not(:focus-within) .aw-row--on .q-icon{color:var(--aw-mute)}
+.aw-row--muted{color:var(--aw-mute)}
+.aw-row--error{box-shadow:inset 3px 0 0 var(--aw-danger)}
+.aw-nav{width:200px;flex:none;gap:2px}
+.aw-nav .aw-row{cursor:pointer;width:100%}
+.aw-grp,.aw-ghead,.aw-group{display:flex;flex-direction:row;align-items:center;gap:var(--aw-s2);min-height:var(--aw-row-h);
+  padding:0 var(--aw-pad-x);font-size:var(--aw-fs);font-weight:600;color:var(--aw-mute);width:100%;flex-wrap:nowrap}
+.aw-tag{display:inline-flex;align-items:center;gap:var(--aw-s1);font-size:var(--aw-fs-tag);font-weight:600;line-height:16px;
+  padding:0 var(--aw-s2);border-radius:var(--aw-r-sm);border:1px solid var(--aw-line);white-space:nowrap}
+.aw-tag--done{background:var(--aw-tag-done-bg);border-color:var(--aw-tag-done-bd);color:var(--aw-ok)}
+.aw-tag--wait,.aw-tag--conflict{background:var(--aw-tag-wait-bg);border-color:var(--aw-tag-wait-bd);color:var(--aw-warn)}
+.aw-tag--ready{background:var(--aw-tag-ready-bg);border-color:var(--aw-tag-ready-bd);color:var(--aw-info)}
+.aw-tag--scope{background:var(--aw-raise);color:var(--aw-mute)}
+.aw-chip{display:inline-flex;align-items:center;gap:var(--aw-s1);padding:0 var(--aw-s2);border-radius:var(--aw-r-sm);
+  background:var(--aw-raise);border:1px solid var(--aw-line);font:400 var(--aw-fs)/var(--aw-lh) var(--aw-mono);
+  color:var(--aw-text);white-space:nowrap}
+.aw-count{font-size:var(--aw-fs-tag);font-weight:600;line-height:16px;padding:0 var(--aw-s2);border-radius:var(--aw-r-sm);
+  background:var(--aw-raise);color:var(--aw-mute);font-variant-numeric:tabular-nums}
+.aw-kbd{font:400 var(--aw-fs-tag)/16px var(--aw-mono);padding:0 var(--aw-s1);border:1px solid var(--aw-line-strong);
+  border-radius:var(--aw-r-sm);color:var(--aw-mute);white-space:nowrap}
+.aw-badge,.aw-stat{font:600 var(--aw-fs-tag)/16px var(--aw-ui);width:16px;flex:none;text-align:center;color:var(--aw-mute)}
+.aw-badge--m,.aw-stat--m{color:var(--aw-modified)}.aw-badge--a,.aw-stat--a{color:var(--aw-ok)}
+.aw-badge--d,.aw-stat--d{color:var(--aw-mute)}.aw-badge--r,.aw-badge--c,.aw-stat--r{color:var(--aw-renamed)}
+.aw-badge--q,.aw-stat--q{color:var(--aw-untracked)}.aw-badge--u,.aw-stat--u{color:var(--aw-warn)}
+.aw-empty{align-items:center;text-align:center;gap:var(--aw-s3);padding:var(--aw-s6) var(--aw-s5);color:var(--aw-mute);
+  border:1px dashed var(--aw-line-dash);box-sizing:border-box}
+.aw-empty .q-icon{font-size:var(--aw-ic-empty)}
+.aw-empty .aw-h2{color:var(--aw-text);font-size:15px;font-weight:600}
+.aw-set-row{display:flex;flex-direction:row;align-items:center;gap:var(--aw-s5);padding:var(--aw-s3) 0;
+  border-bottom:1px solid var(--aw-line);width:100%}
+.aw-set-card{padding:var(--aw-s4) var(--aw-s5)}
+.aw-set-row>.aw-set-label{flex:1;min-width:0}
+.aw-set-row>.aw-set-ctl{width:260px;flex:none}
+/* --- tools overview (§4.7): a table on an island; state = icon + word, the explanation indented below the row ---- */
+.aw-tools{width:100%;min-width:0;gap:var(--aw-s5)}
+.aw-tools-head{display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:var(--aw-s3) var(--aw-s5);width:100%}
+.aw-tools-head>.aw-page-head{flex:1 1 320px;width:auto;min-width:0}
+/* the card is a ui.column (align-items:flex-start): the header stretches so the line below it is full */
+.aw-tools-card>.aw-card-head{align-self:stretch;box-sizing:border-box;min-height:40px}
+.aw-tool-grid{display:grid;grid-template-columns:200px 210px minmax(0,1fr) 136px;gap:0 var(--aw-s4);
+  grid-auto-rows:minmax(30px,auto);align-items:center;width:100%;box-sizing:border-box;padding:var(--aw-s2) var(--aw-s4)}
+.aw-tool-name{font-weight:500;min-width:0}
+.aw-tool-state{display:flex;flex-direction:row;align-items:center;gap:var(--aw-s2);min-width:0;white-space:nowrap}
+.aw-tool-state .q-icon{font-size:var(--aw-ic);flex:none}
+.aw-tool-hint{box-shadow:inset 3px 0 0 var(--aw-warn);padding:var(--aw-s1) var(--aw-s4);
+  margin:0 0 var(--aw-s2) var(--aw-s5);border-radius:var(--aw-r)}
+.aw-tool-hint--opt{box-shadow:inset 3px 0 0 var(--aw-line-strong)}
+.aw-tool-hint-text>*{display:inline}
+.aw-cmd{font:400 var(--aw-fs-tag)/16px var(--aw-mono);font-variant-ligatures:none;padding:1px var(--aw-s1);
+  border:1px solid var(--aw-line);border-radius:var(--aw-r-sm);background:var(--aw-ink);color:var(--aw-text);
+  overflow-wrap:anywhere;user-select:all}
+/* max-width: in a column (align-items:flex-start) the path would take its natural width and run under the buttons
+   next to it */
+.aw-tool-grid .aw-path,.aw-path{font-family:var(--aw-mono);font-size:var(--aw-fs);color:var(--aw-mute);overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;min-width:0;max-width:100%}
+/* --- in-app folder picker (§4.9): places on the left (drives, WSL), subfolders on the right --------------------- */
+body .q-card.aw-dialog.aw-fb{width:min(760px,94vw);max-width:94vw;height:min(540px,86vh);flex-wrap:nowrap}
+.aw-fb-body{display:grid;grid-template-columns:190px minmax(0,1fr);gap:var(--aw-s3);flex:1;min-height:0;width:100%}
+.aw-fb-places,.aw-fb-list{overflow:auto;min-height:0;flex-wrap:nowrap;border:1px solid var(--aw-line);
+  border-radius:var(--aw-r-lg);background:var(--aw-surf);padding:var(--aw-s1);box-sizing:border-box}
+.aw-fb-main{min-width:0;min-height:0;gap:var(--aw-s2);flex-wrap:nowrap}
+.aw-fb-bar{width:100%;align-items:center;gap:var(--aw-s2)}
+.aw-fb-path{flex:1;min-width:0;font-family:var(--aw-mono)}
+.aw-fb-list{flex:1;width:100%}
+.aw-fb-row{width:100%;cursor:pointer;flex:none;box-sizing:border-box}
+.aw-fb-row:focus-visible{outline-offset:-2px}
+.aw-fb-note{padding:var(--aw-s2) var(--aw-pad-x)}
+.aw-skel.aw-fb-skel{height:18px;margin:5px var(--aw-pad-x);width:auto;align-self:stretch;flex:none}
+.aw-skel{border-radius:var(--aw-r);background:var(--aw-raise);height:var(--aw-row-h);width:100%;
+  animation:aw-skel 1.4s ease-in-out infinite}
+@keyframes aw-skel{50%{opacity:.5}}
+.aw-banner{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--aw-s3);min-height:var(--aw-h-head);
+  padding:var(--aw-s1) var(--aw-s4);width:100%;flex:none;background:var(--aw-unres-bg);
+  border-bottom:1px solid var(--aw-unres-ln);font-size:var(--aw-fs);color:var(--aw-text)}
+.aw-banner .q-icon{color:var(--aw-warn);font-size:var(--aw-ic)}
+.aw-banner--warn{border:1px solid var(--aw-unres-ln);border-radius:var(--aw-r)}
+.aw-banner--error{background:var(--aw-del-bg);border-color:var(--aw-danger)}
+.aw-banner--error .q-icon{color:var(--aw-danger)}
+.aw-banner--info{background:var(--aw-tag-ready-bg);border-color:var(--aw-tag-ready-bd)}
+.aw-banner--info .q-icon{color:var(--aw-info)}
+
+/* --- Quasar: floating layers (level 3) — menu, tooltip, dialog, notification ----------------------------------- */
+body .q-dialog__inner>div,body .q-card.aw-dialog{border-radius:var(--aw-r-lg);background:var(--aw-raise);
+  color:var(--aw-text);border:1px solid var(--aw-line-strong);box-shadow:var(--aw-shadow)}
+body .q-card.aw-dialog{padding:var(--aw-s5);gap:var(--aw-s4)}
+body .q-dialog__backdrop{background:var(--aw-scrim)}
+body .q-tooltip{background:var(--aw-text);color:var(--aw-surf);border:0;
+  border-radius:var(--aw-r-sm);font-size:var(--aw-fs);line-height:var(--aw-lh);padding:var(--aw-s1) var(--aw-s3);
+  width:max-content;max-width:360px;box-shadow:var(--aw-shadow);overflow-wrap:break-word}
+/* the tooltip of a button that opens a menu would cover the first items (the mouse stays on the button) */
+body:has(.q-menu) .q-tooltip.aw-tip-menu{display:none}
+body .q-menu{background:var(--aw-raise);color:var(--aw-text);border:1px solid var(--aw-line);
+  border-radius:var(--aw-r-lg);box-shadow:var(--aw-shadow)}
+body .q-menu .q-list{padding:var(--aw-s1)}
+body .q-menu .q-item{border-radius:var(--aw-r)}
+body .q-item{min-height:var(--aw-row-h);font-size:var(--aw-fs);padding:0 var(--aw-s4)}
+body .q-menu .q-item:hover,body .q-menu .q-item.q-manual-focusable--focused{background:var(--aw-line)}
+/* parallel task in the center "+" menu: branch icon and branch name, indented under "Parallel task…" */
+body .q-menu .q-item.aw-menu-task{align-items:center;gap:var(--aw-s2);padding-left:calc(var(--aw-s4) + var(--aw-s3));
+  max-width:360px}
+.aw-menu-task .q-icon{font-size:16px;color:var(--aw-mute)}
+body .q-item.q-item--active{color:var(--aw-text);background:var(--aw-acc-tint);font-weight:500}
+body .q-separator{background:var(--aw-line)}
+/* notifications (§7): a card at the bottom right above the status bar — kind icon, bold title, detail on a second
+   line */
+body .q-notifications__list--bottom.items-end{bottom:calc(var(--aw-h-status) + var(--aw-s2));right:var(--aw-s2)}
+body .q-notification{border-radius:var(--aw-r-lg);font-size:var(--aw-fs);min-height:0;padding:var(--aw-s3) var(--aw-s4);
+  background:var(--aw-raise) !important;color:var(--aw-text) !important;border:1px solid var(--aw-sel-quiet-bd);
+  box-shadow:var(--aw-shadow)}
+/* Quasar's .text-white (color !important in a CSS layer) beats the color above on the root — so the wrapper carries
+   the text colour */
+body .q-notification .q-notification__wrapper{color:var(--aw-text)}
+body .q-notification.aw-toast{width:360px;max-width:calc(100vw - 2 * var(--aw-s5));align-items:flex-start;
+  margin:var(--aw-s1) 0}
+body .aw-toast .q-notification__wrapper{align-items:flex-start}
+body .aw-toast .q-notification__content{align-items:flex-start;padding:0}
+body .aw-toast .q-notification__icon{font-size:18px;margin-right:var(--aw-s3);margin-top:1px}
+body .aw-toast .q-notification__message{font-weight:600;line-height:var(--aw-lh);padding:0;overflow-wrap:anywhere}
+body .aw-toast .q-notification__caption{font-size:var(--aw-fs);font-weight:400;color:var(--aw-mute);opacity:1;
+  margin-top:2px;white-space:pre-line}
+body .aw-toast .q-notification__actions{padding:var(--aw-s1) 0 0;margin:0}
+body .aw-toast .aw-toast__action{color:var(--aw-text);font-weight:600;text-decoration:underline;
+  text-underline-offset:2px}
+/* Quasar adds .no-outline to notification actions (outline:0 !important in a layer) — the focus outline must be in
+   overrides */
+@layer overrides{body .aw-toast .aw-toast__action:focus-visible{outline:2px solid var(--aw-acc-text) !important;
+  outline-offset:1px}}
+body .aw-toast--positive .q-notification__icon{color:var(--aw-ok)}
+body .aw-toast--negative .q-notification__icon{color:var(--aw-danger)}
+body .aw-toast--warning .q-notification__icon{color:var(--aw-warn)}
+body .aw-toast--info .q-notification__icon{color:var(--aw-info)}
+body .q-notification.bg-positive .q-notification__icon{color:var(--aw-ok)}
+body .q-notification.bg-negative .q-notification__icon{color:var(--aw-danger)}
+body .q-notification.bg-warning .q-notification__icon{color:var(--aw-warn)}
+body .q-notification.bg-info .q-notification__icon{color:var(--aw-info)}
+body .q-notification .q-btn{color:var(--aw-text) !important;font-weight:600;min-height:0;padding:0 var(--aw-s2)}
+/* theme menu: colour swatch (frame | island) */
+.aw-swatch{display:inline-flex;flex:none;width:16px;height:16px;border-radius:50%;overflow:hidden;
+  border:1px solid var(--aw-line-strong)}
+.aw-swatch>span{flex:1}
+.aw-bm-head{display:block;padding:var(--aw-s2) var(--aw-s4) var(--aw-s1)}
+body .q-badge{border-radius:var(--aw-r-sm);font-size:var(--aw-fs-tag);font-weight:600}
+
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{transition-duration:.01ms !important;animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;scroll-behavior:auto !important}
+  .aw-skel{animation:none}
+  .aw-chat-ring-box{display:none}      /* the double border of a waiting card stays */
+}
+
+/* --- workspace page: frame, left menu, panels ------------------------------------------------------------------ */
+body.aw-fixed{overflow:hidden}
+body.aw-fixed .q-page{min-height:0 !important}
+.aw-shell{height:100vh;width:100%;display:flex;flex-direction:column;overflow:hidden}
+.aw-shell>.aw-title,.aw-shell>.aw-status{margin:0}
+.aw-body{flex:1;min-height:0;display:flex;flex-direction:row;width:100%;flex-wrap:nowrap;position:relative;
+  background:var(--aw-ink);padding:0 var(--aw-gap) var(--aw-gap) 0}
+.aw-rail{width:var(--aw-w-rail);flex:none;display:flex;flex-direction:column;align-items:center;gap:var(--aw-s1);
+  padding:var(--aw-s2) 0;background:var(--aw-ink);flex-wrap:nowrap}
+body .q-btn.aw-rail-btn{position:relative;width:var(--aw-rail-btn);height:var(--aw-rail-btn);
+  min-height:var(--aw-rail-btn);min-width:0;border-radius:var(--aw-r-lg);color:var(--aw-mute);padding:0;
+  transition:background-color var(--aw-t),color var(--aw-t)}
+body .q-btn.aw-rail-btn:hover{background:var(--aw-raise);color:var(--aw-text)}
+body .q-btn.aw-rail-btn:active{background:var(--aw-sel-quiet-bd)}
+body .q-btn.aw-rail-btn--on{background:var(--aw-acc-tint);color:var(--aw-text);
+  box-shadow:inset 0 0 0 1px var(--aw-acc-ring)}
+body .q-btn.aw-rail-btn--on:hover{background:var(--aw-acc-tint);color:var(--aw-text)}
+body .q-btn.aw-rail-btn--on:active{background:var(--aw-sel-quiet-bd)}
+body .q-btn.aw-rail-btn--pressed{background:var(--aw-raise);color:var(--aw-text)}
+body .q-btn.aw-rail-btn .q-icon{font-size:var(--aw-ic-rail)}
+.aw-rail-dot{position:absolute;right:4px;top:4px;width:6px;height:6px;border-radius:50%;background:var(--aw-ok)}
+.aw-split{height:100%;width:100%;background:transparent;flex:1;min-width:0}
+.aw-split>.q-splitter__panel{min-width:0;min-height:0;overflow:hidden}
+.aw-split>.q-splitter__panel>*{height:100%;width:100%;min-width:0}
+/* the separator between islands is a gap (§6.4): transparent, the frame shows; ::after draws the line in the middle
+   on hover/drag */
+.aw-split>.q-splitter__separator{background:transparent;flex:0 0 var(--aw-gap);position:relative}
+.aw-split>.q-splitter__separator:after{content:"";position:absolute;pointer-events:none;background:transparent;
+  transition:background-color var(--aw-t) 150ms}
+.aw-split.q-splitter--vertical>.q-splitter__separator:after{top:0;bottom:0;left:calc(50% - 1px);width:2px}
+.aw-split.q-splitter--horizontal>.q-splitter__separator:after{left:0;right:0;top:calc(50% - 1px);height:2px}
+.aw-split>.q-splitter__separator:hover:after{background:var(--aw-line-strong)}
+.aw-split.q-splitter--active>.q-splitter__separator:after,.aw-split>.q-splitter__separator:focus-visible:after{
+  background:var(--aw-acc);transition-delay:0s}
+/* the Merge Tool splitter has no width of its own (it must not cut the band); it shows only on hover or drag */
+.aw-merge-split>.q-splitter__separator{background:transparent;width:0 !important}
+.aw-merge-split>.q-splitter__separator:after{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;
+  pointer-events:none;background:transparent;transition:background-color var(--aw-t) 150ms}
+.aw-merge-split>.q-splitter__separator:hover:after{background:var(--aw-line-strong)}
+.aw-merge-split.q-splitter--active>.q-splitter__separator:after{background:var(--aw-acc);transition-delay:0s}
+.aw-split.aw-collapsed>.q-splitter__separator{display:none}
+.aw-pane,.aw-panel{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--aw-surf);overflow:hidden;
+  flex-wrap:nowrap;gap:0;border-radius:var(--aw-r-island);border:1px solid var(--aw-line)}
+.aw-phead,.aw-panel-head,.aw-dock-head{display:flex;flex-direction:row;align-items:center;gap:var(--aw-s2);
+  height:var(--aw-h-head);padding:0 var(--aw-pad-x);flex:none;width:100%;min-width:0;font-size:var(--aw-fs);
+  font-weight:600;color:var(--aw-text);background:var(--aw-surf);border-bottom:1px solid var(--aw-line-soft);flex-wrap:nowrap}
+.aw-pbody{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;padding:var(--aw-s1);width:100%;gap:0;flex-wrap:nowrap}
+/* the center is a container of groups (EditorGroups); each group (.aw-cgroup) is an island, not the center itself */
+.aw-center{display:flex;flex-direction:column;min-width:0;min-height:0;background:transparent;flex-wrap:nowrap;gap:0;
+  border-radius:var(--aw-r-island);overflow:hidden}
+/* conflict band above the groups: the same gap as between the center islands (otherwise band and island touch) */
+.aw-center>.aw-banner{margin-bottom:var(--aw-gap)}
+.aw-drawer{position:absolute;top:0;bottom:0;z-index:20;background:var(--aw-surf);border:1px solid var(--aw-line-strong);
+  box-shadow:var(--aw-shadow);max-width:80%;border-radius:var(--aw-r-island);overflow:hidden}
+.aw-drawer--left{left:var(--aw-w-rail)}
+.aw-drawer--right{right:0}
+.aw-scrim{position:absolute;inset:0;z-index:19;background:var(--aw-scrim)}
+
+/* --- tabs (center and dock — the same component, §6.3) --------------------------------------------------------- */
+.aw-tabs{flex:none;width:100%;min-height:var(--aw-h-head);background:var(--aw-surf);
+  box-shadow:inset 0 -1px 0 var(--aw-line-soft)}
+.aw-tabs .q-tabs__content{flex-wrap:nowrap}
+/* all tabs have the pill size (4 px from the row edge), so nothing moves on switching */
+.aw-tabs .q-tab{min-height:calc(var(--aw-h-head) - 8px);margin:4px 2px;padding:0 10px;border-radius:var(--aw-r);
+  font-size:var(--aw-fs);font-weight:400;color:var(--aw-mute);
+  flex:0 0 auto;max-width:min(220px, calc(100% - 4px));min-width:0;
+  transition:background-color var(--aw-t),color var(--aw-t)}
+/* Quasar gives an inactive tab opacity .85: --aw-mute would drop below 4.5 : 1 in light themes; the token carries
+   the colour */
+.aw-tabs .q-tab--inactive{opacity:1}
+/* a tab is not wider than the visible strip (100 % of the content minus margins): in a narrow group of the split
+   center the name shortens with "…", ✕ stays visible; Quasar brings the active tab fully into view on scroll */
+/* hover is weaker than the pill (lightness between the island and --aw-sel-quiet), so it cannot be mistaken for the
+   active one */
+.aw-tabs .q-tab:hover{background:var(--aw-tab-hover);color:var(--aw-text)}
+/* the active tab is a pill; the border is a shadow so the size does not change; blue with keyboard focus, else grey */
+.aw-tabs .q-tab--active,.aw-tabs .q-tab--active:hover{background:var(--aw-sel-quiet);color:var(--aw-text);
+  font-weight:500;border-radius:var(--aw-r);box-shadow:inset 0 0 0 1px var(--aw-sel-quiet-bd)}
+/* inactive group of the split center: the active tab is neutral (outline and weight, no fill), like an inactive
+   window in JetBrains; with focus in the group the blue accent below applies */
+.aw-cgroup:not(.aw-cgroup--on):not(:focus-within) .aw-tabs .q-tab--active{background:transparent;
+  box-shadow:inset 0 0 0 1px var(--aw-sel-quiet-bd)}
+.aw-cgroup:not(.aw-cgroup--on):not(:focus-within) .aw-tabs .q-tab--active:hover{background:var(--aw-tab-hover)}
+.aw-cgroup:focus-within>.aw-tabgroup--lead>.aw-tabs .q-tab--active,.aw-dock:focus-within .aw-tabs .q-tab--active,
+.aw-tabgroup:focus-within .aw-tabs .q-tab--active{background:var(--aw-acc-tint);
+  box-shadow:inset 0 0 0 1px var(--aw-acc-ring)}
+.aw-tabs .q-tab__indicator{display:none}
+/* a limit in px (not only % on the tab): % is ignored at the strip's natural width and empty space would stay before
+   "+" */
+.aw-tabs .q-tab__content{flex-direction:row;flex-wrap:nowrap;gap:var(--aw-s2);min-width:0;padding:0;
+  max-width:200px}
+.aw-tabs .q-tab__label,.aw-tab-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:var(--aw-fs);font-weight:inherit;line-height:var(--aw-lh)}
+.aw-tabs .q-tab .q-icon{font-size:var(--aw-ic)}
+/* narrow group of the split center (below 200 px): the active tab's name wins over the kind icon (+20 px) and a
+   narrower pill margin; the "modified" dot and ✕ stay. A named container — dock tabs are not affected */
+.aw-cgroup>.aw-tabgroup--lead{container:aw-group / inline-size}
+@container aw-group (max-width:200px){
+  .aw-tabs .q-tab__content>.q-icon:not(.aw-tab-x):not(.aw-dot):not(.aw-agent-sign){display:none}
+  .aw-tabs .q-tab{padding:0 6px}
+}
+/* tabs with their own content (editor, diff, terminal): an empty Quasar label takes no spacing from the name */
+.aw-tabs .q-tab__label:empty{display:none}
+/* no scroll arrows (§6.3, like JetBrains): the tabs get the whole strip; wheel scrolling (tabs.js), hidden ones in
+   the ▾ menu */
+.aw-tabs .q-tabs__arrow{display:none}
+.aw-tabs .q-tab .q-focus-helper{display:none}
+.aw-tab-x{font-size:14px !important;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;
+  flex:none;border-radius:var(--aw-r);color:var(--aw-mute);cursor:pointer}
+.aw-tab-x:hover{background:var(--aw-sel-quiet-bd);color:var(--aw-text)}
+.aw-cgroup:focus-within>.aw-tabgroup--lead>.aw-tabs .q-tab--active .aw-tab-x:hover,.aw-dock:focus-within .aw-tabs .q-tab--active .aw-tab-x:hover,
+.aw-tabgroup:focus-within .aw-tabs .q-tab--active .aw-tab-x:hover{background:var(--aw-acc-ring)}
+.aw-dot{width:6px;height:6px;border-radius:50%;background:var(--aw-warn);flex:none;font-size:0}
+/* agent sign (§5.3): "waiting for you" = a circle with an exclamation mark in --aw-warn, "finished" = a solid 8 px dot
+   in --aw-info; the shape tells them apart, the tooltip and the tab's aria-label carry the text */
+.aw-agent-sign{flex:none}
+.q-icon.aw-agent-sign.aw-agent-sign--waiting{font-size:14px;color:var(--aw-warn)}   /* above .aw-tabs .q-tab .q-icon */
+.q-icon.aw-agent-sign--finished{width:8px;height:8px;font-size:0;border-radius:50%;background:var(--aw-info);
+  -webkit-mask:none;mask:none}
+.aw-panels{flex:1;min-height:0;width:100%;background:transparent}
+.aw-panels .q-panel{overflow:hidden}
+.aw-panels .q-tab-panel{padding:0;height:100%;display:flex;flex-direction:column;overflow:hidden}
+/* content (editor, diff, image) starts right below the file header — NiceGUI's default panel padding (16 px) would
+   leave an empty band, in Islands even a dark one (code is lighter than the island) */
+.aw-center .q-tab-panel:has(>.aw-filebar){gap:0}
+
+/* --- editor, tree, messages (level 2) -------------------------------------------------------------------------- */
+.aw-filebar{display:flex;flex-direction:row;align-items:center;gap:var(--aw-s3);min-height:var(--aw-h-head);
+  padding:0 var(--aw-pad-x);flex:none;width:100%;border-bottom:1px solid var(--aw-line-soft);background:var(--aw-surf);
+  font-size:var(--aw-fs);flex-wrap:nowrap}
+/* "UTF-8 · CRLF" and the mixed line endings warning: in a narrow center group one line with "…", not two (the data
+   is also in the status bar) */
+.aw-filebar>.aw-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1000 1 0}
+/* the file name wins: its basis is its width (with `.aw-fill` 0 — it would only get the rest). The note has basis 0
+   and gets only what is left after the name and buttons (grow 1000 : 1); the name shrinks only when the note has
+   nothing left. Without a note the name grows and pushes the buttons right. Shared shrinking does not work: taking
+   even 0.3 px from the name draws "…" */
+.aw-filebar>.aw-name.aw-fill{flex:1 1 auto;width:auto}
+/* syntax error (JSON, YAML, TOML): the button in the file bar shortens in a narrow tab, the bar gets a red border */
+body .q-btn.aw-btn.aw-syntax-err{flex:0 1 auto;min-width:0}
+.aw-syntax-err .q-btn__content{flex-wrap:nowrap;min-width:0}
+.aw-syntax-err .q-btn__content>.block{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.aw-syntax-err .q-icon{color:var(--aw-danger);flex:none}
+/* image preview (design 2026-11-29-predogled-slik): the surface scrolls, the image is centred with `margin:auto`
+   (zooming does not cut the left edge), margin 16 px = `awImage.MARGIN` (image.js). A checkerboard only under the
+   image tells transparency from the tab background — a pattern with sharp edges, not a gradient (§2.3) */
+.aw-image{flex:1;min-height:0;width:100%;overflow:auto;display:flex;padding:16px;background:var(--aw-base)}
+.aw-image:focus-visible{outline:2px solid var(--aw-acc-ring);outline-offset:-2px}
+.aw-image>img{margin:auto;flex:none;display:block;max-width:none;object-fit:contain;
+  background:repeating-conic-gradient(var(--aw-line) 0 25%,var(--aw-raise) 0 50%) 0 0/16px 16px}
+.aw-image-tools-slot{display:contents}      /* place of the controls in the file bar; no spacing of its own */
+.aw-image-tools{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:var(--aw-s1);flex:none}
+.aw-image-percent{min-width:6ch;text-align:right;white-space:nowrap}   /* "3200 %" without the buttons jumping */
+/* HTML page (task 6): Preview and "Open in browser | ▾" in the file bar; the "Preview" tab is a frame over the rest
+   of the panel. `color-scheme:light`: a page without its own scheme gets a canvas as in a browser, not the dark app */
+.aw-web-tools{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:var(--aw-s1);flex:none}
+.aw-preview{flex:1;min-height:0;width:100%;display:block;border:0;color-scheme:light;background:var(--aw-page)}
+/* SQLite database (task 7, §4.5): tables and views with row counts on the left, "Rows · Schema · Query" on the right.
+   Rows in a table with a sticky header and row number; data in Mono (like code), header in Sans. Below 560 px the
+   table list goes above the content */
+.aw-db{flex:1;min-height:0;width:100%;display:flex;container:aw-db / inline-size}
+.aw-db-in{flex:1;min-width:0;min-height:0;display:flex;flex-direction:row}
+.aw-db-side{flex:none;width:220px;overflow-x:hidden;overflow-y:auto;padding:var(--aw-s1);
+  border-right:1px solid var(--aw-line)}
+.aw-db-row{cursor:pointer}
+.aw-db-row>.aw-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aw-db-row>.aw-count{flex:none}
+.aw-db-row:focus-visible{outline:2px solid var(--aw-acc-text);outline-offset:-2px}
+.aw-db-main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;container:aw-db-main / inline-size}
+.aw-db-tools{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:var(--aw-s2);flex:1;min-width:0}
+.aw-db-search{flex:0 1 260px;min-width:120px}
+.aw-db-pager{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.aw-db-status{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.aw-db-pane{flex:1;min-height:0;display:flex;flex-direction:column}
+.aw-db-note{padding:var(--aw-s4)}
+.aw-db-note:empty{display:none}
+.aw-editor.aw-db-sql{flex:none;height:132px;border-bottom:1px solid var(--aw-line)}
+.aw-db-error{gap:var(--aw-s2);align-items:flex-start;color:var(--aw-text);overflow-wrap:anywhere}
+.aw-db-error .q-icon{color:var(--aw-danger);font-size:var(--aw-ic);flex:none;margin-top:1px}
+.aw-db-grid{flex:1;min-height:0;overflow:auto;outline:none;scroll-padding:var(--aw-row-h) 0 0 48px}
+.aw-db-grid:focus-visible{box-shadow:inset 0 0 0 2px var(--aw-acc-ring)}
+.aw-db-t{border-collapse:separate;border-spacing:0;min-width:100%;font:400 var(--aw-fs)/1 var(--aw-mono)}
+.aw-db-t th{position:sticky;top:0;z-index:1;padding:0;height:var(--aw-row-h);background:var(--aw-surf);
+  border-bottom:1px solid var(--aw-line);text-align:left;font:600 var(--aw-fs)/1 var(--aw-ui);color:var(--aw-mute);
+  white-space:nowrap}
+.aw-db-t th[aria-sort=ascending],.aw-db-t th[aria-sort=descending]{color:var(--aw-text)}
+.aw-db-t td{height:var(--aw-row-h);padding:0 var(--aw-s3);border-bottom:1px solid var(--aw-line-soft);max-width:360px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:default}
+.aw-db-t .aw-db-rn{position:sticky;left:0;min-width:40px;padding:0 var(--aw-s2);background:var(--aw-surf);
+  color:var(--aw-mute);text-align:right;border-right:1px solid var(--aw-line-soft)}
+.aw-db-t th.aw-db-rn{z-index:2}
+.aw-db-t tbody tr:hover>td{background:var(--aw-tab-hover)}
+.aw-db-t .aw-db-num{text-align:right}
+.aw-db-null{color:var(--aw-mute);font-style:italic}
+.aw-db-blob{color:var(--aw-mute)}
+.aw-db-t td.aw-db-c--on{background:var(--aw-acc-tint);box-shadow:inset 0 0 0 1px var(--aw-sel-quiet-bd)}
+.aw-db-grid:focus .aw-db-t td.aw-db-c--on{box-shadow:inset 0 0 0 2px var(--aw-acc-text)}
+.aw-db-sort{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:var(--aw-s1);width:100%;
+  height:var(--aw-row-h);padding:0 var(--aw-s3);cursor:pointer}
+.aw-db-sort:hover{background:var(--aw-tab-hover);color:var(--aw-text)}
+.aw-db-sort:focus-visible{outline:2px solid var(--aw-acc-text);outline-offset:-2px}
+.aw-db-t th.aw-db-num>.aw-db-sort{justify-content:flex-end}
+.aw-db-t th>span.aw-db-cn{display:block;padding:0 var(--aw-s3)}
+.aw-db-cn{overflow:hidden;text-overflow:ellipsis;max-width:320px}
+.aw-db-arrow{min-width:1ch;color:var(--aw-text)}
+.aw-db-value{white-space:pre-wrap;overflow-wrap:anywhere;max-height:60vh;overflow:auto;padding:var(--aw-s3);
+  border:1px solid var(--aw-line);border-radius:var(--aw-r);background:var(--aw-code);color:var(--aw-text);
+  font:400 var(--aw-fs-code)/1.5 var(--aw-mono);user-select:text}
+@container aw-db (max-width:559px){
+  .aw-db-in{flex-direction:column}
+  .aw-db-side{width:auto;max-height:30%;border-right:0;border-bottom:1px solid var(--aw-line)}}
+/* toggle + search + page + arrows need ~640 px of the right part; when narrower the tools go to a second row */
+@container aw-db-main (max-width:639px){
+  .aw-db-bar{flex-wrap:wrap;row-gap:var(--aw-s1);padding-block:var(--aw-s1)}
+  .aw-db-tools{flex-basis:100%}}
+/* SVG: toggle + zoom + Save need ≥ 524 px; in a narrower bar the zoom hides (Ctrl+wheel and keys stay), so Save is
+   not cut off. The container is only the editor bar: other `.aw-filebar` have unnamed `@container` descendants */
+.aw-filebar:has(>.aw-image-tools-slot),.aw-filebar:has(>.aw-web-tools){container:aw-filebar / inline-size}
+@container aw-filebar (max-width:559px){
+  .aw-image-tools[role=group]~.aw-image-tools{display:none}
+  /* HTML page buttons with an icon only (the name stays for screen readers, the tooltip tells the action) */
+  .aw-web-tools .q-btn__content>.block{position:absolute;width:1px;height:1px;overflow:hidden;
+    clip-path:inset(50%);white-space:nowrap}
+  .aw-web-tools .q-icon.on-left{margin-right:0}
+  .aw-preview-note{display:none}            /* "Refreshes on save" stays in the tooltip of the Refresh button */
+}
+/* a group goes down to 160 px (groups.js): below 300 px Save is an icon only (the name stays for screen readers and
+   the Ctrl+S tooltip), below 250 px the image controls hide — zoom stays on Ctrl+wheel and keys, the chosen SVG view
+   stays */
+@container aw-filebar (max-width:299px){
+  .aw-image-tools-slot~.q-btn .q-btn__content>.block{position:absolute;width:1px;height:1px;overflow:hidden;
+    clip-path:inset(50%);white-space:nowrap}
+  .aw-image-tools-slot~.q-btn .q-icon.on-left{margin-right:0}
+}
+@container aw-filebar (max-width:249px){
+  .aw-image-tools{display:none}
+  /* HTML page: at 160 px the name would vanish and Save be cut off — Preview and browser stay in the tree menu;
+     Refresh stays in the Preview tab */
+  .aw-image-tools-slot>.aw-web-tools,.aw-web-tools>.aw-splitbtn{display:none}
+}
+/* SVG: code on the left, image on the right; in a narrow group code on top, image below — an own container
+   (`aw-group` is only on the tab row). The "Code · Both · Image" toggle hides one half */
+.aw-svg{flex:1;min-height:0;width:100%;display:flex;container:aw-svg / inline-size}
+.aw-svg__row{flex:1;min-width:0;min-height:0;display:flex;flex-direction:row}
+.aw-svg__code,.aw-svg__image{flex:1 1 0;min-width:0;min-height:0;display:flex;flex-direction:column}
+.aw-svg__image{border-left:1px solid var(--aw-line-soft)}
+.aw-svg--code .aw-svg__image,.aw-svg--image .aw-svg__code{display:none}
+.aw-svg--image .aw-svg__image{border:none}
+.aw-svg-note{flex:none;padding:var(--aw-s1) var(--aw-pad-x);border-top:1px solid var(--aw-line-soft)}
+@container aw-svg (max-width:559px){
+  .aw-svg__row{flex-direction:column}
+  .aw-svg__image{border-left:none;border-top:1px solid var(--aw-line-soft)}
+}
+.aw-editor .cm-line.aw-cm-syntax-err{box-shadow:inset 3px 0 0 var(--aw-danger)}
+.aw-editor{flex:1;min-height:0;width:100%;height:100%}
+.aw-editor .cm-editor{height:100%;background:var(--aw-code) !important;font-family:var(--aw-mono);
+  font-size:var(--aw-code-fs);font-variant-ligatures:none}
+/* the CodeMirror light theme (vscodeLight) otherwise forces Menlo/Consolas on .cm-scroller */
+.aw-editor .cm-scroller{overflow:auto;font-family:var(--aw-mono) !important}
+.aw-editor .cm-line{line-height:calc(var(--aw-code-fs) * 1.5)}
+.aw-editor .cm-gutters{background:var(--aw-code) !important;color:var(--aw-gutter) !important;border-right:none}
+/* pywebview (text_select=False) injects body{user-select:none;cursor:default}; code is selectable and has an I-beam */
+.cm-editor .cm-content{cursor:text;user-select:text}
+.aw-editor .cm-activeLine,.aw-editor .cm-activeLineGutter{background:var(--aw-active-line) !important}
+/* the selection is in a layer below the lines: an opaque active line would cover it, so it goes off while selecting
+   (IntelliJ) */
+.aw-editor .cm-editor:has(.cm-selectionBackground) .cm-activeLine{background:transparent !important}
+.aw-editor .cm-selectionBackground,.aw-editor .cm-focused .cm-selectionBackground{background:var(--aw-acc-tint) !important}
+.aw-editor .cm-cursor{border-left-color:var(--aw-acc) !important}
+.aw-tree-row{cursor:pointer;min-height:var(--aw-row-h);flex-wrap:nowrap;white-space:nowrap;width:100%}
+.aw-tree-row .aw-name,.aw-chg-row .aw-name{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.aw-msg{font-family:var(--aw-mono);font-size:var(--aw-fs);padding:1px var(--aw-s2);white-space:pre-wrap}
+.aw-msg--warn{color:var(--aw-warn)}
+.aw-msg--error{color:var(--aw-danger);box-shadow:inset 3px 0 0 var(--aw-danger)}
+
+/* --- terminal and agent (level 2; no border, radius or card — §5.4) -------------------------------------------- */
+.aw-termpanel{padding:0 !important}
+.aw-termwrap{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;width:100%;height:100%;
+  position:relative;overflow:hidden;background:var(--aw-code)}
+.aw-termstrip,.aw-term-strip{display:flex;flex-direction:row;align-items:center;gap:var(--aw-s2);flex:none;
+  min-height:var(--aw-h-status);padding:0 var(--aw-s4);font-size:var(--aw-fs);color:var(--aw-mute);
+  border-bottom:1px dashed var(--aw-line-dash);background:var(--aw-surf)}
+/* The text padding is on `.xterm` (FitAddon subtracts it); the wrapper has no padding and no `overflow:auto` (one
+   scrollbar). */
+.aw-term{flex:1;min-height:0;min-width:0;width:100%;background:var(--aw-term-bg);padding:0;overflow:hidden}
+.aw-term .xterm{height:100%;box-sizing:border-box;padding:var(--aw-s2) 0 var(--aw-s2) 10px}
+.aw-term .xterm-viewport{background-color:var(--aw-term-bg) !important;overscroll-behavior:contain}
+/* "To bottom": visible only while the user looks at older output (terminal.js toggles the classes). */
+body .aw-termwrap:not(.aw-term--scrolled) .q-btn.aw-term-bottom{display:none}
+.aw-term--new .aw-term-bottom:after{content:"";width:6px;height:6px;border-radius:50%;background:var(--aw-acc);
+  margin-left:var(--aw-s2)}
+/* File drop on a terminal (terminal.js): a translucent highlight like the tab drag zone; events pass through it. */
+.aw-termwrap.aw-term--drop:after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;
+  background:color-mix(in srgb, var(--aw-acc-btn) 14%, transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--aw-acc-btn) 60%, transparent);border-radius:var(--aw-r)}
+body .q-btn.aw-term-bottom{position:absolute;right:calc(var(--aw-sb-size) + var(--aw-s4));bottom:var(--aw-s4);z-index:5;
+  min-height:var(--aw-ctl-h);padding:0 var(--aw-s3);border-radius:var(--aw-r-lg);font-size:var(--aw-fs);font-weight:500;
+  background:var(--aw-raise);color:var(--aw-text);border:1px solid var(--aw-line-strong);box-shadow:var(--aw-shadow);
+  transition:opacity 120ms ease-out}
+.aw-term-bottom--new:after{content:"";width:6px;height:6px;border-radius:50%;background:var(--aw-acc);
+  margin-left:var(--aw-s2)}
+.aw-dock{display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;width:100%;background:var(--aw-code);
+  flex-wrap:nowrap;gap:0}
+.aw-dock-head{padding:0 var(--aw-s1) 0 0;font-weight:400}
+.aw-agentform{padding:var(--aw-s3) var(--aw-s4);flex:none;background:var(--aw-surf);border-bottom:1px solid var(--aw-line)}
+.aw-agenthost{flex:1;min-height:0}
+
+/* --- Chat (center tab, DESIGN §4.4a): column ≤ 760 px, text 14/22, input anchored at the bottom. Tokens only;
+   the user bubble `--aw-bubble` comes from the Lavender theme, elsewhere the accent tint. No animations (§9). ------ */
+/* tab: chat + "Activity" strip (chat_side.py); the strip hides in a narrow tab and by a setting. The selector must
+   beat `.aw-panels .q-tab-panel` (column), otherwise the strip takes the whole height and the chat gets none. */
+.aw-panels .q-tab-panel.aw-chatpanel{padding:0 !important;gap:0;display:flex;flex-direction:row;
+  container:aw-chat-tab / inline-size}
+.aw-chat{display:flex;flex-direction:column;flex:1;width:100%;height:100%;min-height:0;min-width:0;
+  background:var(--aw-code);color:var(--aw-text);font-family:var(--aw-ui)}
+.aw-chat-view{position:relative;flex:1;min-height:0}
+.aw-chat-list{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.aw-chat-col{max-width:var(--aw-chat-w, 1200px);margin:0 auto;padding:var(--aw-s4) var(--aw-s6) var(--aw-s6);box-sizing:border-box;
+  font-size:14px;line-height:22px}
+.aw-chat-empty{display:flex;flex-direction:column;gap:var(--aw-s3);color:var(--aw-mute);text-align:center;
+  padding:var(--aw-s6) 0;font-size:var(--aw-fs)}
+/* restored long chat: older messages on request, centred above the first drawn one */
+body .q-btn.aw-chat-more{display:flex;margin:0 auto var(--aw-s4)}
+.aw-chat-item{min-width:0}
+.aw-chat-me{display:flex;flex-direction:column;align-items:flex-end;margin:var(--aw-s3) 0 var(--aw-s5)}
+.aw-chat-bubble{max-width:78%;background:var(--aw-bubble, var(--aw-acc-tint));border:1px solid var(--aw-line-soft);
+  border-radius:var(--aw-r-lg);padding:var(--aw-s3) var(--aw-s4);white-space:pre-wrap;overflow-wrap:anywhere}
+.aw-chat-time{font-size:var(--aw-fs);line-height:18px;color:var(--aw-mute);margin-top:var(--aw-s1)}
+/* chat text can be selected and copied (pywebview with `text_select=False` turns selection off on body) */
+:is(.aw-chat-bubble,.aw-chat-msg,.aw-chat-think,.aw-chat-out-text,.aw-chat-cmd-text,.aw-chat-perm-cmd,
+  .aw-chat-perm-params,.aw-chat-perm-hint,.aw-chat-perm-out,.aw-chat-q-text,.aw-chat-note){user-select:text;cursor:auto}
+.aw-chat-code-head{user-select:none}
+.aw-chat-foot{display:flex;align-items:center;gap:var(--aw-s1);margin-top:var(--aw-s1)}
+.aw-chat-foot .aw-chat-time{margin-top:0}
+/* pasted images: in a message above the bubble, in the input above the field (with a remove button) */
+.aw-chat-imgs{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--aw-s2);max-width:78%;
+  margin-bottom:var(--aw-s2)}
+.aw-chat-thumb{display:block;height:96px;max-width:240px;object-fit:cover;border:1px solid var(--aw-line);
+  border-radius:var(--aw-r-lg);background:var(--aw-raise)}
+.aw-chat-thumb--gone{width:96px;display:flex;align-items:center;justify-content:center;color:var(--aw-mute)}
+.aw-chat-thumb--gone .q-icon{font-size:22px}
+.aw-chat-atts{display:flex;flex-wrap:wrap;gap:var(--aw-s3);padding:var(--aw-s3) var(--aw-s4) 0}
+.aw-chat-att{position:relative}
+.aw-chat-att .aw-chat-thumb{height:56px;max-width:120px}
+.aw-chat-att .aw-chat-thumb--gone{width:56px}
+.aw-chat-thumb--zoom{cursor:zoom-in}
+/* enlarged image (click on the preview): the dialog fits the image, at most up to the window edge; the image keeps
+   its ratio */
+body .q-card.aw-dialog.aw-chat-zoom{padding:var(--aw-s3);gap:var(--aw-s2);max-width:94vw;max-height:92vh}
+.aw-chat-zoom-head{display:flex;align-items:center;gap:var(--aw-s3);min-width:0}
+.aw-chat-zoom-name{font:var(--aw-fs)/var(--aw-lh) var(--aw-mono);color:var(--aw-mute);overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;min-width:0}
+body .q-btn.aw-btn.aw-chat-zoom-x{margin-left:auto;flex:none}
+.aw-chat-zoom-img{display:block;max-width:calc(94vw - 2 * var(--aw-s3));max-height:calc(92vh - 72px);
+  object-fit:contain;margin:0 auto;border-radius:var(--aw-r);background:var(--aw-surf)}
+body .q-btn.aw-btn.aw-chat-att-x{position:absolute;top:calc(-1 * var(--aw-s2));right:calc(-1 * var(--aw-s2));
+  background:var(--aw-raise);border-color:var(--aw-line-strong)}
+.aw-chat-who{display:flex;align-items:center;gap:var(--aw-s3);margin:var(--aw-s2) 0 var(--aw-s2);font-size:var(--aw-fs)}
+.aw-chat-who .aw-chat-time{margin-top:0}
+.aw-chat-av{width:22px;height:22px;border-radius:var(--aw-r);background:var(--aw-acc-tint);color:var(--aw-text);
+  display:inline-flex;align-items:center;justify-content:center;flex:none}
+.aw-chat-av .q-icon{font-size:14px}
+.aw-chat-name{font-weight:600}
+.aw-chat-msg{margin:var(--aw-s1) 0 var(--aw-s3);overflow-wrap:anywhere}
+.aw-chat-md p{margin:var(--aw-s2) 0}
+.aw-chat-md :is(h1,h2,h3,h4,h5,h6){font-size:15px;line-height:22px;font-weight:600;margin:var(--aw-s4) 0 var(--aw-s2)}
+.aw-chat-md h1{font-size:16px}
+.aw-chat-md :is(ul,ol){margin:var(--aw-s2) 0 var(--aw-s2) var(--aw-s6);padding:0}
+.aw-chat-md a{color:var(--aw-text);text-decoration:underline}
+.aw-chat-md code{font:13px/20px var(--aw-mono);background:var(--aw-raise);border:1px solid var(--aw-line-soft);
+  border-radius:var(--aw-r-sm);padding:0 var(--aw-s1)}
+.aw-chat-md table{border-collapse:collapse;margin:var(--aw-s3) 0;font-size:var(--aw-fs)}
+.aw-chat-md :is(th,td){border:1px solid var(--aw-line);padding:var(--aw-s1) var(--aw-s3);text-align:left}
+.aw-chat-md blockquote{margin:var(--aw-s2) 0;padding-left:var(--aw-s4);border-left:2px solid var(--aw-line);color:var(--aw-text-2)}
+.aw-chat-code{margin:var(--aw-s3) 0;border:1px solid var(--aw-line);border-radius:var(--aw-r-lg);background:var(--aw-term-bg);
+  overflow:hidden}
+.aw-chat-code-head{display:flex;align-items:center;height:var(--aw-h-head);padding:0 var(--aw-s1) 0 var(--aw-s4);
+  border-bottom:1px solid var(--aw-line-soft);color:var(--aw-mute);font-size:var(--aw-fs)}
+.aw-chat-code-head .q-btn{margin-left:auto}
+.aw-chat-pre pre,.aw-chat-out-text,.aw-chat-cmd{font:var(--aw-code-fs)/20px var(--aw-mono)}
+.aw-chat-pre pre{margin:0;padding:var(--aw-s3) var(--aw-s4);overflow-x:auto;white-space:pre;color:var(--aw-text)}
+.aw-chat-act-head{display:flex;align-items:center;gap:var(--aw-s3);min-height:var(--aw-btn-h);padding:0 var(--aw-s3);
+  border-radius:var(--aw-r);font-size:var(--aw-fs);color:var(--aw-text-2);cursor:pointer;min-width:0}
+.aw-chat-act-head:hover{background:var(--aw-tab-hover)}
+.aw-chat-act-head:focus-visible{outline-offset:-2px}
+.aw-chat-chev,.aw-chat-act-ic{font-size:var(--aw-ic);color:var(--aw-mute);flex:none}
+.aw-chat-chev--open{transform:rotate(90deg)}
+.aw-chat-verb{flex:none}
+.aw-chat-tgt{font:var(--aw-fs)/var(--aw-lh) var(--aw-mono);color:var(--aw-text);overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;min-width:0;flex:0 1 auto}
+.aw-chat-res{margin-left:auto;display:flex;align-items:center;gap:var(--aw-s2);flex:none;color:var(--aw-mute);
+  white-space:nowrap}
+.aw-chat-out{color:var(--aw-mute)}
+.aw-chat-out--err{color:var(--aw-danger)}
+.aw-chat-ok{color:var(--aw-ok);font-size:var(--aw-ic)}
+.aw-chat-add{color:var(--aw-ok);font:500 var(--aw-fs)/var(--aw-lh) var(--aw-mono)}
+.aw-chat-del{color:var(--aw-danger);font:500 var(--aw-fs)/var(--aw-lh) var(--aw-mono)}
+.aw-chat-link{color:var(--aw-text);font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.aw-chat-act-body{margin:0 0 var(--aw-s2) var(--aw-s6);border:1px solid var(--aw-line);border-radius:var(--aw-r-lg);
+  background:var(--aw-term-bg);overflow:hidden}
+.aw-chat-cmd{display:flex;align-items:center;gap:var(--aw-s3);padding:var(--aw-s1) var(--aw-s1) var(--aw-s1) var(--aw-s4);
+  border-bottom:1px solid var(--aw-line-soft)}
+.aw-chat-cmd-text{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.aw-chat-out-text{display:block;padding:var(--aw-s3) var(--aw-s4);color:var(--aw-text-2);white-space:pre-wrap;
+  overflow-wrap:anywhere;max-height:480px;overflow-y:auto}
+/* coloured code in an expanded row and on a card (chat_render.code_html/read_html/diff_html): `aw-hl-*` colours as in
+   the editor, the diff as in the Diff tab; <pre> takes the container's font, wrapping and scrolling */
+.aw-chat-codebox pre{margin:0;font:inherit;white-space:inherit;overflow-wrap:inherit;color:var(--aw-text)}
+.aw-chat-ln{display:inline-block;min-width:3ch;margin-right:var(--aw-s3);text-align:right;color:var(--aw-gutter);
+  user-select:none}
+.aw-chat-dl{display:block;padding-left:var(--aw-s1)}
+.aw-chat-dl-sign{display:inline-block;width:2ch;color:var(--aw-mute);user-select:none}
+.aw-chat-dl--gap{color:var(--aw-mute)}
+.aw-chat-file{padding-top:0;padding-bottom:0}
+.aw-chat-act-body > .q-btn{margin:0 var(--aw-s3) var(--aw-s3)}
+.aw-chat-think{display:block;padding:var(--aw-s3) var(--aw-s4);color:var(--aw-text-2);white-space:pre-wrap;font-size:var(--aw-fs)}
+.aw-chat-perm{margin:var(--aw-s3) 0;border:1px solid var(--aw-acc-ring);background:var(--aw-surf);border-radius:var(--aw-r-lg);
+  padding:var(--aw-s4);display:flex;flex-direction:column;gap:var(--aw-s3);font-size:var(--aw-fs)}
+.aw-chat-perm-title{display:flex;align-items:center;gap:var(--aw-s3);font-weight:600}
+.aw-chat-perm-title .q-icon{font-size:var(--aw-ic);color:var(--aw-text)}
+.aw-chat-perm-cmd{font:var(--aw-fs)/var(--aw-lh) var(--aw-mono);padding:var(--aw-s2) var(--aw-s3);border-radius:var(--aw-r);
+  background:var(--aw-term-bg);border:1px solid var(--aw-line-soft);white-space:pre-wrap;overflow-wrap:anywhere;
+  max-height:240px;overflow-y:auto}
+.aw-chat-perm-acts{display:flex;align-items:center;gap:var(--aw-s3);flex-wrap:wrap}
+.aw-chat-perm--done{border-color:var(--aw-line)}     /* an emphasised ring only while the card waits for you */
+/* A card waiting for you: a thicker border with a segment in the primary button colour running around it (SVG, no
+   gradient). */
+.aw-chat-perm{position:relative}
+.aw-chat-perm:not(.aw-chat-perm--done){box-shadow:inset 0 0 0 1px var(--aw-acc-ring)}   /* 2 px without a shift */
+.aw-chat-ring-box{position:absolute;inset:-1px;pointer-events:none}
+.aw-chat-ring{display:block;width:100%;height:100%;overflow:visible}
+.aw-chat-ring rect{x:1px;y:1px;width:calc(100% - 2px);height:calc(100% - 2px);rx:calc(var(--aw-r-lg) - 1px);
+  fill:none;stroke:var(--aw-acc-btn);stroke-width:2px;stroke-linecap:round;stroke-dasharray:24 76;
+  animation:aw-ring-dash 3.2s linear infinite}
+@keyframes aw-ring-dash{to{stroke-dashoffset:-100}}
+.aw-chat-perm > .aw-chat-reason{flex:none}     /* "Other …" in the card column: without the 200 px basis from the row */
+.aw-chat-perm-out{color:var(--aw-text-2)}
+.aw-chat-perm-params{font:var(--aw-code-fs)/20px var(--aw-mono);color:var(--aw-text-2);white-space:pre-wrap;
+  overflow-wrap:anywhere}   /* other call parameters: outside the scrolling frame of the command, always visible */
+.aw-chat-perm-hint{color:var(--aw-text-2);overflow-wrap:anywhere}   /* "Always in this project": interface text */
+.aw-chat-reason{flex:1 1 200px;min-width:0}
+/* a decided permission card: a light outline in the outcome colour — green once or in this session, orange
+   permanently in the project, red denied; next to the colour always the outcome icon and word (for
+   `.aw-chat-perm--done`) */
+.aw-chat-perm--ok{border-color:color-mix(in srgb, var(--aw-ok) 55%, var(--aw-line))}
+.aw-chat-perm--project{border-color:color-mix(in srgb, var(--aw-warn) 55%, var(--aw-line))}
+.aw-chat-perm--denied{border-color:color-mix(in srgb, var(--aw-danger) 55%, var(--aw-line))}
+.aw-chat-perm-res{display:flex;align-items:center;gap:var(--aw-s2)}
+.aw-chat-perm-ic{font-size:var(--aw-ic);flex:none}
+.aw-chat-perm-ic--ok{color:var(--aw-ok)}
+.aw-chat-perm-ic--project{color:var(--aw-warn)}
+.aw-chat-perm-ic--denied{color:var(--aw-danger)}
+.aw-chat-q{display:flex;align-items:center;gap:var(--aw-s3);flex-wrap:wrap}
+.aw-chat-q-text{font-weight:500}
+body .q-btn.aw-btn.aw-chat-opt--on{background:var(--aw-acc-tint);border-color:var(--aw-acc-ring);color:var(--aw-text)}
+.aw-chat-note{display:flex;align-items:center;gap:var(--aw-s3);margin:var(--aw-s3) 0;padding:var(--aw-s3) var(--aw-s4);
+  border:1px solid var(--aw-line);border-radius:var(--aw-r-lg);background:var(--aw-surf);color:var(--aw-text-2);
+  font-size:var(--aw-fs);white-space:pre-wrap}
+.aw-chat-note .q-icon{font-size:var(--aw-ic);flex:none;color:var(--aw-mute)}
+.aw-chat-note--err{border-color:var(--aw-danger);color:var(--aw-text)}
+.aw-chat-note--err .q-icon{color:var(--aw-danger)}
+.aw-chat-mute{color:var(--aw-mute)}
+.aw-chat-gap{flex:1}
+/* "Latest message": visible only while the user reads older messages (chat.js toggles the class). */
+body .q-btn.aw-chat-jump{position:absolute;left:50%;bottom:var(--aw-s4);transform:translateX(-50%);z-index:5;
+  background:var(--aw-raise);border-color:var(--aw-line-strong);box-shadow:var(--aw-shadow)}
+body .q-btn.aw-chat-jump:not(.aw-chat-jump--on){display:none}
+.aw-chat-composer{flex:none;padding:0 var(--aw-s6) var(--aw-s4);container:aw-chat-composer / inline-size}
+/* Bar above the input (chat_side.live): reply running / tool with a target / waiting for you / in the background,
+   time on the right. Text and target shorten with "…", the time stays. */
+.aw-chat-live{max-width:var(--aw-chat-w, 1200px);margin:0 auto var(--aw-s1);display:flex;align-items:center;
+  gap:var(--aw-s2);min-height:24px;padding:0 var(--aw-s3);font-size:var(--aw-fs);color:var(--aw-text-2);min-width:0}
+.aw-chat-live-ic{font-size:var(--aw-ic);color:var(--aw-mute);flex:none}
+.aw-chat-live :is(.aw-chat-live-text,.aw-chat-live-tgt,.aw-chat-live-extra){overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;min-width:0;flex:0 1 auto}
+.aw-chat-live-tgt{font:var(--aw-fs)/var(--aw-lh) var(--aw-mono);color:var(--aw-text)}
+.aw-chat-live-extra{color:var(--aw-mute)}
+.aw-chat-live-time{margin-left:auto;flex:none;color:var(--aw-mute);font-variant-numeric:tabular-nums}
+/* Your turn (end of the reply): icon in --aw-warn as the "waiting for you" sign, bold text; the input border in
+   --aw-warn (2 px without a shift: border + ring) while the input has no focus — then the blue focus border
+   applies. */
+.aw-chat-live--turn .aw-chat-live-ic{color:var(--aw-warn)}
+.aw-chat-live--turn .aw-chat-live-text{color:var(--aw-text);font-weight:600}
+.aw-chat-box--turn:not(:focus-within){border-color:var(--aw-warn);box-shadow:0 0 0 1px var(--aw-warn)}
+/* Last paragraph (block) of a reply that asks or gives an instruction (chat_render.asks_user): a line on the left in
+   --aw-warn and a light background, like a tool hint; a reply that ends with code is not emphasised. */
+.aw-chat-item--ask .aw-chat-msg > .aw-chat-md:last-child > :last-child{box-shadow:inset 3px 0 0 var(--aw-warn);
+  background:color-mix(in srgb, var(--aw-warn) 8%, transparent);border-radius:var(--aw-r-sm);
+  padding:var(--aw-s1) var(--aw-s3) var(--aw-s1) var(--aw-s4)}
+/* Side reply (/btw) above the input: a 32 px header (icon, "Aside", question with "…", Copy, ✕), a long reply
+   scrolls in its box, the input stays in place. Error: red outline + icon and text. */
+.aw-chat-aside{max-width:var(--aw-chat-w, 1200px);margin:0 auto var(--aw-s2);display:flex;flex-direction:column;
+  max-height:min(40vh, 320px);background:var(--aw-surf);border:1px solid var(--aw-line);border-radius:var(--aw-r-lg)}
+.aw-chat-aside--err{border-color:var(--aw-danger)}
+.aw-chat-aside-head{flex:none;display:flex;align-items:center;gap:var(--aw-s2);min-height:32px;
+  padding:0 var(--aw-s1) 0 var(--aw-s4);border-bottom:1px solid var(--aw-line-soft);min-width:0}
+.aw-chat-aside-ic{font-size:var(--aw-ic);color:var(--aw-mute);flex:none}
+.aw-chat-aside-title{flex:none;font-size:var(--aw-fs);font-weight:600;color:var(--aw-text)}
+.aw-chat-aside-q{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:var(--aw-fs);color:var(--aw-text-2)}
+.aw-chat-aside-body{min-height:0;overflow-y:auto;padding:var(--aw-s2) var(--aw-s4) var(--aw-s3);user-select:text;
+  cursor:auto}
+.aw-chat-aside-msg{display:flex;align-items:center;gap:var(--aw-s2);font-size:var(--aw-fs);color:var(--aw-text-2);
+  white-space:pre-wrap}
+.aw-chat-aside-err-ic{font-size:var(--aw-ic);color:var(--aw-danger);flex:none}
+.aw-chat-aside--err .aw-chat-aside-msg{color:var(--aw-text)}
+.aw-chat-box{max-width:var(--aw-chat-w, 1200px);margin:0 auto;background:var(--aw-surf);border:1px solid var(--aw-line);
+  border-radius:var(--aw-r-lg)}
+.aw-chat-box:focus-within{border-color:var(--aw-acc-ring)}
+.aw-chat-input{padding:var(--aw-s3) var(--aw-s4) var(--aw-s1)}
+.aw-chat-input textarea{font-size:14px;line-height:22px;max-height:176px;overflow-y:auto !important;color:var(--aw-text)}
+.aw-chat-input :focus-visible{outline:none}
+/* Bar below the input: the selects keep their whole text (flex:none), the hint fills the rest and shortens with "…"
+   (basis 0 → never causes a wrap); what does not fit goes to a new line — nothing overlaps. */
+.aw-chat-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--aw-s1);
+  padding:var(--aw-s1) var(--aw-s2) var(--aw-s2)}
+body .q-btn.aw-btn.aw-chat-pick{padding:0 var(--aw-s3);flex:none;max-width:100%}
+body .q-btn.aw-btn.aw-chat-pick--all{color:var(--aw-warn);font-weight:600}      /* also its own icon and label */
+.aw-chat-pick .q-btn__content{flex-wrap:nowrap;min-width:0}      /* a long custom model name: "…" in the button */
+.aw-chat-pick .q-btn__content>.block{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.aw-chat-pick .q-icon{flex:none}
+/* Context usage after the last reply (chat_context): muted like a hint, digits of equal width; from 80 % in
+   --aw-warn, bold and with an icon (never colour alone). The breakdown is in the tooltip by lines. Narrow chat:
+   only "Context N %" (the full label with selects and Send needs ~700 px, otherwise Send wraps to a new line). */
+.aw-chat-ctx{display:flex;align-items:center;gap:var(--aw-s1);flex:none;margin-left:var(--aw-s2);color:var(--aw-mute);
+  font-size:var(--aw-fs);font-variant-numeric:tabular-nums;white-space:nowrap;cursor:default}
+.aw-chat-ctx--warn{color:var(--aw-warn);font-weight:600}
+.aw-chat-ctx-ic{font-size:var(--aw-ic)}
+/* text only for screen readers (e.g. "Almost full:" before the context label) */
+.aw-sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap}
+body .q-tooltip.aw-tip-lines{white-space:pre-line}
+.aw-chat-hint{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right;
+  color:var(--aw-mute);font-size:var(--aw-fs);margin:0 var(--aw-s3) 0 var(--aw-s2)}
+body .q-btn.aw-btn.aw-chat-send{flex:none;margin-left:auto}
+/* while working, Stop and Send side by side, far right (a single "auto" margin). Holds only because in chat_tab.py
+   they are direct neighbours in the order Stop → Send and NiceGUI hides with the `hidden` class. */
+body .q-btn.aw-btn.aw-chat-send:not(.hidden)+.q-btn.aw-btn.aw-chat-send{margin-left:0}
+@container aw-chat-composer (max-width:720px){
+.aw-chat-hint{display:none}
+}
+@container aw-chat-composer (max-width:820px){
+.aw-chat-ctx-n{display:none}
+}
+/* The "Activity" strip: Claude tasks (with progress), background tasks, changed files (click → Diff). Without content
+   it is hidden (`--empty`) and the chat gets the full width; the bar above the input shows what runs now. Section:
+   a 32 px header in full colour with a count next to the title (total on the right), sections separated by a
+   line. */
+.aw-chat-side{flex:none;width:280px;height:100%;box-sizing:border-box;overflow-y:auto;overflow-x:hidden;
+  padding:0 var(--aw-s2) var(--aw-s3);border-left:1px solid var(--aw-line-soft);background:var(--aw-code);
+  color:var(--aw-text);font-family:var(--aw-ui);font-size:var(--aw-fs)}
+.aw-chat-side--empty,body.aw-chat-no-activity .aw-chat-side{display:none}
+@container aw-chat-tab (max-width:1000px){
+.aw-chat-side{display:none}
+}
+.aw-chat-sec{padding:var(--aw-s1) 0 var(--aw-s3)}
+.aw-chat-sec + .aw-chat-sec{border-top:1px solid var(--aw-line)}
+.aw-chat-side-head{min-height:var(--aw-h-head);color:var(--aw-text)}
+.aw-chat-prog{height:4px;margin:0 var(--aw-pad-x) var(--aw-s2);border-radius:var(--aw-r-sm);background:var(--aw-line);
+  overflow:hidden}
+.aw-chat-prog-bar{height:100%;background:var(--aw-ok)}
+.aw-chat-bg-time{margin-left:auto;flex:none;color:var(--aw-mute);font-variant-numeric:tabular-nums}
+.aw-chat-side-text{min-width:0;overflow-wrap:anywhere}
+/* tasks: done muted and struck through · waiting in the secondary text colour · running bold in full colour */
+.aw-chat-todo{align-items:flex-start;padding-top:var(--aw-s1);padding-bottom:var(--aw-s1);color:var(--aw-text-2)}
+.aw-chat-todo .q-icon{margin-top:2px}
+.aw-chat-todo--completed .aw-chat-side-text{color:var(--aw-mute);text-decoration:line-through}
+.aw-chat-todo--completed .q-icon{color:var(--aw-ok)}
+.aw-chat-todo--in_progress{font-weight:600;color:var(--aw-text)}
+/* background tasks in the strip: running with a spinner and time, finished muted with the outcome */
+.aw-chat-bg .aw-name{flex:1 1 auto}
+.aw-chat-bg--done .aw-name{color:var(--aw-text-2)}
+.aw-chat-bg-end{font-size:var(--aw-ic)}
+.aw-chat-todo--in_progress .q-icon{color:var(--aw-text)}
+.aw-chat-side-file{cursor:pointer}
+.aw-chat-side-file > .aw-name:first-of-type{flex:0 1 auto}
+.aw-chat-side-dir{flex:1 1 0;color:var(--aw-mute)}
+
+/* --- changes and diff ------------------------------------------------------------------------------------------ */
+.aw-chg-row > .aw-name:first-of-type{flex:0 1 auto;max-width:70%}.aw-chg-row > .aw-dim{flex:1 1 0;min-width:0}.aw-chg-row{cursor:pointer;flex-wrap:nowrap;white-space:nowrap;width:100%}
+.aw-diff{overflow:auto;background:var(--aw-code)}
+.aw-diffbox{font:400 var(--aw-code-fs)/calc(var(--aw-code-fs) * 1.5) var(--aw-mono);font-variant-ligatures:none;
+  min-width:100%;width:max-content}
+.aw-dh{padding:2px var(--aw-s4);color:var(--aw-info);background:var(--aw-raise);font-size:var(--aw-fs);
+  margin-top:var(--aw-s2)}
+.aw-dl{display:flex;flex-direction:row;white-space:pre;min-height:calc(var(--aw-code-fs) * 1.5)}
+.aw-ln{flex:none;width:44px;padding-right:var(--aw-s3);text-align:right;color:var(--aw-gutter);user-select:none;
+  font-variant-numeric:tabular-nums}
+.aw-lt{flex:1;padding:0 var(--aw-s3)}
+/* syntax colouring in diffs (syntax.py): the editor theme colours */
+.aw-hl-k{color:var(--aw-cm-k)}.aw-hl-kc{color:var(--aw-cm-kc)}.aw-hl-a{color:var(--aw-cm-a)}.aw-hl-n{color:var(--aw-cm-n)}.aw-hl-s{color:var(--aw-cm-s)}.aw-hl-c{color:var(--aw-cm-c)}.aw-hl-m{color:var(--aw-cm-m)}
+.aw-hl-t{color:var(--aw-cm-t)}.aw-hl-cls{color:var(--aw-cm-cls)}.aw-hl-tag{color:var(--aw-cm-tag)}.aw-hl-f{color:var(--aw-cm-f)}.aw-hl-v{color:var(--aw-cm-v)}.aw-hl-p{color:var(--aw-cm-p)}.aw-hl-o{color:var(--aw-cm-o)}
+.aw-hl-h{color:var(--aw-cm-h);font-weight:600}
+.aw-dl--add,.aw-code--add{background:var(--aw-add-bg);box-shadow:inset 3px 0 0 var(--aw-ok)}
+.aw-dl--del,.aw-code--del{background:var(--aw-del-bg);box-shadow:inset 3px 0 0 var(--aw-danger)}
+.aw-dl--blank{background:var(--aw-raise);opacity:.5}
+.aw-split2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.aw-split2 .aw-side:first-child{border-right:1px solid var(--aw-line)}
+/* image comparison (diff_tab.render_images, like the binary diff in JetBrains): "Before | After" side by side, a new
+   or deleted image only one side. The image fits the box (zoom is in the image viewer); checkerboard as in
+   .aw-image */
+.aw-imgdiff{flex:1;min-height:0;align-self:stretch;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr)}
+.aw-imgdiff--one{grid-template-columns:minmax(0,1fr)}
+.aw-imgdiff-side{display:flex;flex-direction:column;min-width:0;min-height:0}
+.aw-imgdiff-side+.aw-imgdiff-side{border-left:1px solid var(--aw-line)}
+.aw-imgdiff-head{flex:none;align-items:center;gap:var(--aw-s3);min-height:var(--aw-row-h);padding:0 var(--aw-s4);
+  border-bottom:1px solid var(--aw-line-soft);white-space:nowrap}
+.aw-imgdiff-head>*{flex:none}      /* the label and size stay whole; in a narrow box only the dimensions shorten */
+.aw-imgdiff-head>.aw-imgdiff-dims{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.aw-imgdiff-box{flex:1;min-height:0;overflow:auto;display:flex;padding:var(--aw-s5);background:var(--aw-base)}
+.aw-imgdiff-box>img{margin:auto;flex:none;display:block;max-width:100%;max-height:100%;object-fit:contain;
+  background:repeating-conic-gradient(var(--aw-line) 0 25%,var(--aw-raise) 0 50%) 0 0/16px 16px}
+
+/* --- Merge Tool and conflicts ---------------------------------------------------------------------------------- */
+.aw-cm-cur,.aw-code--cur{background:var(--aw-cur-bg);box-shadow:inset 3px 0 0 var(--aw-cur-ln)}
+.aw-cm-inc,.aw-code--inc{background:var(--aw-inc-bg);box-shadow:inset 3px 0 0 var(--aw-inc-ln)}
+/* The only gradient allowed in the style: the pattern of the unresolved part is the second carrier of meaning next to
+   colour and the "!" sign (§2.3). */
+.aw-cm-unres,.aw-code--unres{background-color:var(--aw-unres-bg);box-shadow:inset 3px 0 0 var(--aw-unres-ln);
+  background-image:repeating-linear-gradient(45deg,var(--aw-stripe) 0 1px,transparent 1px 7px)}
+.aw-cm-done,.aw-code--done{background:var(--aw-done-bg);box-shadow:inset 3px 0 0 var(--aw-done-ln);
+  transition:background-color 160ms ease-out}
+/* current conflict: a slightly stronger tone over the fill, no outline per line (§4.2) */
+.aw-editor .cm-line.aw-cm-sel{
+  background-image:linear-gradient(var(--aw-mg-sel) 0 0)}
+/* low center (900×600 with the dock open): the island scrolls, the panes keep a minimum height, the footer stays
+   stuck */
+.aw-merge-panel{display:flex !important;flex-direction:column;height:100%;padding:0 !important;gap:0;min-height:0;
+  overflow-y:auto !important}
+.aw-merge-panel>.aw-fill{flex:1 0 auto}
+.aw-merge-head{display:flex;flex-direction:row;align-items:center;gap:var(--aw-s3);padding:var(--aw-s3) var(--aw-s5);
+  flex:none;border-bottom:1px solid var(--aw-line)}
+.aw-merge-bar{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--aw-s2);
+  padding:var(--aw-s2) var(--aw-s5);flex:none;border-bottom:1px solid var(--aw-line)}
+.aw-merge-hint{padding:var(--aw-s1) var(--aw-s5);flex:none}
+/* basis 0px, not 0 %: in a body without a set height 0 % would behave as auto and the panes would grow to the content
+   height (the editors would no longer scroll themselves) */
+.aw-merge-split{flex:1 1 0px;min-height:180px;width:100%}
+.aw-merge-split>.q-splitter__panel>*{height:100%;width:100%;min-width:0}
+.aw-merge-panel>*,.aw-merge-panel .aw-fill{width:100%;box-sizing:border-box}
+/* the three panes are one surface (like "Merge Revisions"): no cards, radii or vertical borders; the surface is split
+   only by the borders with the bands (.aw-mg-host), and the band runs unbroken from the page row to the result row */
+.aw-merge-col{height:100%;min-width:0;background:var(--aw-code);border:0;border-top:1px solid var(--aw-line);
+  border-radius:0;overflow:hidden;box-shadow:none}
+.aw-merge-colhead{display:flex;flex-direction:row;align-items:center;gap:var(--aw-s3);min-height:var(--aw-h-head);
+  padding:0 var(--aw-s4);background:var(--aw-surf);border-bottom:1px solid var(--aw-line);flex:none;width:100%}
+.aw-merge-detail{padding:2px var(--aw-s4);flex:none;max-width:100%;box-sizing:border-box}
+.aw-merge-detail--res{display:flex;align-items:center;gap:var(--aw-s3);width:100%;min-width:0}
+.aw-merge-detail--res>.aw-mono{flex:none;white-space:nowrap}
+.aw-merge-ed{flex:1;min-height:0;width:100%}
+.aw-merge-foot{display:flex;flex-direction:row;align-items:center;gap:var(--aw-s3);padding:var(--aw-s3) var(--aw-s5);
+  flex:none;border-top:1px solid var(--aw-line);position:sticky;bottom:0;z-index:2;background:var(--aw-surf)}
+.aw-merge-fact{display:flex;flex-direction:column;gap:2px;padding:var(--aw-s3) var(--aw-s4);border:1px solid var(--aw-line);
+  border-radius:var(--aw-r-lg);background:var(--aw-surf)}
+.aw-actbar{display:flex;flex-direction:row;align-items:center;gap:var(--aw-s2);padding:var(--aw-s1) var(--aw-s3);
+  border-top:1px dashed var(--aw-line)}
+.aw-chip-btn{min-width:26px;min-height:24px;padding:0 var(--aw-s2);border-radius:var(--aw-r);
+  border:1px solid var(--aw-line-strong);background:var(--aw-raise);color:var(--aw-text);font-size:var(--aw-fs-tag)}
+.aw-chip-btn--on{border-color:var(--aw-acc-ring);background:var(--aw-acc-tint)}
+/* panel layout (run 409, §18.4): enlarged bottom panel and overlay drawer */
+.aw-center{position:relative}
+.aw-split--max>.q-splitter__before{display:none!important}
+.aw-split--max>.q-splitter__separator{display:none}
+.aw-split--max>.q-splitter__after{width:100%!important;height:100%!important}
+.aw-split.aw-pane--overlay{position:relative}
+.aw-split--l.aw-pane--overlay>.q-splitter__before,.aw-split--r.aw-pane--overlay>.q-splitter__after{position:absolute;
+  top:0;bottom:0;z-index:30;width:var(--aw-ov-w,280px)!important;overflow:hidden;background:var(--aw-surf);
+  border:1px solid var(--aw-line-strong);box-shadow:var(--aw-shadow);border-radius:var(--aw-r-island)}
+.aw-split--l.aw-pane--overlay>.q-splitter__before{left:0}
+.aw-split--r.aw-pane--overlay>.q-splitter__after{right:0}
+
+/* Bottom panel: session tabs + buttons (run 409, §18.5) */
+.aw-tabgroup { display: flex; flex-direction: row; align-items: center; flex-wrap: nowrap; min-width: 0;
+  background: var(--aw-surf); box-shadow: inset 0 -1px 0 var(--aw-line); }
+/* children without a background of their own: otherwise they cover the group line, which only peeks out in the gap
+   between them */
+.aw-tabgroup > .aw-tabs { flex: 1; min-width: 0; width: auto; box-shadow: none; background: transparent; }
+.aw-dock-head { padding: 0 var(--aw-s2); flex: none; }
+.aw-tabgroup > .aw-dock-head { width: auto; border-bottom: 0; padding: 0 var(--aw-s1); background: transparent; }
+/* center: "+" right after the last tab (like project tabs), not at the right edge */
+.aw-tabgroup--lead { flex: none; width: 100%; min-height: var(--aw-h-head); gap: 0; }
+.aw-tabgroup--lead > .aw-tabs { flex: 0 1 auto; }
+.aw-tabgroup--lead > .aw-tab-add { flex: none; margin: 0 var(--aw-s1); }
+/* ▾ hidden tabs right after the tabs: only when they do not fit (Quasar adds `q-tabs--scrollable` to the row) */
+.aw-tabgroup>.aw-tab-more{display:none}
+.aw-tabgroup>.aw-tabs.q-tabs--scrollable+.aw-tab-more{display:inline-flex;flex:none;margin-left:var(--aw-s1)}
+
+/* --- split center (EditorGroups): groups are sibling islands, positions in % from GroupTree; --aw-gap between them - */
+.aw-cgroups{position:relative;flex:1;min-height:0;min-width:0;width:100%}
+.aw-cgroup{position:absolute;display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;min-width:0;min-height:0;
+  background:var(--aw-base);border:1px solid var(--aw-line);border-radius:var(--aw-r-island);overflow:hidden}
+/* the separator is a gap (like .aw-split): transparent, a line on hover/drag; hit area = gap + 2 × 4 px
+   (12–14 px depending on --aw-gap), reaching over the island edges */
+.aw-cgroup-sep{position:absolute;z-index:2;background:transparent;touch-action:none}
+.aw-cgroup-sep--v{cursor:col-resize}
+.aw-cgroup-sep--h{cursor:row-resize}
+.aw-cgroup-sep:before{content:"";position:absolute}
+.aw-cgroup-sep--v:before{top:0;bottom:0;left:-4px;right:-4px}
+.aw-cgroup-sep--h:before{left:0;right:0;top:-4px;bottom:-4px}
+.aw-cgroup-sep:after{content:"";position:absolute;pointer-events:none;background:transparent;
+  transition:background-color var(--aw-t) 150ms}
+.aw-cgroup-sep--v:after{top:0;bottom:0;left:calc(50% - 1px);width:2px}
+.aw-cgroup-sep--h:after{left:0;right:0;top:calc(50% - 1px);height:2px}
+.aw-cgroup-sep:hover:after{background:var(--aw-line-strong)}
+.aw-cgroup-sep--active:after{background:var(--aw-acc);transition-delay:0s}
+/* tab drag (assets/drag.js, DESIGN "Center"): drop zone, insert line and the ghost by the pointer are
+   position:fixed above the groups and below the Quasar menus; they do not catch the pointer; no transitions */
+body.aw-dragging,body.aw-dragging *{cursor:grabbing !important;user-select:none !important}
+.aw-tabs .q-tab.aw-tab--dragged{opacity:.45}
+.aw-tabdrop,.aw-tabdrop-line,.aw-tabghost{position:fixed;z-index:4000;pointer-events:none}
+/* zone: a translucent highlight, the code below stays readable; --aw-acc-btn = theme accent (Islands: blue like
+   JetBrains) */
+.aw-tabdrop{background:color-mix(in srgb, var(--aw-acc-btn) 14%, transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--aw-acc-btn) 60%, transparent);border-radius:var(--aw-r)}
+.aw-tabdrop-line{background:var(--aw-acc-btn);border-radius:1px}
+.aw-tabghost{z-index:4001;align-items:center;height:24px;padding:0 10px;border-radius:var(--aw-r);background:var(--aw-acc-tint);
+  box-shadow:inset 0 0 0 1px var(--aw-acc-ring),var(--aw-shadow);color:var(--aw-text);font-size:var(--aw-fs);
+  font-weight:500;white-space:nowrap;max-width:220px;overflow:hidden}
+.aw-tabghost .q-tab__content{gap:var(--aw-s2);flex-wrap:nowrap}
+.aw-procs { overflow: auto; padding: var(--aw-s2); gap: 0; }
+
+/* Git Log (columns of the Git window, §4.10): table with the branch graph, commit details, diff window */
+.aw-glog-bar{gap:var(--aw-s2);align-items:center}
+.aw-glog-search{width:300px;max-width:40%}
+.aw-glog-branch{width:200px}
+.aw-glog-list{display:flex;flex-direction:column;min-width:0;min-height:0;border-right:1px solid var(--aw-line);
+  container-type:inline-size}
+/* bottom Git window (JetBrains Git tool window): header, then columns branches | log | details with handles */
+.aw-gitwin{height:100%;width:100%}
+.aw-gitwin-title{font-weight:600;padding:0 var(--aw-s2)}
+.aw-gitwin-body{flex:1;min-height:0;height:auto}
+.aw-gitwin .aw-glog-list{height:100%;border-right:0}
+.aw-gitwin .aw-glog-detail{min-width:0;min-height:0;height:100%;overflow:auto;padding:var(--aw-s3);gap:var(--aw-s2);
+  flex-wrap:nowrap}
+.aw-gitwin-branches{padding:var(--aw-s1) 0}
+/* the Git window columns (branches | history | details) are separated by a visible line, not only a gap (like Log in
+   IntelliJ); in the light theme --aw-line is barely visible on a white surface, so it is stronger there (hover
+   differs by 2 px) */
+.aw-gitwin{--aw-gitwin-line:var(--aw-line)}
+body.body--light .aw-gitwin{--aw-gitwin-line:var(--aw-line-strong)}
+.aw-gitwin .aw-split.q-splitter--vertical>.q-splitter__separator:after{background:var(--aw-gitwin-line);left:50%;
+  width:1px}
+.aw-gitwin .aw-split.q-splitter--vertical>.q-splitter__separator:hover:after{background:var(--aw-line-strong);
+  left:calc(50% - 1px);width:2px}
+.aw-gitwin .aw-split.q-splitter--vertical.q-splitter--active>.q-splitter__separator:after,
+.aw-gitwin .aw-split.q-splitter--vertical>.q-splitter__separator:focus-visible:after{background:var(--aw-acc);
+  left:calc(50% - 1px);width:2px}
+.aw-lg-head,.aw-lg-row{display:grid;grid-template-columns:minmax(0,1fr) 140px 132px 72px;gap:var(--aw-s3);
+  align-items:center;padding:0 var(--aw-pad-x)}
+.aw-lg-head{flex:none;min-height:var(--aw-row-h);padding-right:calc(var(--aw-pad-x) + var(--aw-sb-size));
+  font-size:var(--aw-fs-tag);font-weight:600;color:var(--aw-mute);border-bottom:1px solid var(--aw-line)}
+/* columns like JetBrains Log (message · author · date · hash); when narrowing, hash → author → date drop out (all of
+   it is in the details too), below 560 px a short date ("yesterday", "9 min ago") */
+.aw-lg-ds{display:none}
+@container (max-width:900px){.aw-lg-head,.aw-lg-row{grid-template-columns:minmax(0,1fr) 120px 120px}.aw-lg-hash{display:none}}
+@container (max-width:560px){.aw-lg-head,.aw-lg-row{grid-template-columns:minmax(0,1fr) 76px}.aw-lg-author{display:none}
+  .aw-lg-dl{display:none}.aw-lg-ds{display:inline}
+  .aw-lg-refs{gap:2px}.aw-lg-ref:not(.aw-lg-ref--cur) .aw-lg-ref-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@container (max-width:300px){.aw-lg-head,.aw-lg-row{grid-template-columns:minmax(0,1fr)}.aw-lg-date{display:none}}
+.aw-lg{flex:1;min-height:0;overflow:auto;position:relative;outline:none;scrollbar-gutter:stable}
+.aw-lg:focus-visible{box-shadow:inset 0 0 0 2px var(--aw-acc-ring)}
+.aw-lg-spacer{position:relative;width:100%}
+.aw-lg-row{position:absolute;left:0;right:0;font-size:var(--aw-fs);white-space:nowrap;cursor:default}
+.aw-lg-row:hover{background:var(--aw-tab-hover)}
+.aw-lg-row--on,.aw-lg-row--on:hover{background:var(--aw-acc-tint)}
+.aw-lg:not(:focus-within) .aw-lg-row--on{background:var(--aw-sel-quiet)}
+.aw-lg-row--head .aw-lg-subject{font-weight:600}
+/* a commit not in the current branch (not an ancestor of HEAD): muted as in JetBrains */
+.aw-lg-row--dim .aw-lg-subject,.aw-lg-row--dim .aw-lg-author{color:var(--aw-mute)}
+.aw-lg-msg{display:flex;align-items:center;gap:var(--aw-s2);min-width:0;overflow:hidden}
+.aw-lg-graph{flex:none;overflow:visible}
+.aw-lg-subject{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;min-width:24px}
+.aw-lg-author,.aw-lg-date{color:var(--aw-mute);overflow:hidden;text-overflow:ellipsis}
+.aw-lg-date{font-variant-numeric:tabular-nums}
+.aw-lg-hash{font-family:var(--aw-mono);color:var(--aw-mute)}
+.aw-lg-head .aw-lg-hash{font-family:inherit}
+.aw-lg-e{fill:none;stroke-width:1.75}
+.aw-lg-n{stroke:var(--aw-surf);stroke-width:1.5}
+.aw-lg-row:hover .aw-lg-n{stroke:var(--aw-tab-hover)}
+.aw-lg-row--on .aw-lg-n,.aw-lg-row--on:hover .aw-lg-n{stroke:var(--aw-acc-tint)}
+.aw-lg:not(:focus-within) .aw-lg-row--on .aw-lg-n{stroke:var(--aw-sel-quiet)}
+/* HEAD: a ring in the column colour with an empty centre (JetBrains) */
+.aw-lg-hole{fill:var(--aw-surf)}
+.aw-lg-row:hover .aw-lg-hole{fill:var(--aw-tab-hover)}
+.aw-lg-row--on .aw-lg-hole,.aw-lg-row--on:hover .aw-lg-hole{fill:var(--aw-acc-tint)}
+.aw-lg:not(:focus-within) .aw-lg-row--on .aw-lg-hole{fill:var(--aw-sel-quiet)}
+.aw-lg-e.aw-lg-c0{stroke:var(--aw-lane-0)}
+.aw-lg-n.aw-lg-c0{fill:var(--aw-lane-0)}
+.aw-lg-e.aw-lg-c1{stroke:var(--aw-lane-1)}
+.aw-lg-n.aw-lg-c1{fill:var(--aw-lane-1)}
+.aw-lg-e.aw-lg-c2{stroke:var(--aw-lane-2)}
+.aw-lg-n.aw-lg-c2{fill:var(--aw-lane-2)}
+.aw-lg-e.aw-lg-c3{stroke:var(--aw-lane-3)}
+.aw-lg-n.aw-lg-c3{fill:var(--aw-lane-3)}
+.aw-lg-e.aw-lg-c4{stroke:var(--aw-lane-4)}
+.aw-lg-n.aw-lg-c4{fill:var(--aw-lane-4)}
+.aw-lg-e.aw-lg-c5{stroke:var(--aw-lane-5)}
+.aw-lg-n.aw-lg-c5{fill:var(--aw-lane-5)}
+.aw-lg-e.aw-lg-c6{stroke:var(--aw-lane-6)}
+.aw-lg-n.aw-lg-c6{fill:var(--aw-lane-6)}
+.aw-lg-e.aw-lg-c7{stroke:var(--aw-lane-7)}
+.aw-lg-n.aw-lg-c7{fill:var(--aw-lane-7)}
+/* commit labels (JetBrains Log): on the right in the message column, a colour icon + muted name, no frame; a local
+   and a remote branch with the same name are one label ("origin & dev") */
+.aw-lg-refs{display:flex;align-items:center;gap:var(--aw-s3);flex:0 1 auto;min-width:0;max-width:60%;overflow:hidden}
+.aw-lg-ref{display:inline-flex;align-items:center;gap:3px;flex:0 1 auto;min-width:0;font-size:var(--aw-fs-tag);
+  color:var(--aw-mute);white-space:nowrap}
+.aw-lg-ref-name{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.aw-lg-ref-ic{flex:none;width:12px;height:12px}
+.aw-lg-ref--local .aw-lg-ref-ic{fill:var(--aw-ref-local)}
+.aw-lg-ref--remote .aw-lg-ref-ic{fill:var(--aw-ref-remote)}
+.aw-lg-ref--tag .aw-lg-ref-ic{fill:var(--aw-ref-tag)}
+.aw-lg-ref--head .aw-lg-ref-ic,.aw-lg-ref--cur .aw-lg-ref-ic{fill:var(--aw-ref-head)}
+.aw-lg-ref--cur{color:var(--aw-text);font-weight:500}
+.aw-glog-note{padding:var(--aw-s2) var(--aw-pad-x)}
+.aw-glog-more{align-self:center;margin:var(--aw-s1)}
+.aw-glog-subject{white-space:pre-wrap;overflow-wrap:anywhere}
+.aw-glog-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--aw-fs)}
+/* `max-width`: in a narrow panel ("comfortable" density, 14 px Plex Mono) the hash shortens with "…", the Copy button
+   stays visible */
+.aw-glog-hash{align-items:center;gap:var(--aw-s1);min-width:0;max-width:100%;font-size:var(--aw-fs);color:var(--aw-mute)}
+.aw-glog-hash>.q-btn{flex:none}
+.aw-glog-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px var(--aw-s3);font-size:var(--aw-fs)}
+.aw-glog-refs,.aw-glog-acts{display:flex;flex-wrap:wrap;gap:var(--aw-s1);align-items:center}
+.aw-glog-branch-acts{min-width:0}      /* wrapping: a narrow details panel has no horizontal scrollbar */
+.aw-glog-sec{margin-top:var(--aw-s2);font-size:var(--aw-fs);font-weight:600;color:var(--aw-mute)}
+.aw-glog-divider{flex:none;width:100%;height:1px;margin:var(--aw-s2) 0;background:var(--aw-line)}
+.aw-glog-parent{cursor:pointer;gap:var(--aw-s2);min-width:0}
+.aw-glog-files{width:100%}
+.aw-glog-file{cursor:pointer;gap:var(--aw-s1);width:100%;min-width:0}
+.aw-glog-st{width:14px;flex:none;font:500 var(--aw-fs-tag)/1 var(--aw-mono);text-align:center}
+.aw-glog-st--A{color:var(--aw-ok)}
+.aw-glog-st--M,.aw-glog-st--T{color:var(--aw-modified)}
+.aw-glog-st--D{color:var(--aw-danger)}
+.aw-glog-st--R,.aw-glog-st--C{color:var(--aw-renamed)}
+body .q-card.aw-glog-diff{width:min(1100px,94vw);max-width:94vw;height:84vh;display:flex;flex-direction:column;
+  flex-wrap:nowrap;padding:0;gap:0}
+.q-dialog__inner--minimized>.aw-glog-diff{max-width:94vw}
+.aw-glog-diff>.aw-filebar{flex:none}
+.aw-glog-diffbody{flex:1;min-height:0;overflow:auto}
+
+/* "Git operations" tab (bottom panel) */
+.aw-tag--error{background:var(--aw-mg-conf-bg);border-color:var(--aw-mg-conf-ln);color:var(--aw-danger)}
+.aw-ops{gap:0;padding:0}
+.aw-ops-head{align-items:center;gap:var(--aw-s2);padding:var(--aw-s1) var(--aw-pad-x);border-bottom:1px solid var(--aw-line)}
+.aw-ops-empty{padding:var(--aw-s3) var(--aw-pad-x)}
+.aw-ops-row{padding:var(--aw-s1) var(--aw-pad-x);border-bottom:1px solid var(--aw-line);font-size:var(--aw-fs);
+  align-self:stretch}
+.aw-ops-row--error{box-shadow:inset 3px 0 0 var(--aw-danger)}
+.aw-ops-line{align-items:center;gap:var(--aw-s2);min-height:var(--aw-row-h);min-width:0}
+.aw-ops-ic{font-size:16px;flex:none}
+.aw-ops-ic--ok{color:var(--aw-ok)}
+.aw-ops-ic--error{color:var(--aw-danger)}
+.aw-ops-ic--running{color:var(--aw-info)}
+.aw-ops-time{flex:none}
+.aw-ops-act{font-weight:600;flex:none}
+.aw-ops-detail{min-width:0;flex:0 1 auto;color:var(--aw-mute)}
+.aw-ops-msg{padding-left:calc(16px + var(--aw-s2));white-space:pre-wrap;overflow-wrap:anywhere}
+.aw-ops-msg--error{color:var(--aw-danger)}
+.aw-ops-out{padding-left:calc(16px + var(--aw-s2))}
+.aw-ops-out > summary{cursor:pointer;user-select:none;width:max-content}
+.aw-ops-out > summary:focus-visible{outline:2px solid var(--aw-acc-text);outline-offset:1px}
+.aw-ops-pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:var(--aw-s1) var(--aw-s2);background:var(--aw-raise);
+  border-radius:var(--aw-r-sm);max-height:240px;overflow:auto}
+
+/* the workspace page frame (run 409, §18.6) */
+.aw-tree-row{padding-left:calc(var(--aw-s3) + 16px * var(--aw-depth,0))}
+.aw-tree-gap{width:var(--aw-ic);flex:none}
+.aw-tree-row{position:relative}
+.aw-tree-guide{position:absolute;top:0;bottom:0;width:0;border-left:1px solid var(--aw-guide);pointer-events:none;
+  left:calc(var(--aw-s3) + 16px * var(--aw-lvl,0) + 7px)}
+.aw-tree-row:hover .aw-tree-guide,.aw-tree-row.aw-row--on .aw-tree-guide{border-left-color:var(--aw-line-strong)}
+.aw-title .aw-proj{max-width:220px;min-width:0;flex:0 1 auto}
+.aw-title .aw-proj .q-btn__content{min-width:0}
+.aw-title .aw-branch{max-width:240px;min-width:0;flex:0 1 auto}
+.aw-title .aw-branch .q-btn__content{min-width:0;flex-wrap:nowrap}
+.aw-title .aw-branch .aw-name{min-width:0}
+.aw-title .aw-env{color:var(--aw-mute);flex:none}   /* whole or hidden: the project tabs give the space (DESIGN) */
+.aw-title .aw-btn--busy{opacity:.7}
+@media (max-width:1279px){.aw-title .aw-appname{display:none}}
+@media (max-width:1099px){.aw-title .aw-env{display:none}}
+.aw-status .aw-status-btn{min-height:20px;padding:0 var(--aw-s2);color:var(--aw-mute)}
+.aw-status .aw-status-btn.aw-btn--pressed{color:var(--aw-text)}
+.aw-empty-actions{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:var(--aw-s2)}
+.aw-empty-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--aw-s3);
+  color:var(--aw-mute);text-align:center;padding:var(--aw-s6)}
+.aw-empty-hero .q-icon{font-size:var(--aw-ic-empty)}
+/* project tasks in an empty center: .aw-row rows (24 px), a 16 px icon (not the 22 px of the empty state) */
+.aw-empty-tasks{display:flex;flex-direction:column;align-items:stretch;width:min(360px,100%);
+  margin-top:var(--aw-s4);text-align:left}
+.aw-empty-tasks-head,.aw-empty-tasks-more{padding:0 var(--aw-pad-x);color:var(--aw-mute);font-size:var(--aw-fs)}
+.aw-empty-tasks-head{font-weight:600;margin-bottom:var(--aw-s1)}
+.aw-empty-tasks-more{margin-top:var(--aw-s1)}
+.aw-empty-task{cursor:pointer;color:var(--aw-text)}
+.aw-empty-task .aw-name{flex:1 1 auto}
+.aw-empty-task-detail{flex:none;max-width:60%;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;color:var(--aw-mute)}
+.aw-empty-hero .aw-empty-task .q-icon:not(.aw-agent-sign){font-size:var(--aw-ic)}   /* the state sign stays 14 px */
+
+/* --- text screens and dialogs (task 7/8): the same components, no local styles ---------------------------------- */
+.aw-dialog--md{min-width:min(460px,92vw)}
+/* Closing the app: list of sessions and unsaved files */
+.aw-quit-list{margin:calc(-1*var(--aw-s2)) 0 0;padding:0 0 0 var(--aw-s5);max-height:30vh;overflow:auto;font-family:var(--aw-mono,monospace);font-size:var(--aw-fs)}
+.aw-dialog--lg{min-width:min(520px,92vw)}
+.aw-dialog--xl{min-width:min(560px,92vw)}
+.aw-dialog-actions{display:flex;flex-direction:row;justify-content:flex-end;gap:var(--aw-s2);width:100%}
+.aw-prewrap{white-space:pre-wrap;overflow-wrap:anywhere}     /* a long path in the dialog summary wraps, it does not overflow */
+.aw-error-text{color:var(--aw-danger);font-size:var(--aw-fs)}
+.aw-warn-text{color:var(--aw-warn);font-size:var(--aw-fs)}
+/* branch menu (branch badge) and branch submenu: a floating layer, --aw-row-h rows */
+.aw-bm{min-width:320px;max-width:480px;max-height:70vh;overflow:auto}
+.aw-bm-sub{min-width:240px}
+.aw-bm-search{padding:var(--aw-s2) var(--aw-s3) var(--aw-s1)}
+.aw-bm-item{min-height:var(--aw-row-h);display:flex;flex-wrap:nowrap;align-items:center;gap:var(--aw-s2)}
+.aw-bm-ic{font-size:16px;width:16px;flex:none;color:var(--aw-mute)}
+.aw-bm-name{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.aw-bm-ab{flex:none;color:var(--aw-mute);font-size:var(--aw-fs-tag)}
+.aw-bm-group{font-weight:600;color:var(--aw-mute)}
+/* an item with a second line (⋮ menu › GitHub: code branch); flex:none, because at the right edge Quasar rounds the
+   menu width down and a shrunk column would cut the branch name into "…" by a fraction of a pixel */
+.aw-bm-text{flex:none;max-width:320px;display:flex;flex-direction:column;padding:var(--aw-s1) 0}
+.aw-bm-detail{color:var(--aw-mute);font-size:var(--aw-fs);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* a hovered/selected menu row is --aw-line: --aw-mute on it drops below 4.5 : 1 in three themes */
+body .q-menu .q-item:is(:hover,:focus,.q-manual-focusable--focused) :is(.aw-bm-detail,.aw-bm-ab,.aw-bm-up,.aw-kbd){
+  color:var(--aw-text-2)}
+.aw-bm-op{padding:var(--aw-s1) var(--aw-s4);font-weight:600;color:var(--aw-warn)}
+.aw-bm-empty{padding:var(--aw-s2) var(--aw-s4);color:var(--aw-mute)}
+.aw-filelist{max-height:140px;overflow:auto;width:100%;gap:0}
+.aw-filelist--all{max-height:none}       /* a notification with at most 10 + "… and M more": the whole list visible */
+/* Refactor › Rename: reference preview (old struck through on red, new on green, like diff lines) */
+.aw-ref-dialog{min-width:min(820px,92vw)}
+.aw-ref-list{max-height:60vh;overflow:auto;width:100%;gap:0}
+.aw-ref-old{background:var(--aw-del-bg);text-decoration:line-through}
+.aw-ref-new{background:var(--aw-add-bg)}
+.aw-ref-ctx,.aw-ref-old,.aw-ref-new{font-family:var(--aw-mono);white-space:pre}
+.aw-measure{max-width:420px}
+.aw-span-all{grid-column:1 / -1}
+.aw-page-head{gap:var(--aw-s1);width:100%}
+.aw-page-actions{display:flex;flex-direction:row;flex-wrap:wrap;gap:var(--aw-s2)}
+.aw-recent{width:100%;gap:0}
+.aw-recent .aw-row{padding:var(--aw-s1) var(--aw-s3);border-bottom:1px solid var(--aw-line);border-radius:0}
+.aw-recent .aw-row:last-child{border-bottom:0}
+.aw-card-body{display:flex;flex-direction:column;gap:var(--aw-s2);width:100%;padding:var(--aw-s3)}
+
+/* empty state of the bottom Messages tab (run 409, review 8/8); text from the catalog via --aw-msg-empty
+   (chrome.py) */
+.aw-msg .q-scrollarea__content:empty::before { content: var(--aw-msg-empty, ""); display: block; padding: var(--aw-s3) var(--aw-pad-x);
+  color: var(--aw-mute); font-family: var(--aw-ui); font-size: var(--aw-fs); }
+
+/* --- project tabs in the top bar (JetBrains: project as a window tab) ------------------------------------------- */
+.aw-title .aw-ptabs{display:flex;flex-direction:row;align-items:center;gap:var(--aw-s1);flex:0 1 auto;min-width:0;
+  overflow-x:auto;overflow-y:hidden}
+.aw-title .aw-ptabs::-webkit-scrollbar{display:none}
+.aw-ptab{display:flex;flex-direction:row;align-items:center;gap:var(--aw-s1);height:var(--aw-ctl-h);max-width:200px;
+  padding:0 var(--aw-s1) 0 var(--aw-s3);border-radius:var(--aw-r);color:var(--aw-mute);cursor:pointer;flex:none;
+  white-space:nowrap;transition:background-color var(--aw-t)}
+.aw-ptab .q-icon{font-size:var(--aw-ic);flex:none}
+.aw-ptab .aw-name{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.aw-ptab:hover{background:var(--aw-raise);color:var(--aw-text)}
+.aw-ptab:focus-visible{outline:2px solid var(--aw-acc-ring);outline-offset:-2px}
+.aw-ptab--on{background:var(--aw-surf);color:var(--aw-text);font-weight:500;box-shadow:inset 0 0 0 1px var(--aw-line)}
+.aw-ptab--on:hover{background:var(--aw-surf)}
+.aw-ptab--on .q-icon{color:var(--aw-text)}
+.aw-ptab-run{font-size:var(--aw-fs-tag);font-weight:600;line-height:16px;min-width:16px;padding:0 var(--aw-s1);
+  border-radius:var(--aw-r-sm);text-align:center;color:var(--aw-ok);background:var(--aw-tag-done-bg)}
+.aw-ptab .aw-ptab-x{width:18px;height:18px;min-height:18px;min-width:18px;padding:0;color:var(--aw-mute);
+  opacity:0;transition:opacity var(--aw-t)}
+.aw-ptab .aw-ptab-x .q-icon{font-size:12px}
+.aw-ptab:hover .aw-ptab-x,.aw-ptab--on .aw-ptab-x,.aw-ptab:focus-within .aw-ptab-x{opacity:1}
+.aw-ptab .aw-ptab-x:hover{background:var(--aw-line);color:var(--aw-text)}
+.aw-title .aw-ptab-add{flex:none}
+/* ▾ all open projects: only when the project tabs do not fit in the bar (assets/tabs.js sets the class) */
+.aw-title .aw-ptabs-more{display:none;flex:none}
+.aw-title .aw-ptabs.aw-ptabs--overflow+.aw-ptabs-more{display:inline-flex}
+body .q-menu .q-item[aria-current=true]{font-weight:600;color:var(--aw-text)}
+/* the "Projects" view in the left panel */
+.aw-prow{cursor:pointer;flex-wrap:nowrap;white-space:nowrap;width:100%}
+.aw-prow .aw-name{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.aw-prow .aw-name.aw-dim{flex-shrink:100}      /* in a narrow panel the branch shortens first, the project name stays readable */
+.aw-prow .aw-chg-act{opacity:0;min-height:20px;padding:0 2px;transition:opacity var(--aw-t)}
+.aw-prow-sess{padding-left:calc(var(--aw-pad-x) + 20px);color:var(--aw-mute);flex-wrap:nowrap;width:100%;cursor:pointer}
+.aw-prow-sess .aw-name{overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+/* --- Changes panel: checkboxes and commit of the selected ------------------------------------------------------ */
+.aw-chk{flex:none;margin:0 -2px}
+.aw-chk .q-checkbox__inner{font-size:28px;width:20px;min-width:20px;height:20px;color:var(--aw-mute)}
+.aw-chg-head{flex-wrap:nowrap}
+/* separator between groups: dashed (inside a panel) */
+.aw-chg-row+.aw-chg-head,.aw-chg-head+.aw-chg-head{border-top:1px dashed var(--aw-line-dash);margin-top:var(--aw-s2)}
+.aw-chg-row .aw-chg-act{opacity:0;min-height:20px;padding:0 2px;transition:opacity var(--aw-t)}
+.aw-chg-row:hover .aw-chg-act,.aw-chg-row:focus-within .aw-chg-act,.aw-prow:hover .aw-chg-act,
+.aw-prow:focus-within .aw-chg-act{opacity:1}
+.aw-chg-part{flex:none}
+.aw-commit{flex:none;display:flex;flex-direction:column;gap:var(--aw-s2);padding:var(--aw-s3);width:100%;
+  border-top:1px dashed var(--aw-line-dash);background:var(--aw-surf);container-type:inline-size}
+.aw-commit-sum{gap:var(--aw-s2);min-height:var(--aw-row-h);width:100%}
+.aw-commit-sum .q-icon{font-size:var(--aw-ic);color:var(--aw-mute);flex:none}
+/* the summary wraps (does not shorten): in a narrow panel "…" would hide how many files go into the commit */
+.aw-commit-sum .aw-name{white-space:normal;min-width:0}
+.aw-commit-detail{max-height:120px;overflow:auto;width:100%;padding:0 var(--aw-s2)}
+.aw-commit-notes{gap:2px;width:100%}
+.aw-commit-note{color:var(--aw-warn)}
+.aw-commit-body textarea{min-height:52px;max-height:160px}
+.aw-commit-hint:empty{display:none}
+.aw-commit-actions{gap:var(--aw-s2);width:100%;flex-wrap:nowrap;min-width:0}
+.aw-commit-actions>.q-btn{flex:none}
+/* "Commit & Push…" fills the rest and shrinks with "…"; "Commit" does not — both stay within the panel width */
+.aw-commit-actions .aw-splitbtn{flex:1 1 0;min-width:0}
+.aw-commit-actions .aw-splitbtn-main{flex:1 1 0;min-width:0}
+.aw-commit-actions .aw-splitbtn-main .q-btn__content{min-width:0;overflow:hidden}
+.aw-commit-actions .aw-splitbtn-main .q-btn__content>.block{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.aw-commit-kbd{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* narrow panel (the minimum 264 px): no shortcut hint and a narrower padding — "Commit in Push…" fits without "…" */
+@container (max-width:300px){.aw-commit-kbd{display:none}
+  body .aw-commit-actions>.q-btn.aw-btn,body .aw-commit-actions .q-btn.aw-btn.aw-splitbtn-main{padding:0 var(--aw-s2)}}
+
+/* --- Merge Tool in a modal dialog over the workspace ----------------------------------------------------------- */
+.aw-merge-host{display:contents}
+.q-dialog__inner--minimized>.aw-merge-dialog{max-width:96vw}
+.aw-merge-dialog:focus{outline:none}        /* the card focus is only for Esc; the components inside it have the ring */
+.aw-merge-dialog{width:min(1480px,96vw);height:min(920px,92vh);max-height:92vh;display:flex;flex-direction:column;
+  flex-wrap:nowrap;padding:0;gap:0;overflow:hidden;background:var(--aw-surf);border:1px solid var(--aw-line);
+  border-radius:var(--aw-r-lg);box-shadow:var(--aw-shadow)}
+.aw-mdlg-head{display:flex;flex-direction:row;align-items:center;gap:var(--aw-s3);padding:var(--aw-s3) var(--aw-s4);
+  flex:none;min-width:0;border-bottom:1px solid var(--aw-line);background:var(--aw-ink)}
+.aw-mdlg-ic{font-size:20px;color:var(--aw-text);flex:none}
+.aw-mdlg-title{min-width:0;flex:0 1 auto}
+.aw-mdlg-title .aw-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.aw-mdlg-op{max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.aw-mdlg-pos{flex:none}
+.aw-merge-dialog>.aw-banner,.aw-merge-dialog>.aw-mdlg-head{flex:none;width:100%;box-sizing:border-box}
+.aw-merge-body{flex:1;min-height:0;display:flex;flex-direction:column;flex-wrap:nowrap;overflow:hidden}
+.aw-merge-body>.aw-merge-split{flex:1 1 0px;min-height:180px}
+.aw-merge-swatch{width:10px;height:10px;border-radius:2px;flex:none}
+.aw-merge-swatch.aw-cm-cur{background:var(--aw-cur-ln)}
+.aw-merge-swatch.aw-cm-inc{background:var(--aw-inc-ln)}
+.aw-merge-done{flex:1;justify-content:center;align-items:center;gap:var(--aw-s3);text-align:center;padding:var(--aw-s6)}
+.aw-merge-done .q-icon{font-size:32px;color:var(--aw-ok)}
+.aw-merge-facts{flex:1;min-height:0;overflow:auto}
+.aw-merge-body>.aw-merge-bar,.aw-merge-body>.aw-merge-hint,.aw-merge-body>.aw-merge-foot{width:100%;box-sizing:border-box}
+
+/* --- Merge: links between panes, arrows, a readable unresolved part (DESIGN §4.2) ------------------------------ */
+.aw-merge-mid{height:100%;width:100%;min-width:0;align-items:stretch;flex-wrap:nowrap}
+.aw-merge-mid>.aw-merge-col{flex:1 1 0px;min-width:0}
+.aw-mg-host{flex:none;width:52px;height:100%;position:relative;background:var(--aw-code);box-sizing:border-box;
+  border-top:1px solid var(--aw-line);border-left:1px solid var(--aw-line-soft);border-right:1px solid var(--aw-line-soft)}
+/* the column header runs unbroken across the border with the bands */
+.aw-mg-host:before{content:"";position:absolute;left:-1px;right:-1px;top:0;height:var(--aw-h-head);box-sizing:border-box;
+  background:var(--aw-surf);border-bottom:1px solid var(--aw-line)}
+/* overflow visible: the band also covers 1 px of the host borders so the line does not cut it (clipPath cuts it
+   vertically) */
+.aw-mg{position:absolute;inset:0;overflow:visible}
+.aw-mg-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+/* the band is a surface without an outline in the tone of the lines it links; the gutter with numbers gets the same
+   tone (merge_links.js sets it) */
+.aw-mg-p{fill:var(--aw-mg-mod-bg);stroke:var(--aw-mg-mod-ln);stroke-width:0}
+.aw-mg-p--conf{fill:var(--aw-mg-conf-bg);stroke:var(--aw-mg-conf-ln)}
+.aw-mg-p--used{fill:var(--aw-done-bg);stroke:var(--aw-done-ln)}
+.aw-mg-p--other{fill:var(--aw-mg-del-bg);stroke:var(--aw-mg-del-ln)}
+.aw-mg-p--manual{fill:var(--aw-mg-del-bg);stroke:var(--aw-mg-del-ln)}
+.aw-mg-p--modified,.aw-mg-p--modified-ok{fill:var(--aw-mg-mod-bg);stroke:var(--aw-mg-mod-ln)}
+.aw-mg-p--added,.aw-mg-p--added-ok{fill:var(--aw-mg-add-bg);stroke:var(--aw-mg-add-ln)}
+.aw-mg-p--deleted,.aw-mg-p--deleted-ok{fill:var(--aw-mg-del-bg);stroke:var(--aw-mg-del-ln)}
+/* an applied non-conflicting change: the band has the same tone as the lines on both ends (no fading) */
+.aw-mg-p--line{fill:none;stroke-width:1}
+/* current conflict: the same light tone as in the editor lines, no frame */
+.aw-mg-p--cur{fill:var(--aw-mg-sel);fill-opacity:1}
+.aw-mg-btn{position:absolute;width:21px;height:20px;padding:0;margin:0;text-align:center;cursor:pointer;
+  font:500 23px/18px var(--aw-mono);color:var(--aw-text);background:transparent;
+  border:0;border-radius:var(--aw-r-sm)}
+.aw-mg-btn:hover{background:var(--aw-surf);color:var(--aw-text);box-shadow:0 0 0 1px var(--aw-line)}
+.aw-mg-btn:active{background:var(--aw-line)}
+.aw-mg-btn:focus-visible{outline:2px solid var(--aw-acc-text);outline-offset:1px}
+.aw-mg-btn--add{width:30px}
+/* "×" (reject this part) is next to the arrow, quieter than it: the arrow stays the main action */
+.aw-mg-btn--x{font-size:18px;color:var(--aw-text-2)}
+.aw-mg--left .aw-mg-btn{left:3px}
+.aw-mg--left .aw-mg-btn--1{left:25px}
+.aw-mg--right .aw-mg-btn{right:3px}
+.aw-mg--right .aw-mg-btn--1{right:25px}
+/* change and conflict lines: fill only (no left line), so the band continues without a break */
+.aw-cm-cf{background:var(--aw-mg-conf-bg)}
+.aw-cm-cf--done{background:var(--aw-mg-del-bg)}
+.aw-cm-cf--used{background:var(--aw-done-bg)}
+.aw-cm-ch--modified{background:var(--aw-mg-mod-bg)}
+.aw-cm-ch--added{background:var(--aw-mg-add-bg)}
+.aw-cm-gap-above{box-shadow:inset 0 2px var(--aw-mg-del-ln)}
+.aw-cm-gap-below{box-shadow:inset 0 -2px var(--aw-mg-del-ln)}
+/* the unresolved part in the result (base or a hand-edited middle) is one surface in the conflict tone, without a
+   left line, so the band continues from both sides without a break; a lower weight than .aw-cm-sel, so the tone of
+   the current conflict stays */
+.cm-line.aw-cm-unres{background-image:none;background-color:var(--aw-mg-conf-bg);box-shadow:none}
+/* an empty unresolved part: a line in the conflict tone where the result will be */
+.aw-cm-gap-above.aw-cm-gap--unres{box-shadow:inset 0 2px var(--aw-mg-conf-ln)}
+/* the base may break the syntax (e.g. half a block in Markdown): the unresolved part stays in the plain font */
+.aw-editor .cm-line.aw-cm-unres span{font-weight:inherit !important;font-size:inherit !important;text-decoration:none !important}
+/* drop-down list of all conflicts next to the position badge */
+.aw-merge-menu{min-width:180px;max-height:320px}
+/* height and padding of the row come from the shared `body .q-item` rule */
+.aw-merge-menu-item{display:flex;align-items:center;justify-content:space-between;gap:var(--aw-s4)}
+.aw-merge-menu-item--on{background:var(--aw-acc-tint)}
+.aw-cm-done--l{box-shadow:inset 3px 0 0 var(--aw-cur-ln)}
+.aw-cm-done--r{box-shadow:inset 3px 0 0 var(--aw-inc-ln)}
+.aw-cm-ap{background:var(--aw-mg-mod-bg)}
+.aw-cm-ap--added{background:var(--aw-mg-add-bg)}
+.aw-cm-ap--left{box-shadow:inset 3px 0 0 var(--aw-cur-ln)}
+.aw-cm-ap--right{box-shadow:inset 3px 0 0 var(--aw-inc-ln)}
+.aw-merge-hintrow{width:100%;box-sizing:border-box;align-items:center;gap:var(--aw-s4);padding:0 var(--aw-s5) 0 0;flex:none}
+/* the hint is one line with an ellipsis (the whole text is in the tooltip on hover), the legend stays whole */
+.aw-merge-hintrow>.aw-merge-hint{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aw-merge-legend{gap:var(--aw-s4);align-items:center;flex:none}
+.aw-merge-leg{gap:var(--aw-s1);align-items:center}
+.aw-merge-swatch--left{background:var(--aw-cur-ln)}
+.aw-merge-swatch--right{background:var(--aw-inc-ln)}
+.aw-merge-swatch--conf{background:var(--aw-mg-conf-ln)}
+.aw-merge-swatch--modified{background:var(--aw-mg-mod-ln)}
+.aw-merge-swatch--added{background:var(--aw-mg-add-ln)}
+.aw-merge-swatch--deleted{background:var(--aw-mg-del-ln)}
+.aw-merge-swatch--ok{background:var(--aw-done-ln)}
+@media (max-width:1180px){.aw-merge-legend{display:none}}
+
+/* --- the "Conflicts" window ------------------------------------------------------------------------------------ */
+body .q-card.aw-cdlg{width:min(1000px,94vw);max-width:94vw;max-height:88vh;display:flex;flex-direction:column;
+  gap:var(--aw-s3)}
+.aw-cdlg-head,.aw-cdlg-tools,.aw-cdlg-acts{width:100%;align-items:center;gap:var(--aw-s3)}
+.aw-cdlg-search{flex:1 1 auto;max-width:360px}
+.aw-ctable{width:100%;display:flex;flex-direction:column;min-height:0;flex:1 1 auto;background:var(--aw-surf);
+  border:1px solid var(--aw-line-strong);border-radius:var(--aw-r)}
+.aw-ctable-head,.aw-ctable-row{display:grid;align-items:center;column-gap:var(--aw-s4);padding:0 var(--aw-s3);
+  grid-template-columns:minmax(180px,2fr) minmax(130px,1.3fr) minmax(130px,1.3fr) minmax(150px,1fr)}
+.aw-ctable-head{min-height:var(--aw-h-head);font-weight:600;color:var(--aw-mute);border-bottom:1px solid var(--aw-line)}
+.aw-ctable-body{overflow:auto;max-height:min(420px,48vh);min-height:var(--aw-row-h)}
+.aw-ctable-row{min-height:var(--aw-row-h);cursor:pointer}
+.aw-ctable-row:hover{background:var(--aw-tab-hover)}
+.aw-ctable-row.aw-row--on,.aw-ctable-row.aw-row--on:hover{background:var(--aw-acc-tint);font-weight:500}
+.aw-ctable-row.aw-row--muted{cursor:default}
+.aw-ctable-row:focus-visible{outline:2px solid var(--aw-acc-text);outline-offset:-2px}
+.aw-ctable-folder{display:flex;align-items:center;gap:var(--aw-s2);min-height:var(--aw-row-h);padding:0 var(--aw-s3);
+  color:var(--aw-mute)}
+.aw-ctable-folder .q-icon,.aw-ctable-name .q-icon,.aw-ctable-side .q-icon{font-size:var(--aw-ic);flex:none}
+.aw-ctable-name,.aw-ctable-side,.aw-ctable-state{display:flex;flex-direction:row;align-items:center;gap:var(--aw-s2);
+  min-width:0;white-space:nowrap}
+.aw-ctable-name .aw-name,.aw-ctable-side .aw-name,.aw-ctable-state .aw-name{overflow:hidden;text-overflow:ellipsis;
+  min-width:0}
+.aw-ctable-row--in .aw-ctable-name{padding-left:20px}
+.aw-ctable-state{justify-content:flex-end}
+.aw-ctable-empty{padding:var(--aw-s3)}
+.aw-side-ic{color:var(--aw-mute)}
+.aw-side-ic--modified{color:var(--aw-modified)}
+.aw-side-ic--added{color:var(--aw-ok)}
+.aw-side-ic--deleted{color:var(--aw-danger)}
+.aw-side-ic--renamed_from,.aw-side-ic--renamed_to{color:var(--aw-renamed)}
+.aw-banner--ok{border:1px solid var(--aw-done-ln);border-radius:var(--aw-r);width:100%;box-sizing:border-box}
+.aw-banner--ok .q-icon{color:var(--aw-ok)}
+
+/* --- Git panel (§4.1, after JetBrains Git/Log): current branch without a card, branch tree, recent commits with the
+   graph ------ */
+.aw-git{padding-bottom:var(--aw-s3)}
+.aw-gcur{display:flex;flex-direction:column;width:100%;min-width:0;box-sizing:border-box;
+  padding:var(--aw-s2) var(--aw-pad-x) var(--aw-s3) var(--aw-s3)}
+.aw-gcur-top{gap:var(--aw-s2);min-height:28px;width:100%;min-width:0;flex-wrap:nowrap;align-items:center}
+.aw-gcur-top .aw-gic{font-size:18px}
+.aw-gcur-name{font-size:var(--aw-fs-head);font-weight:600;color:var(--aw-text);flex:0 1 auto}
+.aw-gcur .aw-sync{margin-left:auto}
+.aw-gcur-line{gap:var(--aw-s2);width:100%;min-width:0;color:var(--aw-mute);font-size:var(--aw-fs-tag);line-height:20px;
+  flex-wrap:nowrap}
+.aw-gcur-line .q-icon{font-size:14px;width:18px;flex:none;color:var(--aw-mute)}
+.aw-gcur-line .aw-gcur-key{flex:none;color:var(--aw-mute)}
+.aw-gcur-line .aw-gcur-val{color:var(--aw-text)}
+/* section header (Branches, Recent commits, Connection, Repositories): a thin line above it separates sections */
+.aw-gsec{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:var(--aw-s2);width:100%;
+  min-height:32px;padding:var(--aw-s1) var(--aw-s1) 0 var(--aw-s3);box-sizing:border-box;border-top:1px solid var(--aw-line);
+  font-size:var(--aw-fs);font-weight:600;color:var(--aw-mute)}
+.aw-gsec>.aw-name{flex:0 1 auto}
+.aw-gic{font-size:var(--aw-ic);flex:none;color:var(--aw-mute)}
+.aw-row .aw-gic--cur,.aw-gic--cur,.aw-row .aw-gic--star{color:var(--aw-ref-head)}
+.aw-sync{gap:var(--aw-s1);flex:none}
+.aw-sync-chip{font:500 var(--aw-fs-tag)/16px var(--aw-mono);padding:0 5px;border-radius:var(--aw-r-sm);flex:none;
+  background:var(--aw-raise);color:var(--aw-mute);font-variant-numeric:tabular-nums}
+.aw-sync-chip--out{background:var(--aw-tag-done-bg);color:var(--aw-ok)}
+.aw-sync-chip--in{background:var(--aw-tag-ready-bg);color:var(--aw-info)}
+/* clickable ↑N / ↓M (Git panel, status bar): badge look, outline on hover and focus */
+body .q-btn.aw-sync-chip--btn{min-height:16px;height:16px;padding:0 5px;font:500 var(--aw-fs-tag)/16px var(--aw-mono);
+  border-radius:var(--aw-r-sm);cursor:pointer}
+body .q-btn.aw-sync-chip--btn .q-btn__content{min-height:16px}
+body .q-btn.aw-sync-chip--btn:hover{box-shadow:inset 0 0 0 1px currentColor}
+/* Quasar's `.no-outline` has !important: so the focus ring (2 px, like :focus-visible) is a shadow */
+body .q-btn.aw-sync-chip--btn:focus-visible{box-shadow:0 0 0 2px var(--aw-acc-text)}
+/* branch tree: each level 16 px; a leaf has an empty arrow slot, so icons and names are in columns (JetBrains) */
+.aw-gtree{padding-right:2px;margin:0 var(--aw-s1)}
+.aw-gtree--grp{cursor:pointer;color:var(--aw-text);font-weight:500}
+.aw-gtree--d0{padding-left:var(--aw-s1)}
+.aw-gtree--d1{padding-left:20px}
+.aw-gtree--d2{padding-left:36px}
+.aw-row .aw-gtree-chev{font-size:16px;width:16px}
+.aw-gtree-sp{width:16px;flex:none}
+.aw-gtree--cur .aw-name{font-weight:600}
+.aw-gtree-n{font-size:var(--aw-fs-tag);color:var(--aw-mute);font-variant-numeric:tabular-nums}
+.aw-gtree .aw-gtree-more{opacity:0;transition:opacity var(--aw-t)}
+.aw-gtree:hover .aw-gtree-more,.aw-gtree:focus-within .aw-gtree-more,.aw-gtree-more[aria-expanded="true"]{opacity:1}
+/* --- GitHub panel (§4.1, like the Git panel): account row, API · Git access, repositories without horizontal
+   overflow - */
+.aw-gh{padding-bottom:var(--aw-s3);min-width:0}
+.aw-ghpad{width:100%;padding:var(--aw-s3);box-sizing:border-box}
+.aw-ghacct{gap:var(--aw-s2);width:100%;min-width:0;align-items:center;box-sizing:border-box;
+  padding:var(--aw-s2) var(--aw-s1) var(--aw-s1) var(--aw-s3)}
+.aw-avatar.aw-avatar--sm{width:28px;height:28px;border-radius:var(--aw-r)}
+.aw-ghacct-name{font-size:var(--aw-fs-head);font-weight:600;color:var(--aw-text);line-height:18px}
+.aw-ghacct-host{font-size:var(--aw-fs-tag);color:var(--aw-mute);line-height:16px}
+.aw-ghacc{width:100%;min-width:0;box-sizing:border-box;padding:var(--aw-s1) var(--aw-pad-x) var(--aw-s3) var(--aw-s3)}
+.aw-ghacc-key{min-width:28px}
+.aw-ghacc-act{margin-left:-6px;padding-top:2px}
+.aw-ghsearch{align-self:stretch;margin:var(--aw-s1) var(--aw-s2) var(--aw-s1) var(--aw-s3)}
+.aw-ghlist{width:100%;min-width:0;padding:0 var(--aw-s1);box-sizing:border-box}
+.aw-ghbanner{margin:var(--aw-s2)}
+/* the "Input history" view (DESIGN §4.1 left panel): search + Clear, groups by day, 24 px row:
+   time · first line of the text with "…" · images (icon + count) · "Open chat" on hover or focus */
+.aw-hist{min-width:0}
+.aw-hist-bar{align-items:center;gap:var(--aw-s1);width:100%;min-width:0;padding:var(--aw-s1) var(--aw-s1) var(--aw-s1) var(--aw-s2);
+  box-sizing:border-box}
+.aw-hist-search{flex:1;min-width:0}
+.aw-hist-list{min-width:0}
+.aw-hist-row{cursor:pointer;width:100%;box-sizing:border-box}
+.aw-hist-time{flex:none;color:var(--aw-mute)}
+.aw-hist-text{flex:1}
+.aw-hist-imgs{flex:none;align-items:center;gap:var(--aw-s1);color:var(--aw-mute)}
+.aw-hist-open{opacity:0;min-height:20px;padding:0 2px;transition:opacity var(--aw-t)}
+.aw-hist-row:hover .aw-hist-open,.aw-hist-row:focus-within .aw-hist-open{opacity:1}
+.aw-hist-more{padding:var(--aw-s2) var(--aw-pad-x)}
+/* repository row: name (owner muted unless it is the signed-in one) and description on one line with "…"; on the
+   right the last push time, replaced on hover, focus or selection by Clone and Open in browser (same grid cell) */
+.aw-ghrepo{display:flex;flex-direction:row;align-items:center;gap:var(--aw-s2);width:100%;min-width:0;min-height:40px;
+  padding:var(--aw-s1) var(--aw-s1) var(--aw-s1) var(--aw-s2);box-sizing:border-box;border-radius:var(--aw-r);
+  cursor:pointer;transition:background-color var(--aw-t)}
+.aw-ghrepo:hover{background:var(--aw-tab-hover)}
+.aw-ghrepo:active{background:var(--aw-line)}
+.aw-ghrepo:focus-visible{outline-offset:-2px}
+.aw-ghrepo .aw-ghrepo-ic{font-size:16px;flex:none;color:var(--aw-mute)}
+/* ui.column has align-items:flex-start: without stretch the description is as wide as its content, does not shorten
+   and overflows the panel */
+.aw-ghrepo .aw-ghrepo-text{flex:1;min-width:0;align-items:stretch}
+.aw-ghrepo-top{gap:0;width:100%;min-width:0;align-items:baseline}
+.aw-ghrepo-owner{flex:0 1 auto;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--aw-mute)}
+.aw-ghrepo-name{flex:0 1 auto;font-weight:500;color:var(--aw-text)}
+.aw-ghrepo-here{margin-left:var(--aw-s2);flex:none}
+.aw-ghrepo-desc{font-size:var(--aw-fs-tag);line-height:16px;color:var(--aw-mute)}
+.aw-ghrepo-end{display:grid;flex:none;justify-items:end;align-items:center}
+.aw-ghrepo-end>*{grid-area:1/1}
+.aw-ghrepo-when{font-size:var(--aw-fs-tag);color:var(--aw-mute);white-space:nowrap;transition:opacity var(--aw-t)}
+.aw-ghrepo-acts{gap:0;opacity:0;transition:opacity var(--aw-t)}
+.aw-ghrepo:hover .aw-ghrepo-acts,.aw-ghrepo:focus-within .aw-ghrepo-acts,.aw-ghrepo.aw-row--on .aw-ghrepo-acts{opacity:1}
+.aw-ghrepo:hover .aw-ghrepo-when,.aw-ghrepo:focus-within .aw-ghrepo-when,.aw-ghrepo.aw-row--on .aw-ghrepo-when{opacity:0}
+/* signed out: a short empty state with actions */
+.aw-ghout{align-items:center;text-align:center;gap:var(--aw-s2);width:100%;box-sizing:border-box;
+  padding:var(--aw-s6) var(--aw-s4) var(--aw-s4)}
+.aw-ghout .aw-ghout-ic{font-size:40px;color:var(--aw-mute)}
+.aw-ghout-title{font-weight:600;color:var(--aw-text)}
+.aw-ghout-acts{gap:var(--aw-s2);justify-content:center;flex-wrap:wrap;padding-top:var(--aw-s2)}
+.aw-ghout-foot{font-size:var(--aw-fs-tag);padding-top:var(--aw-s3)}
+/* sign-in in the browser: device code — large, spaced, selectable */
+.aw-ghcode{align-self:center;font-size:24px;line-height:32px;font-weight:600;letter-spacing:.12em;user-select:all;
+  padding:var(--aw-s2) var(--aw-s4);border:1px solid var(--aw-line-strong);border-radius:var(--aw-r-sm);
+  background:var(--aw-raise);color:var(--aw-text)}
+.aw-ghcode-acts{gap:var(--aw-s2);justify-content:center;width:100%}
+.aw-ghskel{width:100%;padding:var(--aw-s3);box-sizing:border-box}
+.aw-skel.aw-ghskel-av{width:28px;height:28px;flex:none}
+.aw-skel.aw-ghskel-line{height:14px;width:50%}
+.aw-skel.aw-ghskel-row{height:32px}
+/* graph: smooth lines (round caps, precise rendering) */
+.aw-lg-e{stroke-linecap:round;stroke-linejoin:round;shape-rendering:geometricPrecision}
+.aw-lg-n{shape-rendering:geometricPrecision}
+
+/* --- split button (action | ▾ menu): Push in the Push dialog, "Commit & Push…" in the Changes panel ----------- */
+.aw-splitbtn{display:inline-flex;flex:none;align-items:stretch}
+body .q-btn.aw-btn.aw-splitbtn-main{border-top-right-radius:0;border-bottom-right-radius:0}
+body .q-btn.aw-btn.aw-splitbtn-more{border-top-left-radius:0;border-bottom-left-radius:0;width:24px;min-width:24px;
+  padding:0;margin-left:-1px}
+body .q-btn.aw-btn.aw-btn--pri.aw-splitbtn-more{margin-left:1px}
+
+/* --- the "Push commits" dialog (§4.12): target and commits on the left, files of the selected commit on the right - */
+body .q-card.aw-dialog.aw-push{padding:0;gap:0;width:min(860px,94vw);max-width:94vw;height:min(560px,86vh);
+  display:flex;flex-direction:column;flex-wrap:nowrap;overflow:hidden}
+.aw-push-head{gap:var(--aw-s3);padding:var(--aw-s2) var(--aw-s3) var(--aw-s2) var(--aw-s5);width:100%;flex:none;
+  border-bottom:1px solid var(--aw-line)}
+.aw-push-head .aw-push-head-ic{font-size:18px;color:var(--aw-text)}
+.aw-push-body{flex:1;min-height:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.aw-push-left,.aw-push-right{min-width:0;min-height:0;overflow:auto;padding:var(--aw-s2)}
+.aw-push-left{border-right:1px solid var(--aw-line)}
+.aw-push-target{gap:var(--aw-s1);padding:0 var(--aw-pad-x);min-height:var(--aw-ctl-h);width:100%;min-width:0}
+.aw-push-target .aw-push-ic{font-size:var(--aw-ic);color:var(--aw-mute)}
+.aw-push-remote{flex:none;min-width:48px}
+.aw-push-remote .q-field__control,.aw-push-remote .q-field__marginal,.aw-push-remote .q-field__native{
+  min-height:22px;height:22px;padding:0;color:var(--aw-text)}
+.aw-push-remote .q-field__native>span{text-decoration:underline;text-underline-offset:2px}
+.aw-push-src{flex:0 1 auto}
+/* target branch: editable, looks like a link, as wide as the name (▾ stays next to it); a line below on focus, red
+   on error */
+.aw-push-branch{flex:0 1 auto;min-width:0}
+.aw-push-branch .q-field__native{field-sizing:content;width:auto;min-width:3ch;max-width:100%}
+.aw-push-branch .q-field__control,.aw-push-branch .q-field__marginal,.aw-push-branch .q-field__native{
+  min-height:22px;height:22px;padding:0;color:var(--aw-text)}
+.aw-push-branch:not(.q-field--focused) .q-field__native{text-decoration:underline;text-underline-offset:2px}
+.aw-push-branch.q-field--focused .q-field__control{box-shadow:inset 0 -1px 0 var(--aw-acc)}
+.aw-push-branch.aw-push-branch--err .q-field__native{color:var(--aw-danger)}
+.aw-push-branch.aw-push-branch--err .q-field__control{box-shadow:inset 0 -1px 0 var(--aw-danger)}
+body .q-btn.aw-btn--icon.aw-push-pick{width:22px;min-width:22px;height:22px;min-height:22px;flex:none}
+.aw-push-hint{padding:0 var(--aw-pad-x) var(--aw-s2)}
+.aw-push-list{width:100%}
+.aw-push-commit{padding-left:28px;cursor:pointer}
+.aw-push-dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--aw-lane-0)}
+.aw-push-empty{padding:var(--aw-s3) var(--aw-pad-x)}
+.aw-push-files{width:100%}
+.aw-push-file--in{padding-left:30px}
+.aw-push-foot{gap:var(--aw-s2);padding:var(--aw-s3) var(--aw-s5);width:100%;flex:none;border-top:1px solid var(--aw-line)}
+
+/* --- Settings window (§4.8, after JetBrains Settings): search and areas on the left, rows on an island on the right */
+body .q-card.aw-dialog.aw-setdlg{padding:0;gap:0;width:min(940px,94vw);max-width:94vw;height:min(660px,88vh);
+  display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;overflow:hidden}
+.aw-setdlg-head{flex:none;display:flex;flex-direction:row;align-items:center;gap:var(--aw-s3);min-height:44px;
+  padding:0 var(--aw-s2) 0 var(--aw-s5);border-bottom:1px solid var(--aw-line)}
+.aw-setdlg-ic{font-size:18px;color:var(--aw-mute)}
+.aw-setdlg-body{flex:1;min-height:0;display:grid;grid-template-columns:240px minmax(0,1fr)}
+.aw-setdlg-side{min-height:0;min-width:0;flex-wrap:nowrap;padding:var(--aw-s3) var(--aw-s2);
+  border-right:1px solid var(--aw-line)}
+.aw-setdlg-search{width:100%;margin-bottom:var(--aw-s2)}
+.aw-setdlg-nav{flex:1;min-height:0;overflow:auto;width:100%;flex-wrap:nowrap}
+.aw-setdlg-area{cursor:pointer;width:100%;min-height:28px}
+.aw-setdlg-main{min-height:0;min-width:0;overflow:auto;flex-wrap:nowrap;background:var(--aw-surf);
+  padding:var(--aw-s4) var(--aw-s6) var(--aw-s6)}
+.aw-setdlg-title{padding-bottom:var(--aw-s1)}
+.aw-setdlg-note{padding-bottom:var(--aw-s2)}
+.aw-setdlg-group{display:flex;flex-direction:row;align-items:center;gap:var(--aw-s2);width:100%;font-weight:600;
+  color:var(--aw-mute);margin-top:var(--aw-s5);padding-bottom:var(--aw-s1);border-bottom:1px solid var(--aw-line)}
+.aw-setdlg-group:first-child{margin-top:0}
+.aw-setdlg-group .q-icon{font-size:var(--aw-ic)}
+.aw-setdlg-foot{flex:none;display:flex;flex-direction:row;align-items:center;gap:var(--aw-s3);
+  padding:var(--aw-s3) var(--aw-s3) var(--aw-s3) var(--aw-s5);border-top:1px solid var(--aw-line)}
+.aw-setdlg-saved{gap:var(--aw-s1);color:var(--aw-mute);min-width:0}
+.aw-setdlg-saved .aw-setdlg-saved-ic{font-size:var(--aw-ic);color:var(--aw-ok)}
+.aw-setdlg .aw-set-row{gap:var(--aw-s6);padding:var(--aw-s3) 0}
+.aw-setdlg .aw-set-row>.aw-set-ctl{width:240px}
+/* Settings → Permissions (§4.8): sections with "allow" rules, a rule row (mono, badge, ✕), read only */
+.aw-perm-sec{display:flex;flex-direction:column;gap:var(--aw-s1)}
+.aw-perm-sec~.aw-perm-sec{margin-top:var(--aw-s5)}
+.aw-perm-path{flex:none;max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}
+.aw-perm-note{padding:var(--aw-s1) 0}
+.aw-perm-banner{margin:var(--aw-s1) 0}
+.aw-perm-row{gap:var(--aw-s3);min-height:28px;padding:0 var(--aw-s1);border-radius:var(--aw-r-sm)}
+.aw-perm-row:hover{background:var(--aw-raise)}
+.aw-perm-rule{flex:1;min-width:0;overflow-wrap:anywhere;font-size:var(--aw-fs)}
+.aw-perm-ro{padding:0 var(--aw-s1)}
+.aw-perm-ro-title{margin-top:var(--aw-s3)}
+.aw-perm-add{align-self:flex-start;margin-top:var(--aw-s1)}
+.aw-perm-clean{max-height:50vh;overflow:auto;margin:var(--aw-s3) 0}
+.aw-set-label{display:flex;flex-direction:column;gap:2px}
+.aw-set-name{font-weight:500;color:var(--aw-text)}
+.aw-set-meta{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--aw-s1) var(--aw-s2);
+  margin-top:2px;font-size:var(--aw-fs-tag);color:var(--aw-mute)}
+body .q-btn.aw-set-reset{min-height:18px;height:18px;padding:0 var(--aw-s1);font-size:var(--aw-fs-tag);
+  color:var(--aw-text);text-decoration:underline;text-underline-offset:2px;border-radius:var(--aw-r-sm)}
+body .q-btn.aw-set-reset .q-btn__content{min-height:18px}
+body .q-btn.aw-set-reset:hover .q-btn__content{text-decoration:underline}
+.aw-set-err{flex-basis:100%}
+.aw-set-danger{display:flex;flex-direction:column;align-items:flex-start;gap:var(--aw-s2);width:100%;
+  margin-top:var(--aw-s5);padding:var(--aw-s3) var(--aw-s4);box-sizing:border-box;background:var(--aw-raise);
+  border-radius:var(--aw-r);box-shadow:inset 3px 0 0 var(--aw-danger)}
+.aw-set-tool{width:160px;flex:none}
+.q-icon.aw-ok-ic,.aw-row .q-icon.aw-ok-ic{color:var(--aw-ok)}
+.q-icon.aw-warn-ic,.aw-row .q-icon.aw-warn-ic{color:var(--aw-warn)}
+@media (max-width:760px){.aw-setdlg-body{grid-template-columns:180px minmax(0,1fr)}
+  .aw-setdlg .aw-set-row{flex-wrap:wrap}.aw-setdlg .aw-set-row>.aw-set-ctl{width:100%}}
+
+/* --- start screen (§4.6, after JetBrains Welcome): header, recent projects, environment, shortcuts -------------- */
+/* the start screen and the tools overview share the container, so the content does not jump on switching */
+.aw-main:has(>.aw-start),.aw-main:has(>.aw-tools){max-width:1120px;margin:0 auto;padding-top:40px}
+.aw-start{display:flex;flex-direction:column;gap:var(--aw-s5);width:100%;min-width:0}
+.aw-start-hero{display:flex;flex-direction:row;align-items:center;gap:var(--aw-s4);min-width:0}
+.aw-start-logo{width:52px;height:52px;flex:none;display:flex;align-items:center;justify-content:center;
+  border-radius:var(--aw-r-island);background:var(--aw-surf);color:var(--aw-text)}
+.aw-start-logo svg{width:28px;height:28px}
+.aw-start-actions{padding-bottom:var(--aw-s1)}
+.aw-start-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--aw-s5);align-items:start;width:100%}
+@media (max-width:1099px){.aw-start-grid{grid-template-columns:minmax(0,1fr)}}
+.aw-start .aw-start-col{min-width:0;gap:var(--aw-s5);flex-wrap:nowrap}
+.aw-start-card{width:100%}
+/* the card is a ui.column (align-items:flex-start): the header stretches across the whole width, so the line is full
+   and ⟳ on the right */
+.aw-start-card>.aw-card-head{min-height:40px;padding:0 var(--aw-s2) 0 var(--aw-s4);align-self:stretch;
+  box-sizing:border-box}
+.aw-start-search{width:220px;font-weight:400}
+.aw-recent-list{width:100%;padding:var(--aw-s1)}
+.aw-recent-row{display:flex;flex-direction:row;align-items:center;gap:var(--aw-s3);width:100%;min-width:0;
+  min-height:52px;padding:var(--aw-s1) var(--aw-s2) var(--aw-s1) var(--aw-s3);box-sizing:border-box;
+  border-radius:var(--aw-r-lg);cursor:pointer;transition:background-color var(--aw-t)}
+.aw-recent-row:hover{background:var(--aw-tab-hover)}
+.aw-recent-row:active{background:var(--aw-line)}
+.aw-recent-row:focus-visible{outline-offset:-2px}
+.aw-avatar{width:32px;height:32px;flex:none;display:flex;align-items:center;justify-content:center;
+  border-radius:var(--aw-r-lg);font:600 var(--aw-fs-tag)/1 var(--aw-ui);letter-spacing:.02em;color:var(--aw-surf)}
+.aw-avatar--0{background:var(--aw-lane-0)}.aw-avatar--1{background:var(--aw-lane-1)}
+.aw-avatar--2{background:var(--aw-lane-2)}.aw-avatar--3{background:var(--aw-lane-3)}
+.aw-avatar--4{background:var(--aw-lane-4)}.aw-avatar--5{background:var(--aw-lane-5)}
+.aw-avatar--6{background:var(--aw-lane-6)}.aw-avatar--7{background:var(--aw-lane-7)}
+.aw-recent-text{flex:1;min-width:0}
+.aw-recent-name{font-weight:500;color:var(--aw-text)}
+.aw-recent-path{font-size:var(--aw-fs-tag)}
+.aw-recent-when{flex:none;color:var(--aw-mute);font-size:var(--aw-fs-tag)}
+.aw-recent-more{opacity:0;transition:opacity var(--aw-t)}
+.aw-recent-row:hover .aw-recent-more,.aw-recent-row:focus-within .aw-recent-more,
+.aw-recent-more[aria-expanded="true"]{opacity:1}
+.aw-start-list{width:100%;padding:var(--aw-s2) 0}
+.aw-start-tool{display:flex;flex-direction:row;align-items:center;gap:var(--aw-s2);min-height:28px;width:100%;
+  min-width:0;padding:0 var(--aw-s4);box-sizing:border-box}
+.aw-start-tool .q-icon{font-size:var(--aw-ic);flex:none}
+.aw-start-ver{color:var(--aw-mute);font-size:var(--aw-fs-tag);max-width:55%;text-align:right}
+.aw-skel.aw-start-skel{height:18px;margin:5px var(--aw-s4);width:auto;align-self:stretch}
+.aw-start-pad .aw-skel.aw-start-skel{margin:0}
+.aw-start-foot{width:100%;padding:var(--aw-s2) var(--aw-s4);border-top:1px solid var(--aw-line);box-sizing:border-box}
+.aw-start-pad{width:100%;padding:var(--aw-s3) var(--aw-s4);box-sizing:border-box}
+.aw-start-pad .q-icon{font-size:var(--aw-ic);flex:none}
+.aw-start-keys{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--aw-s2) var(--aw-s3);
+  width:100%;padding:var(--aw-s3) var(--aw-s4);box-sizing:border-box}
+.aw-start-kbd{gap:3px;justify-content:flex-end}
+
+/* --- Search Everywhere (2× Shift): a dialog near the top, modes, field, results, path of the selected ----------- */
+body .q-card.aw-dialog.aw-se{padding:var(--aw-s3);gap:var(--aw-s2);width:min(680px,94vw);max-width:94vw;
+  margin-top:var(--aw-s6);flex-wrap:nowrap}
+.aw-se-head{width:100%;align-items:center;justify-content:space-between;gap:var(--aw-s2);flex-wrap:nowrap}
+.aw-se-list{width:100%;max-height:min(420px,56vh);overflow:auto;flex-wrap:nowrap}
+.aw-se-group{font-size:var(--aw-fs);color:var(--aw-mute);padding:var(--aw-s2) var(--aw-s3) var(--aw-s1)}
+.aw-se-row{cursor:pointer;width:100%;flex-wrap:nowrap;white-space:nowrap;padding:0 var(--aw-s3);flex:none}
+.aw-se-name{flex:none;max-width:60%;overflow:hidden;text-overflow:ellipsis}
+.aw-se-row .aw-name{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.aw-se-text{flex:1 1 auto}
+.aw-se-where{flex:none;margin-left:auto}
+.aw-se-foot{width:100%;min-height:var(--aw-lh);padding:0 var(--aw-s3);overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;border-top:1px solid var(--aw-line);padding-top:var(--aw-s2);box-sizing:border-box}
+/* the selected result on a raised layer: --aw-acc-tint barely differs from --aw-raise, so a stronger line */
+.aw-se-row:hover{background:var(--aw-line)}
+.aw-se-row.aw-row--on,.aw-se-row.aw-row--on:hover{background:var(--aw-line-strong)}
+/* active toggle button: Quasar's .text-white (!important in a layer) beats the colour on the button — the content
+   carries it */
+.aw-seg .q-btn.bg-primary .q-btn__content,.aw-toggle .q-btn.bg-primary .q-btn__content{color:var(--aw-on-acc)}
+.aw-se-row.aw-row--on .aw-note{color:var(--aw-text)}
+/* the tree wrapper fills the panel: a right click on the empty part below the rows opens the menu for the project
+   root */
+.aw-tree-wrap{flex:1 0 auto}
+/* branch menu after JetBrains: action icons, branches indented under the group, tracked branch on the right, a note
+   about hidden ones */
+.aw-bm-search .q-field__prepend{padding-right:var(--aw-s2)}
+body .q-menu .q-item.aw-bm-branch{padding-left:calc(var(--aw-s5) + 16px)}
+.aw-bm-ic--cur{color:var(--aw-text)}
+.aw-bm-name--cur{font-weight:600}
+.aw-bm-up{flex:0 1 auto;min-width:0;max-width:40%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--aw-mute);font-size:var(--aw-fs-tag)}
+.aw-bm-group .aw-count{flex:none}
+.aw-bm-more{display:block;padding:var(--aw-s1) var(--aw-s4) var(--aw-s2) calc(var(--aw-s4) + 16px);color:var(--aw-mute);font-size:var(--aw-fs)}
+/* A field with a label (ui.input("Label"), ui.select(…, label=)): the label stands ABOVE the field. A select has
+   Quasar's padding on __control-container, not on __native. Quasar's floating label in a dense field of height
+   --aw-ctl-h covers the typed text (dialogs Open project, Clone, New branch, Token …). */
+body .q-field--outlined.q-field--labeled{padding-top:calc(var(--aw-lh) + var(--aw-s1))}
+body .q-field--outlined.q-field--labeled .q-field__label{top:calc(-1*(var(--aw-lh) + var(--aw-s1)));
+  left:calc(-1*var(--aw-s3));transform:none;max-width:none;line-height:var(--aw-lh);font-size:var(--aw-fs);
+  color:var(--aw-text-2);transition:none}
+body .q-field--outlined.q-field--labeled.q-field--focused .q-field__label{color:var(--aw-text)}
+body .q-field--outlined.q-field--labeled.q-field--error .q-field__label{color:var(--aw-danger)}
+body .q-field--outlined.q-field--labeled .q-field__native,
+body .q-field--outlined.q-field--labeled .q-field__input,
+body .q-field--outlined.q-field--labeled.q-select .q-field__control-container{padding-top:0;padding-bottom:0}
+/* a field with a button next to it (path + "Browse…"): the button aligned with the field, not with the label above */
+.aw-field-row{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-end;gap:var(--aw-s2);width:100%}
+.aw-field-grow{flex:1 1 auto;min-width:0}
+
+/* --- Islands theme — shape (DESIGN.md §2.11): what sets IntelliJ Islands Dark apart from the Hex direction that the
+   tokens do not carry. Only for the theme class; colours are still tokens. --------------------------------------- */
+/* islands without a border (the lighter frame separates them), a frame without lines below the top bar and above
+   the status bar */
+body.aw-theme-islands :is(.aw-pane,.aw-panel,.aw-cgroup){border-color:var(--aw-surf)}
+body.aw-theme-islands :is(.aw-title,.aw-status){border-color:transparent}
+/* tool window title as in IntelliJ ("Project"): interface font, sentence case, text colour */
+body.aw-theme-islands .aw-eyebrow{font:600 var(--aw-fs)/var(--aw-lh) var(--aw-ui);letter-spacing:0;text-transform:none;
+  color:var(--aw-text)}
+/* the selected row is a full surface across the whole width (blue with focus, grey without) — no ring */
+body.aw-theme-islands .aw-row--on:not(.aw-row--error){box-shadow:none}
+body.aw-theme-islands .aw-tree-row.aw-row--on .aw-tree-guide{border-left-color:transparent}
+body.aw-theme-islands .aw-se-row.aw-row--on,body.aw-theme-islands .aw-se-row.aw-row--on:hover{background:var(--aw-acc-tint)}
+/* an enabled view in the left menu: a grey surface without a ring */
+body.aw-theme-islands .q-btn.aw-rail-btn--on{box-shadow:none}
+/* a monochrome document icon (a text result in Search Everywhere) blue; file icons are coloured themselves (§2.9) */
+body.aw-theme-islands :is(.aw-row,.aw-tabs .q-tab) .q-icon:is(.aw-ic-file-text){color:var(--aw-ft-doc)}
+/* a blue checkbox and the border of a focused field (IntelliJ); --aw-acc stays light for the cursor and terminal */
+body.aw-theme-islands .q-checkbox__inner--truthy .q-checkbox__bg,
+body.aw-theme-islands .q-checkbox__inner--indet .q-checkbox__bg{background:var(--aw-acc-btn);border-color:var(--aw-acc-btn)}
+body.aw-theme-islands .q-field--outlined.q-field--focused .q-field__control:after{border-color:var(--aw-acc-btn)}
+/* code text without syntax colour is not almost white (overrides the CodeMirror theme; coloured parts stay) */
+body.aw-theme-islands .aw-editor .cm-editor{color:var(--aw-code-text)}
+/* the code surface (--aw-code) is lighter than the island as in IntelliJ; the bottom panel and terminal stay on the
+   island */
+body.aw-theme-islands :is(.aw-dock,.aw-termwrap){background:var(--aw-surf)}

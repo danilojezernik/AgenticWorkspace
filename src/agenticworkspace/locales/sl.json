@@ -1,0 +1,2738 @@
+{
+  "common": {
+    "files": {
+      "one": "{n} datoteka",
+      "two": "{n} datoteki",
+      "few": "{n} datoteke",
+      "other": "{n} datotek"
+    },
+    "on": "Vklop",
+    "off": "Izklop",
+    "close": "Zapri",
+    "cancel": "Prekliči",
+    "open": "Odpri",
+    "save": "Shrani",
+    "rename": "Preimenuj",
+    "browse": "Prebrskaj…",
+    "outside_project": "Pot je zunaj projekta.",
+    "exit_code": "izhodna koda {code}",
+    "clear": "Počisti",
+    "retry": "Poskusi znova",
+    "delete": "Izbriši",
+    "show": "Pokaži",
+    "hide": "Skrij",
+    "quoted": "»{value}«",
+    "close_tab": "Zapri zavihek",
+    "copy": "Kopiraj"
+  },
+  "git": {
+    "conflicts": {
+      "one": "{n} konflikt",
+      "two": "{n} konflikta",
+      "few": "{n} konflikti",
+      "other": "{n} konfliktov"
+    },
+    "changes": {
+      "one": "{n} sprememba",
+      "two": "{n} spremembi",
+      "few": "{n} spremembe",
+      "other": "{n} sprememb"
+    },
+    "error": {
+      "bad_name": "Ime »{path}« ni veljaven UTF-8, zato ga aplikacija ne more poslati Gitu.",
+      "bad_name_hint": "Datoteko preimenujte ali jo dodajte oziroma commitajte z Gitom v terminalu.",
+      "no_repo": "Mapa ni Git repozitorij.",
+      "no_repo_hint": "Odprite mapo, ki vsebuje repozitorij (Git se ne inicializira samodejno).",
+      "worktree_busy": "Veja je odprta v drugi mapi (vzporedna naloga ali worktree).",
+      "worktree_busy_hint": "Odprite tisto mapo ali tam preklopite na drugo vejo.",
+      "conflict": "Prišlo je do Git konflikta.",
+      "conflict_hint": "Razrešite konfliktne datoteke (desni panel, skupina Konflikti) ali prekinite postopek.",
+      "unrelated": "Veji nimata skupne zgodovine.",
+      "unrelated_hint": "Preverite, ali ste izbrali pravo vejo.",
+      "divergent": "Lokalna in oddaljena veja sta se razšli.",
+      "divergent_hint": "Izberite način pull (merge ali rebase) v Git nastavitvah.",
+      "local_changes": "Lokalne spremembe bi bile prepisane.",
+      "local_changes_hint": "Najprej naredite commit ali odstranite spremembe v prizadetih datotekah.",
+      "no_upstream": "Veja nima nastavljenega upstreama.",
+      "no_upstream_hint": "Pri pushu nastavite upstream (npr. origin/<veja>).",
+      "no_remote": "Remote ni nastavljen ali ni dosegljiv.",
+      "no_remote_hint": "Dodajte remote (git remote add origin <url>) ali preverite URL.",
+      "rejected": "Oddaljeni repozitorij je push zavrnil.",
+      "rejected_hint": "Najprej pull (združite oddaljene spremembe), nato poskusite znova.",
+      "auth": "Ni dostopa do oddaljenega repozitorija.",
+      "auth_hint": "Preverite prijavo (GitHub, upravljalnik poverilnic ali SSH ključ).",
+      "network": "Oddaljenega repozitorija ni mogoče doseči.",
+      "network_hint": "Preverite omrežje in URL remota.",
+      "no_identity": "Git ne pozna vašega imena in e-naslova.",
+      "no_identity_hint": "Nastavite user.name in user.email (Nastavitve → Git).",
+      "nothing": "Ni sprememb za commit.",
+      "nothing_hint": "Najprej dodajte datoteke v staging.",
+      "already_up_to_date": "Že posodobljeno.",
+      "exit_code": "Git je vrnil kodo {code}.",
+      "missing": "Git ni dosegljiv.",
+      "missing_hint": "Namestite Git (git-scm.com) ali ročno izberite pot v Nastavitvah.",
+      "timeout": "Git se ni odzval pravočasno.",
+      "timeout_hint": "Poskusite znova.",
+      "no_commits": "Repozitorij še nima commitov.",
+      "first_commit_hint": "Najprej naredite prvi commit.",
+      "detached": "HEAD je odklopljen.",
+      "detached_merge_hint": "Preklopite na vejo, v katero želite združiti.",
+      "bad_rev": "Veja ali commit »{ref}« ne obstaja.",
+      "bad_commit": "Neveljaven id commita.",
+      "empty_message": "Sporočilo commita je prazno.",
+      "detached_rebase_hint": "Preklopite na vejo, ki jo želite prenesti.",
+      "detached_pull_hint": "Preklopite na vejo, nato ponovite pull.",
+      "detached_push_hint": "Preklopite na vejo, nato ponovite push."
+    },
+    "clone": {
+      "default_name": "repozitorij",
+      "no_url": "Vnesite URL repozitorija.",
+      "bad_url": "URL repozitorija ni veljaven.",
+      "no_target": "Izberite ciljno mapo.",
+      "target_not_empty": "Ciljna mapa »{target}« ni prazna.",
+      "target_not_empty_hint": "Izberite drugo mapo; obstoječe datoteke se ne prepišejo.",
+      "bad_target": "Ciljne mape ni mogoče ustvariti: {error}",
+      "missing_hint": "Namestite Git (git-scm.com) ali izberite pot v Nastavitvah.",
+      "title": "Kloniraj repozitorij",
+      "intro": "Vnesite HTTPS ali SSH naslov (ali pot do lokalnega repozitorija). GitHub prijava ni potrebna, če Git do repozitorija že ima dostop.",
+      "source": "Izvor (URL)",
+      "url_placeholder": "https://github.com/lastnik/repozitorij.git",
+      "target": "Ciljna mapa",
+      "summary": "Izvor: {source}\nCilj: {target}",
+      "running": "Kloniranje poteka …",
+      "done": "Klonirano v {target}",
+      "go": "Kloniraj"
+    },
+    "preview": {
+      "old_git": "Predogled konfliktov zahteva Git 2.38 ali novejši.",
+      "same_branch": "Veje ni mogoče združiti same vase.",
+      "same_branch_hint": "Izberite drugo vejo."
+    },
+    "state": {
+      "modified": "spremenjeno",
+      "added": "dodano",
+      "deleted": "izbrisano",
+      "unchanged": "nespremenjeno",
+      "missing": "različica ni na voljo",
+      "renamed_from": "preimenovano iz {path}",
+      "renamed_to": "preimenovano v {path}",
+      "renamed": "preimenovano",
+      "copied": "kopirano",
+      "type_changed": "tip spremenjen",
+      "untracked": "nesledeno",
+      "conflict": "konflikt"
+    },
+    "status": {
+      "conflict": {
+        "both_deleted": "Izbrisano na obeh straneh",
+        "added_ours": "Dodano na naši strani",
+        "deleted_theirs": "Spremenjeno tu, izbrisano drugje",
+        "added_theirs": "Dodano na njihovi strani",
+        "deleted_ours": "Izbrisano tu, spremenjeno drugje",
+        "both_added": "Obe strani dodali datoteko",
+        "both_modified": "Obe strani spremenili"
+      },
+      "no_repo": "Ni Git repozitorij",
+      "clean": "čisto",
+      "detached": "odklopljen HEAD",
+      "detached_at": "odklopljen HEAD · {head}",
+      "gh_detached": "odklopljen HEAD — odpre se privzeta veja",
+      "gh_gone": "veje ni več na GitHubu — odpre se privzeta",
+      "gh_not_pushed": "veja še ni na GitHubu — odpre se privzeta",
+      "gh_code": "Koda na GitHubu",
+      "gh_pulls": "Pull requesti na GitHubu",
+      "gh_actions": "Actions na GitHubu",
+      "push_tip": {
+        "one": "Push: pošlje {n} commit na {upstream} ({key})",
+        "two": "Push: pošlje {n} commita na {upstream} ({key})",
+        "few": "Push: pošlje {n} commite na {upstream} ({key})",
+        "other": "Push: pošlje {n} commitov na {upstream} ({key})"
+      },
+      "push_elsewhere": "{why} Push na drugo vejo ali remote: {key}."
+    },
+    "log": {
+      "bad_rev": "Neveljavna veja ali commit.",
+      "no_rev": "Veje ali commita »{rev}« ni.",
+      "unreadable": "Commita ni mogoče prebrati.",
+      "diff_title": "{path} · {sha} ↔ starš {parent}",
+      "diff_title_first": "{path} · {sha} (prvi commit)",
+      "binary": "Binarna datoteka: besedilnih razlik ni mogoče prikazati.",
+      "file": {
+        "added": "dodana",
+        "modified": "spremenjena",
+        "deleted": "izbrisana",
+        "renamed": "preimenovana",
+        "copied": "kopirana",
+        "type_changed": "spremenjen tip"
+      },
+      "ref": {
+        "local": "lokalna veja",
+        "remote": "oddaljena veja",
+        "tag": "oznaka",
+        "head": "odklopljen HEAD"
+      },
+      "no_message": "(brez sporočila)",
+      "search_placeholder": "Išči: sporočilo, avtor ali hash …",
+      "search_label": "Išči po zgodovini",
+      "all_branches": "Vse veje",
+      "branch_label": "Veja",
+      "col": {
+        "message": "Sporočilo",
+        "author": "Avtor",
+        "date": "Datum",
+        "hash": "Hash"
+      },
+      "load_older": "Naloži starejše",
+      "detail_label": "Podrobnosti commita",
+      "branch_current": "{name} (trenutna)",
+      "matches": "Zadetkov: {n}",
+      "matches_more": "Zadetkov: {n} (prikazani prvi)",
+      "count": "Commitov: {n}",
+      "count_more": "Commitov: {n}+",
+      "search_no_graph": "Pri iskanju se graf ne riše: prikazani so le zadetki.",
+      "no_matches": "Ni commitov, ki bi ustrezali »{query}« (pregledanih do {limit}).",
+      "empty": "V tem repozitoriju še ni commitov.",
+      "pick": "Izberite commit v zgodovini.",
+      "copy_hash": "Kopiraj hash",
+      "copy_hash_tip": "Kopiraj celoten hash",
+      "committer": "Commit",
+      "first_commit": "Prvi commit (brez staršev): datoteke so primerjane s praznim stanjem.",
+      "parent": "Starš",
+      "parents": "Starši",
+      "merge_note": "Merge commit: spremenjene datoteke in razlike so prikazane glede na izbranega starša.",
+      "pick_parent": "Izberi starša v zgodovini",
+      "actions": "Dejanja",
+      "act": {
+        "new_branch": "Nova veja tukaj …",
+        "checkout": "Preklopi na ta commit …",
+        "cherry_pick": "Cherry-pick …",
+        "cherry_pick_tip": "Prenesi spremembe tega commita na trenutno vejo kot nov commit",
+        "revert": "Revert …",
+        "revert_tip": "Nov commit, ki razveljavi spremembe tega commita (zgodovina ostane)",
+        "switch": "Preklopi",
+        "compare": "Primerjaj",
+        "merge": "Merge v trenutno …",
+        "rebase": "Rebase trenutne nanjo …",
+        "rebase_tip": "Commiti trenutne veje se prenesejo na vrh »{name}« (dobijo nove id-je)"
+      },
+      "parent_note": {
+        "revert": "Revert merge commita vzame spremembe glede na {n}. starša (izbira zgoraj).",
+        "cherry_pick": "Cherry-pick merge commita vzame spremembe glede na {n}. starša (izbira zgoraj)."
+      },
+      "files": "Spremenjene datoteke ({n})",
+      "no_files": "Ta commit ne spreminja datotek glede na izbranega starša.",
+      "file_tip": "{file} — odpri razlike",
+      "copied": "Hash {sha} je kopiran."
+    },
+    "diff": {
+      "same": "Vsebina je enaka (spremenjeni so lahko le metapodatki, npr. pravice).",
+      "too_large": "Datoteka je prevelika za prikaz razlik.",
+      "image_too_large": "Slika je prevelika za predogled razlik.",
+      "no_repo": "Mapa ni Git repozitorij, zato razlik ni mogoče prikazati.",
+      "unreadable": "Datoteke ni mogoče prebrati: {error}",
+      "missing_both": "Vsebine ni mogoče prebrati (datoteka ne obstaja na nobeni strani).",
+      "size_before": "prej: {size} B",
+      "size_after": "potem: {size} B",
+      "binary": "Binarna datoteka — besedilnih razlik ni ({sizes}).",
+      "new_file": "Nova datoteka: {title}",
+      "deleted_file": "Izbrisana datoteka: {title}"
+    },
+    "op": {
+      "side_unknown": "{title}: izvor strani ni znan",
+      "source_unknown": "Izvor strani ni znan",
+      "continue": "Nadaljuj {kind}",
+      "onto": "Veja, na katero se prenaša (onto)",
+      "applying": "Vaša sprememba, ki se prenaša",
+      "current_branch": "Trenutna veja",
+      "current_commit": "Trenutni commit",
+      "changes_from": "Spremembe iz",
+      "changes_from_commit": "Spremembe iz commita",
+      "reverting_commit": "Razveljavitev commita"
+    },
+    "conflict": {
+      "kind": {
+        "both_modified": "Obe strani spremenili datoteko",
+        "both_added": "Obe strani dodali datoteko z istim imenom",
+        "deleted_right": "Spremenjeno na levi, izbrisano na desni strani",
+        "deleted_left": "Izbrisano na levi, spremenjeno na desni strani",
+        "added_left": "Dodano samo na levi strani",
+        "added_right": "Dodano samo na desni strani",
+        "both_deleted": "Izbrisano na obeh straneh",
+        "other": "Konflikt"
+      },
+      "state": {
+        "waiting": "čaka",
+        "saved": "shranjeno",
+        "resolved": "razrešeno"
+      },
+      "gone": "Datoteka ni (več) v konfliktu.",
+      "gone_hint": "Osvežite seznam konfliktov."
+    },
+    "resolve": {
+      "bad_path": "Pot ni veljavna.",
+      "outside": "Pot je zunaj projekta.",
+      "marked": "»{path}«: označena kot razrešena v Gitu.",
+      "deletion_marked": "»{path}«: izbris potrjen v Gitu.",
+      "kept_left": "»{path}«: obdržana različica leve strani.",
+      "kept_right": "»{path}«: obdržana različica desne strani.",
+      "deletion_confirmed": "»{path}«: izbris potrjen.",
+      "no_operation": "Noben postopek ni v teku.",
+      "unresolved": "Nekatere datoteke so še v konfliktu.",
+      "unresolved_hint": "Razrešite vse konfliktne datoteke, nato nadaljujte.",
+      "empty_message_hint": "Vnesite sporočilo merge commita.",
+      "merge_done": "Merge je zaključen (nastal je merge commit).",
+      "next_conflict": "Postopek se je nadaljeval, a je naslednji korak spet v konfliktu.",
+      "skipped_next_conflict": "Korak brez sprememb je preskočen, naslednji korak je spet v konfliktu.",
+      "skipped": "{title}: korak ni prinesel sprememb (so že na veji) in je preskočen.",
+      "continued": "{title}: postopek je nadaljevan.",
+      "aborted": "{title} je prekinjen."
+    },
+    "oplog": {
+      "state": {
+        "running": "Teče",
+        "ok": "Uspelo",
+        "error": "Napaka"
+      },
+      "clipped": "… (izpis je skrajšan)",
+      "unexpected": "Nepričakovana napaka: {error}",
+      "label": {
+        "fetch": "Fetch",
+        "pull": "Pull",
+        "push": "Push",
+        "merge": "Merge",
+        "cherry_pick": "Cherry-pick",
+        "revert_commit": "Revert",
+        "rebase": "Rebase",
+        "continue_operation": "Nadaljuj postopek",
+        "abort_operation": "Prekini postopek",
+        "resolve_with_side": "Sprejmi celo datoteko",
+        "mark_resolved": "Označi kot razrešeno",
+        "commit_selected": "Commit",
+        "stage": "Dodaj v staging",
+        "unstage": "Odstrani iz staginga",
+        "switch_branch": "Preklop veje",
+        "create_branch": "Nova veja",
+        "rename_branch": "Preimenuj vejo",
+        "delete_branch": "Izbriši vejo",
+        "checkout_revision": "Preklop na commit",
+        "create_task": "Vzporedna naloga",
+        "remove_task": "Pospravi nalogo",
+        "forget_task": "Pozabi nalogo"
+      },
+      "view_label": "Git opravila",
+      "intro": "Git dejanja, ki ste jih sprožili v tem projektu (od zagona aplikacije). Poverilnice so zakrite.",
+      "empty": "Ni zapisanih Git opravil. Fetch, pull, push, commit, preklop vej in reševanje konfliktov se zapišejo tukaj.",
+      "shown": "Prikazanih je zadnjih {shown} od {total} zapisov.",
+      "running_now": "Teče …",
+      "output": "Izpis Gita"
+    },
+    "branch": {
+      "bad_name": "Ime veje ni veljavno.",
+      "bad_name_hint": "Uporabite črke, številke, `-`, `_`, `/` brez presledkov.",
+      "bad_rev": "Oznaka ali commit »{rev}« ne obstaja.",
+      "exists": "Veja »{name}« že obstaja.",
+      "exists_hint": "Izberite drugo ime.",
+      "no_local": "Lokalna veja »{name}« ne obstaja.",
+      "delete_current": "Trenutne veje ni mogoče izbrisati.",
+      "delete_current_hint": "Najprej preklopite na drugo vejo.",
+      "unmerged_safe": "Veja »{name}« ni v celoti združena, njeni commiti pa ostanejo dosegljivi iz drugih vej.",
+      "unmerged_safe_hint": "Izbrišete jo lahko brez izgube commitov.",
+      "unmerged": "Veja »{name}« ni združena: izgubljenih commitov: {n}.",
+      "unmerged_hint": "Izbrišite vseeno, če jih ne potrebujete.",
+      "more": "… (še {n})",
+      "dirty": "Imate lokalne spremembe ({count}): {files}.",
+      "dirty_hint": "Naredite commit ali nadaljujte s preklopom — spremembe se prenesejo, če se ne prekrivajo."
+    },
+    "commit": {
+      "note_staged_part": "»{path}«: vključen bo samo staged del; nestaged spremembe ostanejo v delovni mapi.",
+      "note_whole_file": "»{path}«: vključena bo celotna datoteka iz delovne mape (tudi staged del).",
+      "stale_content": "Staged vsebina »{path}« se je spremenila od prikaza.",
+      "stale_content_hint": "Preglejte spremembe (seznam je osvežen) in ponovno izberite, kaj gre v commit.",
+      "unstaged": "»{path}« ni več v stageu.",
+      "unstaged_hint": "Seznam sprememb je osvežen; ponovno izberite, kaj gre v commit.",
+      "empty_message_hint": "Vnesite naslov commita.",
+      "nothing_picked": "Ni izbranih sprememb.",
+      "nothing_picked_hint": "Označite datoteke, ki naj gredo v commit.",
+      "conflicts": "V repozitoriju so nerazrešeni konflikti.",
+      "conflicts_hint": "Najprej razrešite konflikte (Merge Tool), nato naredite commit.",
+      "in_progress": "Med postopkom ({operation}) delni commit ni mogoč.",
+      "in_progress_hint": "Vključite ves stage ali postopek dokončajte z »{action}«.",
+      "no_effect": "Izbrane spremembe ne spremenijo ničesar glede na zadnji commit.",
+      "no_effect_hint": "Izberite druge datoteke ali osvežite seznam sprememb.",
+      "index_sync": "Commit je narejen, staging pa ni bil posodobljen.",
+      "index_sync_hint": "Datoteke iz commita lahko v seznamu kažejo kot obratna staged sprememba — ne commitajte je. Staging uskladi z zadnjim commitom ukaz »git reset -q -- <poti>« (delovne mape ne spremeni).",
+      "done": "Commit je narejen.",
+      "done_files": {
+        "one": "Commit narejen: {n} datoteka",
+        "two": "Commit narejen: {n} datoteki",
+        "few": "Commit narejen: {n} datoteke",
+        "other": "Commit narejen: {n} datotek"
+      },
+      "describe_hint": "Vnesite kratek opis sprememb.",
+      "nothing_staged": "Ni staged sprememb.",
+      "done_summary": "Commit narejen: {summary}"
+    },
+    "history": {
+      "bad_rev": "Commit ali veja ni veljavna.",
+      "not_found": "»{rev}« ni najdena.",
+      "not_found_hint": "Osvežite zgodovino in poskusite znova.",
+      "op_running": "{title} je v teku — dokončajte ali prekinite ga.",
+      "detached": "HEAD je odklopljen — preklopite na vejo.",
+      "dirty": "Imate lokalne spremembe ({count}): {files}. {action} potrebuje čisto delovno mapo — naredite commit ali odstranite spremembe.",
+      "bad_parent": "Merge commit nima {m}. starša.",
+      "pick_already": "Commit {sha} je že na veji »{branch}«.",
+      "pick_already_hint": "Cherry-pick ni potreben.",
+      "pick_empty": "Commit {sha} ne prinese novih sprememb — so že na veji »{branch}«.",
+      "pick_empty_hint": "Cherry-pick ni potreben; nič se ni spremenilo.",
+      "pick_done": "Cherry-pick {sha} na »{branch}«: nastal je commit {new}.",
+      "not_in_branch": "Commit {sha} ni v zgodovini veje »{branch}«.",
+      "not_in_branch_hint": "Razveljavite lahko le commite trenutne veje.",
+      "revert_empty": "Razveljavitev {sha} ne spremeni ničesar — spremembe tega commita na veji »{branch}« ne obstajajo več.",
+      "revert_empty_hint": "Nič se ni spremenilo.",
+      "revert_done": "Revert {sha} na »{branch}«: nastal je commit {new}.",
+      "rebase_same": "Veje ni mogoče prenesti same nase.",
+      "rebase_up_to_date": "Veja »{branch}« že vsebuje vse commite iz »{onto}« — rebase ni potreben.",
+      "rebase_published": {
+        "one": "{n} commit iz »{branch}« je že na remotu. Rebase bi jim spremenil id-je, push pa bi nato zahteval force, ki ga aplikacija ne izvaja. Uporabite Merge »{onto}« v »{branch}«.",
+        "two": "{n} commita iz »{branch}« sta že na remotu. Rebase bi jim spremenil id-je, push pa bi nato zahteval force, ki ga aplikacija ne izvaja. Uporabite Merge »{onto}« v »{branch}«.",
+        "few": "{n} commiti iz »{branch}« so že na remotu. Rebase bi jim spremenil id-je, push pa bi nato zahteval force, ki ga aplikacija ne izvaja. Uporabite Merge »{onto}« v »{branch}«.",
+        "other": "{n} commitov iz »{branch}« je že na remotu. Rebase bi jim spremenil id-je, push pa bi nato zahteval force, ki ga aplikacija ne izvaja. Uporabite Merge »{onto}« v »{branch}«."
+      },
+      "rebase_ff": "Rebase »{branch}« na »{onto}«: veja se je premaknila naprej (fast-forward).",
+      "rebase_done": {
+        "one": "Rebase »{branch}« na »{onto}«: prenesenih {n} commit.",
+        "two": "Rebase »{branch}« na »{onto}«: prenesenih {n} commita.",
+        "few": "Rebase »{branch}« na »{onto}«: prenesenih {n} commiti.",
+        "other": "Rebase »{branch}« na »{onto}«: prenesenih {n} commitov."
+      },
+      "head_now": "HEAD je zdaj {sha}."
+    },
+    "stage": {
+      "none": "Ni datotek za dodajanje.",
+      "done": "V staging dodanih datotek: {n}.",
+      "all": "Vse spremembe so v stagingu."
+    },
+    "unstage": {
+      "none": "Ni datotek za odstranitev iz stagea.",
+      "done": "Iz stagea odstranjenih datotek: {n}.",
+      "all": "Staging je prazen."
+    },
+    "fetch": {
+      "done": "Fetch je končan.",
+      "done_nothing": "Fetch je končan. Ni novih sprememb."
+    },
+    "pull": {
+      "up_to_date": "Pull ({mode}): že posodobljeno.",
+      "done": "Pull ({mode}): končan."
+    },
+    "push": {
+      "no_remote": "Remote »{remote}« ne obstaja.",
+      "no_remote_hint": "Izberite enega od obstoječih remotov.",
+      "target": {
+        "empty": "Vpišite ime ciljne veje.",
+        "dash": "Ime veje se ne sme začeti z »-«.",
+        "space": "Ime veje ne sme vsebovati presledkov.",
+        "char": "Ime veje ne sme vsebovati »{char}«.",
+        "control": "Ime veje ne sme vsebovati kontrolnih znakov.",
+        "reserved": "»{name}« ni dovoljeno ime veje.",
+        "slash": "Ime veje se ne sme začeti ali končati z »/« in ne sme imeti »//«.",
+        "dot_end": "Ime veje se ne sme končati s piko.",
+        "dot_part": "Noben del imena (med »/«) se ne sme začeti s piko.",
+        "lock": "Noben del imena (med »/«) se ne sme končati z ».lock«.",
+        "bad": "Ime ciljne veje ni veljavno."
+      },
+      "nothing": "Ni commitov za push.",
+      "same_hint": "Veja »{branch}« je že enaka kot {where}. Najprej naredite commit.",
+      "bad_upto": "Izbranega commita ni med commiti za push.",
+      "bad_upto_hint": "Znova odprite okno Push in izberite commit.",
+      "upstream_not_set": "upstream ni nastavljen",
+      "upstream_set": "upstream nastavljen",
+      "stale_hint": "Remote že ima te commite na {where} (podatki remota so bili zastareli — naredite fetch).",
+      "remote_same": "Push na {where}: veja na remotu je že enaka{note}.",
+      "new_branch": "Push na {where}: nova veja na »{short}« (brez novih commitov){note}.",
+      "upto": "(do {short})",
+      "done": {
+        "one": "Push na {where}: {n} commit{note}.",
+        "two": "Push na {where}: {n} commita{note}.",
+        "few": "Push na {where}: {n} commiti{note}.",
+        "other": "Push na {where}: {n} commitov{note}."
+      },
+      "blocked_detached": "Odklopljen HEAD: preklopite na vejo, nato push.",
+      "blocked_same": "Ni commitov za push — veja je enaka kot {upstream}.",
+      "dialog": {
+        "title": "Push commitov v {repo}",
+        "target_label": "Ciljna veja na remotu",
+        "known_label": "Znane veje na remotu",
+        "known_tip": "Znane veje na remotu (v polju Tab dopolni začeto ime)",
+        "new_tag": "nova",
+        "new_tag_tip": "Te veje na remotu ne poznamo (stanje ob zadnjem fetchu): push jo ustvari.",
+        "files": "Spremenjene datoteke",
+        "more_label": "Več možnosti pusha",
+        "with_tags": "Push z oznakami (--follow-tags)",
+        "upto_selected": "Push le do izbranega commita",
+        "set_upstream": "Veja »{branch}« še nima upstreama: push jo objavi in nastavi sledenje na {where} (--set-upstream).",
+        "other_target": "Push na {where}; upstream ostane {upstream}.",
+        "loading": "Nalagam commite …",
+        "upto": {
+          "one": "Push le do »{short}« ({n} commit)",
+          "two": "Push le do »{short}« ({n} commita)",
+          "few": "Push le do »{short}« ({n} commiti)",
+          "other": "Push le do »{short}« ({n} commitov)"
+        },
+        "upto_tip": "Izberite starejši commit na seznamu (ali desni klik nanj).",
+        "create_branch": "Ni novih commitov — push ustvari vejo {where} na trenutnem commitu veje »{branch}«.",
+        "nothing": "Ni commitov za push — veja je enaka kot {where}.",
+        "all": {
+          "one": "Push vseh ({n} commit)",
+          "two": "Push vseh ({n} commita)",
+          "few": "Push vseh ({n} commiti)",
+          "other": "Push vseh ({n} commitov)"
+        },
+        "note": {
+          "one": "{n} commit → {where}",
+          "two": "{n} commita → {where}",
+          "few": "{n} commiti → {where}",
+          "other": "{n} commitov → {where}"
+        },
+        "note_new": "nova veja → {where}",
+        "load_failed": "Commitov ni bilo mogoče naložiti: {error}"
+      }
+    },
+    "merge": {
+      "done": "Veja »{branch}« je združena v »{into}«."
+    },
+    "dialog": {
+      "ok": "V redu",
+      "new_branch": {
+        "title": "Nova veja",
+        "start": "Izhodišče: »{start}«. Spremembe v delovni mapi ostanejo.",
+        "start_detached": "Izhodišče: »{start}« (odklopljen HEAD). Spremembe v delovni mapi ostanejo.",
+        "name": "Ime veje",
+        "switch": "Preklopi na novo vejo",
+        "during_op": "{operation} je v teku: veja bo ustvarjena brez preklopa, postopek se nadaljuje na trenutni veji.",
+        "create": "Ustvari"
+      },
+      "rename": {
+        "title": "Preimenuj vejo »{name}«",
+        "note": "Preimenuje se le lokalna veja; veja na remotu ostane.",
+        "name": "Novo ime"
+      },
+      "revision": {
+        "title": "Preklopi na oznako ali commit",
+        "note": "HEAD bo odklopljen (ni na nobeni veji). Za nadaljnje delo ustvarite vejo.",
+        "field": "Oznaka ali id commita",
+        "empty": "Vnesite oznako ali id commita.",
+        "go": "Preklopi"
+      },
+      "preview": {
+        "up_to_date": "Veja »{ref}« je že združena v »{into}«. Ni česa združiti.",
+        "fast_forward": "Hitri premik (fast-forward), brez konfliktov · commitov: {n}",
+        "clean": "Brez konfliktov · commitov: {n}",
+        "conflicts": "Konflikti · datotek: {n}",
+        "unavailable": "Predogled ni na voljo: {reason}",
+        "title_merge": "Merge »{ref}« v »{into}«",
+        "title": "Predogled konfliktov",
+        "note": "»{ref}« → »{into}«. Predogled ne spremeni ničesar.",
+        "conflict_note": "Ob konfliktu se merge ne prekine samodejno — razrešite jih v Merge Toolu.",
+        "still_possible": "Merge je še vedno mogoč.",
+        "blocked": "Lokalne spremembe v datotekah, ki jih merge spremeni — Git bo merge zavrnil. Najprej commit.",
+        "merge": "Združi"
+      },
+      "continue": {
+        "merge": {
+          "one": "Ustvarjen bo merge commit z {n} staged datoteko. Push se ne izvede.",
+          "two": "Ustvarjen bo merge commit z {n} staged datotekama. Push se ne izvede.",
+          "few": "Ustvarjen bo merge commit z {n} staged datotekami. Push se ne izvede.",
+          "other": "Ustvarjen bo merge commit z {n} staged datotekami. Push se ne izvede."
+        },
+        "other": "Git bo izvedel »{kind} --continue« s staged spremembami ({n}). Push se ne izvede.",
+        "message": "Sporočilo commita",
+        "empty": "Vnesite sporočilo commita."
+      }
+    },
+    "window": {
+      "branches": "Veje",
+      "branches_tip": "Pokaži / skrij veje",
+      "refresh": "Osveži zgodovino",
+      "hide": "Skrij panel"
+    },
+    "sync": {
+      "ahead_tip": {
+        "one": "{n} commit za push na {upstream} — odpre okno Push ({key})",
+        "two": "{n} commita za push na {upstream} — odpre okno Push ({key})",
+        "few": "{n} commiti za push na {upstream} — odpre okno Push ({key})",
+        "other": "{n} commitov za push na {upstream} — odpre okno Push ({key})"
+      },
+      "behind_tip": {
+        "one": "{n} commit na {upstream} (ob zadnjem fetchu) — Pull ({key})",
+        "two": "{n} commita na {upstream} (ob zadnjem fetchu) — Pull ({key})",
+        "few": "{n} commiti na {upstream} (ob zadnjem fetchu) — Pull ({key})",
+        "other": "{n} commitov na {upstream} (ob zadnjem fetchu) — Pull ({key})"
+      },
+      "behind_remote_tip": {
+        "one": "{n} commit na remotu (ob zadnjem fetchu) — Pull ({key})",
+        "two": "{n} commita na remotu (ob zadnjem fetchu) — Pull ({key})",
+        "few": "{n} commiti na remotu (ob zadnjem fetchu) — Pull ({key})",
+        "other": "{n} commitov na remotu (ob zadnjem fetchu) — Pull ({key})"
+      }
+    },
+    "panel": {
+      "current": "{name} — trenutna veja",
+      "select_tip": "{title} · klik: pokaži v logu le to vejo",
+      "nothing_to_push": "Ni commitov za push",
+      "nothing_to_pull": "Na remotu ni novih commitov (ob zadnjem fetchu)",
+      "upstream_tip": "Upstream: sledena oddaljena veja",
+      "no_upstream": "Brez upstreama — prvi push ga nastavi.",
+      "no_remote": "Remote ni nastavljen (git remote add origin <url>).",
+      "last_fetch_tip": "Zadnji fetch: {when}. Števili ↑/↓ veljata ob njem.",
+      "no_fetch": "fetch še ni bil izveden",
+      "no_fetch_tip": "Števili ↑/↓ veljata ob zadnjem fetchu; Fetch ju posodobi.",
+      "local": "Lokalne",
+      "remote": "Oddaljene",
+      "to_push": "Za push: {n}",
+      "to_pull": "Za pull: {n}",
+      "branch_actions": "Dejanja za vejo {name}"
+    },
+    "actions": {
+      "push_caption": {
+        "one": "{n} commit za push na {upstream}",
+        "two": "{n} commita za push na {upstream}",
+        "few": "{n} commiti za push na {upstream}",
+        "other": "{n} commitov za push na {upstream}"
+      },
+      "upstream_gone": "Veje {upstream} ni več na remotu — push jo objavi znova",
+      "no_upstream": "Veja še nima upstreama — push jo objavi prvič",
+      "push_button_tip": "Push — odpre okno Push ({key})",
+      "ready_to_push": "Veja »{branch}« je pripravljena za push.",
+      "busy": "Prejšnje Git dejanje še teče.",
+      "pull_mode": "Pull z načinom »{mode}« (iz konfiguracije).",
+      "pull_mode_what": "način {mode}",
+      "no_remote": "Remote ni nastavljen.",
+      "no_remote_hint": "Dodajte ga: git remote add origin <url>.",
+      "what_upstream": "nastavi upstream",
+      "what_tags": "z oznakami",
+      "what_upto": "do {sha}",
+      "commit_what": "{title} · datotek: {n}",
+      "commit_failed": "Commit ni uspel: {error}",
+      "commit_failed_unexpected": "Commit ni uspel zaradi nepričakovane napake: {error}",
+      "commit_closing": "Commit ni bil izveden (aplikacija se zapira).",
+      "files_what": "datotek: {n}"
+    },
+    "branch_ops": {
+      "dirty_title": "Lokalne spremembe",
+      "switch_anyway": "Vseeno preklopi",
+      "dirty_what": "{name} (z lokalnimi spremembami)",
+      "switched": "Preklopljeno na »{name}«.",
+      "moved_branch": "Glavna mapa ni več na veji »{expected}« (zdaj je na veji »{now}«) — merge se ne izvede.",
+      "moved_detached": "Glavna mapa ni več na veji »{expected}« (zdaj ima odklopljen HEAD) — merge se ne izvede.",
+      "finish_again": "Zaključi nalogo znova.",
+      "conflict_stop": "Ob konfliktu se {op} ustavi: razrešite konflikte in izberite Nadaljuj, ali {op} prekinite.",
+      "rebase_ff": {
+        "one": "Veja »{branch}« nima lastnih commitov, zato se le premakne naprej na »{onto}« ({n} commit).",
+        "two": "Veja »{branch}« nima lastnih commitov, zato se le premakne naprej na »{onto}« ({n} commita).",
+        "few": "Veja »{branch}« nima lastnih commitov, zato se le premakne naprej na »{onto}« ({n} commiti).",
+        "other": "Veja »{branch}« nima lastnih commitov, zato se le premakne naprej na »{onto}« ({n} commitov)."
+      },
+      "rebase_text": "Commiti iz »{branch}«, ki jih »{onto}« nima ({moving}), se prenesejo na njen vrh; »{onto}« ima novih commitov: {incoming}. Preneseni commiti dobijo nove id-je. Na remotu jih še ni, zato push ostane navaden.",
+      "rebase_merges": "Merge commiti ({n}) se ne ohranijo — rebase zgodovino splošči.",
+      "rebase_title": "Rebase »{branch}« na »{onto}«",
+      "rebase_what": "{branch} na {onto}",
+      "pick_text": "Spremembe commita {sha} se prenesejo na »{branch}« kot nov commit.",
+      "pick_text_parent": "Spremembe commita {sha} (glede na {m}. starša) se prenesejo na »{branch}« kot nov commit.",
+      "revert_text": "Na »{branch}« nastane nov commit, ki razveljavi spremembe commita {sha}. Zgodovina se ne prepiše, zato je revert varen tudi po pushu.",
+      "revert_text_parent": "Na »{branch}« nastane nov commit, ki razveljavi spremembe commita {sha} (glede na {m}. starša). Zgodovina se ne prepiše, zato je revert varen tudi po pushu.",
+      "new_what": "{name} iz {start}",
+      "new_what_switch": "{name} iz {start} + preklop",
+      "created": "Veja »{name}« je ustvarjena.",
+      "renamed": "Veja »{old}« je preimenovana v »{new}«.",
+      "delete_unmerged": "Veja »{name}« ni združena: izgubljenih commitov: {n}.",
+      "delete_anyway": "Izbriši vseeno",
+      "delete_text": "Veja »{name}« bo izbrisana. Commiti ostanejo dosegljivi.",
+      "delete_title": "Izbriši vejo",
+      "unmerged_what": "{name} (nezdružena)",
+      "deleted": "Veja »{name}« je izbrisana.",
+      "checkout_title": "Preklopi na commit",
+      "checkout_text": "Delovna mapa preklopi na commit {sha} (odklopljen HEAD). Nove commite boste želeli shraniti v vejo (»Nova veja tukaj …«), sicer jih je po preklopu težko najti.",
+      "checked_out": "Preklopljeno na »{rev}« (odklopljen HEAD · {short})."
+    },
+    "changes_panel": {
+      "group": {
+        "conflicts": "Konflikti",
+        "staged": "Staged",
+        "unstaged": "Unstaged",
+        "untracked": "Nesledene"
+      },
+      "no_changes": "Ni sprememb.",
+      "select_all": "Izberi vse: {group}",
+      "stage_all": "Dodaj vse v staging",
+      "unstage_all": "Odstrani vse iz stagea",
+      "include": "V commit: {path}",
+      "partial": "delno",
+      "partial_tip": "Datoteka ima staged in nestaged spremembe.",
+      "stage": "Dodaj v staging",
+      "unstage": "Odstrani iz stagea",
+      "from_path": "(iz {path})",
+      "title_placeholder": "Naslov commita (obvezno)",
+      "title_label": "Naslov commita",
+      "body_placeholder": "Daljši opis (neobvezno)",
+      "body_label": "Opis commita",
+      "commit_tip": "Commit izbranih sprememb (Ctrl+Enter v sporočilu)",
+      "commit_push": "Commit in Push…",
+      "commit_push_tip": "Commit izbranih sprememb, nato okno Push",
+      "push_only": "Push brez novega commita",
+      "kbd_tip": "Commit iz polja sporočila",
+      "title_long": {
+        "one": "Naslov ima {n} znak — priporočeno je največ {max}; podrobnosti napišite v opis.",
+        "two": "Naslov ima {n} znaka — priporočeno je največ {max}; podrobnosti napišite v opis.",
+        "few": "Naslov ima {n} znake — priporočeno je največ {max}; podrobnosti napišite v opis.",
+        "other": "Naslov ima {n} znakov — priporočeno je največ {max}; podrobnosti napišite v opis."
+      },
+      "state_unknown": "Stanje Gita še ni znano.",
+      "conflicts_first": "Najprej razrešite konflikte (Odpri reševanje konfliktov).",
+      "nothing_selected": "Ni izbranih sprememb — označite datoteke za commit.",
+      "from_index": "{n} iz stagea",
+      "from_worktree": "{n} iz delovne mape",
+      "summary": {
+        "one": "V commit gre {n} datoteka ({parts}).",
+        "two": "V commit gresta {n} datoteki ({parts}).",
+        "few": "V commit gredo {n} datoteke ({parts}).",
+        "other": "V commit gre {n} datotek ({parts})."
+      },
+      "left_staged": {
+        "one": "Staged, a ne izbrano (ostane staged): {n} datoteka.",
+        "two": "Staged, a ne izbrano (ostane staged): {n} datoteki.",
+        "few": "Staged, a ne izbrano (ostane staged): {n} datoteke.",
+        "other": "Staged, a ne izbrano (ostane staged): {n} datotek."
+      },
+      "mark_first": "Najprej označite spremembe za commit.",
+      "push_tip": "Okno Push: commiti, ki še niso na remotu",
+      "pick_one": "Izberite vsaj eno spremembo za commit.",
+      "title_missing": "Vnesite naslov commita — kratek opis, kaj spremembe naredijo."
+    },
+    "branch_menu": {
+      "op_running": "{title} v teku — dokončajte ali prekinite ga.",
+      "no_staged": "Ni staged sprememb",
+      "revision": "Preklopi na oznako ali commit…",
+      "continue": "Nadaljuj…",
+      "abort": "Prekini…",
+      "new_from": "Nova veja iz »{name}«…",
+      "preview": "Preveri konflikte z »{current}«",
+      "merge": "Merge »{name}« v »{current}«…",
+      "rebase": "Rebase »{current}« na »{name}«…",
+      "switch": "Preklopi",
+      "rename": "Preimenuj…",
+      "delete": "Izbriši…",
+      "in_task": "Odprta v vzporedni nalogi »{task}«",
+      "in_folder": "Odprta v drugi mapi: {path}",
+      "open_task": "Odpri nalogo",
+      "search": "Išči veje in dejanja",
+      "op_head": "{title} v teku · nerešenih: {n}",
+      "more_matches": "… in še {n}; zožite iskanje.",
+      "more_recent": "Prikazanih je {shown} od {total} (trenutna in nedavne). Druge poiščite zgoraj.",
+      "no_matches": "Ni zadetkov.",
+      "current": "{name} (trenutna veja)"
+    }
+  },
+  "chat": {
+    "action": {
+      "interrupted_on_close": "Prekinjeno ob zaprtju aplikacije.",
+      "interrupted": "Prekinjeno.",
+      "verb": {
+        "read": "Prebral",
+        "edit": "Uredil",
+        "write": "Zapisal",
+        "run": "Zagnal",
+        "search": "Iskal",
+        "search_files": "Iskal datoteke",
+        "open": "Odprl",
+        "search_web": "Iskal na spletu",
+        "subagent": "Podagent",
+        "todos": "Posodobil seznam opravil"
+      },
+      "denied": "zavrnjeno",
+      "failed": "napaka",
+      "success": "Uspešno",
+      "diff": "Razlike",
+      "copy_command": "Kopiraj ukaz",
+      "show_all": {
+        "one": "Pokaži vse ({n} vrstico)",
+        "two": "Pokaži vse ({n} vrstici)",
+        "few": "Pokaži vse ({n} vrstice)",
+        "other": "Pokaži vse ({n} vrstic)"
+      }
+    },
+    "error": {
+      "not_signed_in": "Claude Code ni prijavljen. V terminalu zaženite »claude« in se prijavite.",
+      "rate_limit": "Dosežena je omejitev porabe. Poskusite pozneje.",
+      "with_detail": "Napaka: {detail}",
+      "unknown": "neznana napaka"
+    },
+    "note": {
+      "stopped": "Ustavljeno.",
+      "crashed": "Claude Code se je nepričakovano ustavil.",
+      "resume_lost": "Prejšnje seje Claude Code ni bilo mogoče nadaljevati — odgovor teče v novi seji (Claude prejšnjega pogovora ne vidi).",
+      "cleared": "Nov kontekst — Claude prejšnjih sporočil ne vidi (kot /clear v Claude Code).",
+      "effort_changed": "Napor je spremenjen — Claude Code nadaljuje isto sejo v novem procesu; dovoljenja »v tej seji« bo vprašal znova.",
+      "unsent": "Sporočila med delom ni bilo mogoče poslati — pošlji ga znova, ko se odgovor konča."
+    },
+    "output": {
+      "truncated": "… (skrajšano)"
+    },
+    "title": {
+      "new": "Nov pogovor",
+      "image": "Slika"
+    },
+    "aside": {
+      "empty_question": "Za /btw napiši vprašanje, npr. »/btw kaj pomeni ta napaka?«.",
+      "empty_chat": "Pogovor je še prazen — vprašaj kar v pogovoru.",
+      "busy": "Claude še odgovarja na prejšnje stransko vprašanje.",
+      "closed": "Pogovor je zaprt.",
+      "starting": "Claude Code se zaganja ali ustavlja — stransko vprašanje postavi čez trenutek.",
+      "not_started": "Claude Code se ni zagnal — stransko vprašanje ni bilo postavljeno.",
+      "failed": "Stranskega vprašanja ni bilo mogoče postaviti — vprašaj v pogovoru.",
+      "no_answer": "Claude na to ni odgovoril — poskusi znova ali vprašaj v pogovoru.",
+      "timeout": "Stranski odgovor ni prišel pravočasno — poskusi znova.",
+      "unsupported": "Ta različica povezave s Claude Code stranskih vprašanj ne podpira.",
+      "title": "Ob strani",
+      "tip": "Stransko vprašanje (/btw): Claude odgovori iz pogovora, brez orodij, tudi med delom. Ne gre v pogovor.",
+      "aria": "Stranski odgovor",
+      "copy": "Kopiraj odgovor",
+      "close": "Zapri stranski odgovor",
+      "answering": "Claude odgovarja ob strani …"
+    },
+    "permission": {
+      "denied_by_user": "Uporabnik je zavrnil.",
+      "title": {
+        "run": "Claude želi zagnati ukaz",
+        "write": "Claude želi zapisati datoteko",
+        "edit": "Claude želi urediti datoteko",
+        "web": "Claude želi dostopati do spleta",
+        "tool": "Claude želi uporabiti orodje {tool}"
+      },
+      "long_command": "Dolg ukaz — vrstic: {lines}, znakov: {chars}. Preberi ga do konca.",
+      "allowed": "Dovoljeno",
+      "allowed_session": "Dovoljeno v tej seji",
+      "allowed_project": "Dovoljeno v tem projektu",
+      "denied": "Zavrnjeno",
+      "denied_reason": "Zavrnjeno: {reason}",
+      "quoted": "»{value}«",
+      "and_more": "in še {n}",
+      "still_asks": "Še vedno vpraša za {values} (ni na seznamu varnih ukazov).",
+      "script_block": "Ukaz s skriptnim blokom {{ … }} Claude Code vpraša vedno.",
+      "no_rule_for_loops": "Za zanke, pogoje in vdelano besedilo (<<) se pravilo ne zapiše.",
+      "remember_rules": "Brez vprašanja tudi v prihodnjih pogovorih: {rules} (zapiše se v .claude/settings.local.json projekta; urejanje: Nastavitve → Dovoljenja).",
+      "remember_mode": "Novi pogovori projekta začnejo v načinu »{mode}« (Nastavitve → AI agent).",
+      "also": {
+        "session": {
+          "one": "»Dovoli v tej seji« velja tudi za {n} čakajočo kartico istega pravila.",
+          "two": "»Dovoli v tej seji« velja tudi za {n} čakajoči kartici istega pravila.",
+          "few": "»Dovoli v tej seji« velja tudi za {n} čakajoče kartice istega pravila.",
+          "other": "»Dovoli v tej seji« velja tudi za {n} čakajočih kartic istega pravila."
+        },
+        "project": {
+          "one": "»Dovoli v tej seji« in »Vedno v tem projektu« veljata tudi za {n} čakajočo kartico istega pravila.",
+          "two": "»Dovoli v tej seji« in »Vedno v tem projektu« veljata tudi za {n} čakajoči kartici istega pravila.",
+          "few": "»Dovoli v tej seji« in »Vedno v tem projektu« veljata tudi za {n} čakajoče kartice istega pravila.",
+          "other": "»Dovoli v tej seji« in »Vedno v tem projektu« veljata tudi za {n} čakajočih kartic istega pravila."
+        }
+      },
+      "aria": "Dovoljenje",
+      "project_hint": "»Vedno v tem projektu«: {hint}",
+      "allow": "Dovoli",
+      "allow_session": "Dovoli v tej seji",
+      "allow_project": "Vedno v tem projektu",
+      "deny_more": "Zavrni …",
+      "reason": "Razlog (neobvezno)",
+      "deny": "Zavrni"
+    },
+    "image": {
+      "too_many": {
+        "one": "Sporočilo ima lahko največ {n} sliko.",
+        "two": "Sporočilo ima lahko največ {n} sliki.",
+        "few": "Sporočilo ima lahko največ {n} slike.",
+        "other": "Sporočilo ima lahko največ {n} slik."
+      },
+      "gone": "Slike {name} ni več med prilepljenimi slikami (pobrišejo se po 7 dneh).",
+      "too_large": "Slika {name} je prevelika (največ 3,75 MB).",
+      "total_too_large": "Slike so skupaj prevelike (največ 20 MB v enem sporočilu).",
+      "unreadable": "Slike {name} ni bilo mogoče prebrati.",
+      "not_image": "{name} ni slika v zapisu PNG, JPEG, GIF ali WebP.",
+      "token": "[Slika {n}]",
+      "label": "Slika {n}",
+      "gone_aria": "{label} — ni več shranjena",
+      "gone_tip": "Slika ni več shranjena (prilepljene slike se po 7 dneh pobrišejo)",
+      "zoom_title": "{name} — klik poveča",
+      "zoom_aria": "{label} — povečaj",
+      "attached_aria": "Priložene slike",
+      "save_failed": "Slike ni bilo mogoče shraniti.",
+      "remove_aria": "Odstrani sliko {n}",
+      "remove": "Odstrani sliko",
+      "too_large_one": "Slika je prevelika (največ 3,75 MB)."
+    },
+    "context": {
+      "part": {
+        "system_prompt": "Sistemski poziv",
+        "system_tools": "Sistemska orodja",
+        "mcp_tools": "Orodja MCP",
+        "custom_agents": "Agenti po meri",
+        "memory_files": "Datoteke spomina (CLAUDE.md)",
+        "skills": "Veščine",
+        "messages": "Sporočila",
+        "compact_buffer": "Rezerva za strnjevanje",
+        "autocompact_buffer": "Rezerva za samodejno strnjevanje",
+        "free_space": "Prosto"
+      },
+      "warn": "Kontekst je skoraj poln — /clear začne nov kontekst.",
+      "warn_sr": "Skoraj poln:",
+      "measured": "Izmerjeno po zadnjem odgovoru.",
+      "percent": "Kontekst {p} %",
+      "used": "Zasedeno {used} od {limit} žetonov ({p} %)"
+    },
+    "duration": {
+      "min_s": "{m} min {s} s",
+      "s": "{s} s"
+    },
+    "tests": {
+      "passed": {
+        "one": "{n} uspešen",
+        "two": "{n} uspešna",
+        "few": "{n} uspešni",
+        "other": "{n} uspešnih"
+      },
+      "failed": {
+        "one": "{n} neuspešen",
+        "two": "{n} neuspešna",
+        "few": "{n} neuspešni",
+        "other": "{n} neuspešnih"
+      }
+    },
+    "truncated": {
+      "one": "… skrajšano ({n} znak)",
+      "two": "… skrajšano ({n} znaka)",
+      "few": "… skrajšano ({n} znaki)",
+      "other": "… skrajšano ({n} znakov)"
+    },
+    "render": {
+      "image": "slika"
+    },
+    "now": {
+      "read": "Bere",
+      "edit": "Ureja",
+      "write": "Piše",
+      "run": "Zaganja ukaz",
+      "search": "Išče",
+      "search_files": "Išče datoteke",
+      "fetch": "Bere spletno stran",
+      "search_web": "Išče po spletu",
+      "subagent": "Dela s podagentom",
+      "todos": "Posodablja opravila"
+    },
+    "side": {
+      "todo": {
+        "completed": "Opravljeno",
+        "in_progress": "V teku",
+        "pending": "Čaka"
+      },
+      "bg": {
+        "local_bash": "Ukaz v ozadju",
+        "local_agent": "Podagent v ozadju",
+        "remote_agent": "Oddaljeni agent",
+        "local_workflow": "Potek dela v ozadju",
+        "other": "Opravilo v ozadju",
+        "done": "končano",
+        "stopped": "ustavljeno"
+      },
+      "waiting_for": {
+        "permission": "dovoljenje",
+        "question": "vprašanje",
+        "trust": "zaupanje"
+      },
+      "waiting": "Čaka nate: {what}",
+      "turn": "Na vrsti si — Claude čaka na tvoj odgovor",
+      "reply_running": "Odgovor teče",
+      "bg_one": "V ozadju: {description}",
+      "bg_extra": {
+        "one": "v ozadju: {n} opravilo",
+        "two": "v ozadju: {n} opravili",
+        "few": "v ozadju: {n} opravila",
+        "other": "v ozadju: {n} opravil"
+      },
+      "bg_running": {
+        "one": "V ozadju teče {n} opravilo",
+        "two": "V ozadju tečeta {n} opravili",
+        "few": "V ozadju tečejo {n} opravila",
+        "other": "V ozadju teče {n} opravil"
+      },
+      "aria": "Dogajanje v pogovoru",
+      "todos": "Opravila",
+      "progress": "Opravljeno {done} od {total}",
+      "files": "Spremenjene datoteke",
+      "background": "V ozadju",
+      "running": "Teče",
+      "open_diff": "{path} — odpri razlike"
+    },
+    "waiting_you": "čaka nate",
+    "copied": "Sporočilo je kopirano.",
+    "copy_message": "Kopiraj sporočilo",
+    "thinking": "Razmislek",
+    "tab": {
+      "log_aria": "Pogovor s Claude Code",
+      "older": "Pokaži starejša sporočila",
+      "empty": "Napiši sporočilo — Claude Code dela v mapi projekta.",
+      "jump": "Na zadnje sporočilo",
+      "stop": "Ustavi",
+      "send": "Pošlji",
+      "tooltip": "{title} · Pogovor s Claude Code · Mapa: {cwd}",
+      "cannot_send": "Sporočila zdaj ni mogoče poslati — Claude Code se zaganja ali ustavlja."
+    },
+    "clear": {
+      "busy": "Nov kontekst je mogoč, ko se odgovor konča (ali ga ustavi).",
+      "asking": "Nov kontekst je mogoč, ko Claude odgovori na stransko vprašanje."
+    },
+    "input": {
+      "placeholder": "Napiši sporočilo … (Ctrl+V prilepi sliko)",
+      "aria": "Sporočilo za Claude Code",
+      "hint": "Enter pošlje · Shift+Enter nova vrstica · ↑ prejšnji vnos · /btw vprašanje ob strani · /clear nov kontekst"
+    },
+    "mode": {
+      "all": "Vsa dovoljenja",
+      "all_note": "Claude Code ureja datoteke in zaganja ukaze brez vprašanj. Velja samo za ta pogovor, do zaprtja aplikacije."
+    },
+    "picker": {
+      "mode": "Način dovoljenj",
+      "model": "Model: {model}",
+      "effort": "Napor (effort): koliko Claude razmišlja pred odgovorom"
+    },
+    "model": {
+      "default": "Privzeti model",
+      "fable": "Fable",
+      "opus": "Opus",
+      "sonnet": "Sonnet",
+      "haiku": "Haiku"
+    },
+    "effort": {
+      "default": "Privzeti napor",
+      "low": "Napor: nizek",
+      "medium": "Napor: srednji",
+      "high": "Napor: visok",
+      "xhigh": "Napor: zelo visok",
+      "max": "Napor: največji"
+    },
+    "during": {
+      "label": "med delom",
+      "tip": "Poslano med delom: Claude ga je dobil ob naslednjem koraku tekočega dela."
+    },
+    "code": {
+      "lang_default": "koda",
+      "copy_aria": "Kopiraj kodo",
+      "copy": "Kopiraj"
+    },
+    "bg_row": {
+      "running": "teče v ozadju",
+      "done": "končano v ozadju",
+      "failed": "napaka v ozadju",
+      "running_aria": "Teče v ozadju",
+      "done_aria": "Končano"
+    },
+    "trust": {
+      "aria": "Zaupanje mapi",
+      "title": "Zaupaš tej mapi?",
+      "explain": "Nastavitve projekta v tej mapi (mapa .claude, hooki) lahko same zaganjajo ukaze. Brez zaupanja Claude Code dela brez nastavitev in CLAUDE.md tega projekta.",
+      "trust": "Zaupaj",
+      "dont": "Ne zaupaj",
+      "trusted": "Mapa je zaupana",
+      "untrusted": "Brez nastavitev projekta",
+      "cancelled": "Preklicano"
+    },
+    "question": {
+      "aria": "Vprašanje",
+      "title": "Claude te sprašuje",
+      "no_answer": "Brez odgovora",
+      "other": "Drugo …",
+      "answer": "Odgovori"
+    }
+  },
+  "db": {
+    "error": {
+      "read_only": "Dovoljeno je le branje (SELECT) — baza je odprta samo za branje.",
+      "stopped": "Ustavljeno.",
+      "too_long": "Poizvedba je trajala predolgo (več kot {s} s) in je ustavljena.",
+      "one_statement": "Naenkrat je mogoča le ena poizvedba.",
+      "empty_query": "Vpiši poizvedbo SELECT.",
+      "no_table": "Tabele »{name}« ni več v bazi.",
+      "no_column": "Stolpca »{name}« ni v tabeli.",
+      "too_big": "Vrednost v bazi je prevelika za prikaz (več kot {mb} MB).",
+      "open": "Baze ni mogoče odpreti: {reason}"
+    },
+    "view": {
+      "mode": {
+        "rows": "Vrstice",
+        "schema": "Shema",
+        "query": "Poizvedba"
+      },
+      "refresh": "Osveži bazo",
+      "no_tables": "Baza nima tabel.",
+      "empty_table": "Tabela je prazna.",
+      "no_match": "Ni vrstic z »{q}«.",
+      "no_count": "Štetje vrstic je trajalo predolgo.",
+      "no_result": "Poizvedba ni vrnila vrstic.",
+      "running": "Poizvedba teče …",
+      "rows_first": "Prikazanih prvih {n} vrstic",
+      "rows": {
+        "one": "{n} vrstica",
+        "two": "{n} vrstici",
+        "few": "{n} vrstice",
+        "other": "{n} vrstic"
+      },
+      "pager_of": "{span} od {total}",
+      "side_label": "Tabele in pogledi",
+      "rows_label": "Vrstice tabele",
+      "result_label": "Rezultat poizvedbe",
+      "search_placeholder": "Išči v vrsticah …",
+      "search": "Išči v vrsticah",
+      "prev_page": "Prejšnja stran",
+      "next_page": "Naslednja stran",
+      "run": "Zaženi",
+      "run_tip": "Zaženi poizvedbo (Ctrl+Enter)",
+      "stop": "Ustavi",
+      "tables": "Tabele",
+      "views": "Pogledi",
+      "more": "… in še {n}"
+    },
+    "value": {
+      "blob_first": "BLOB · {size} — prikazanih prvih {n} bajtov",
+      "text_first": "Prikazanih prvih {shown} od {total} znakov.",
+      "copied": "Kopirano: {column} · vrstica {n}",
+      "title": "{column} · vrstica {n}"
+    }
+  },
+  "setting": {
+    "ui": {
+      "theme": {
+        "label": "Tema",
+        "option": {
+          "system": "Sistem",
+          "light": "Svetla",
+          "dark": "Temna",
+          "islands": "Otoki",
+          "graphite": "Grafit",
+          "midnight": "Polnoč",
+          "contrast": "Visok kontrast",
+          "sand": "Pesek"
+        }
+      },
+      "language": {
+        "label": "Jezik vmesnika",
+        "option": {
+          "system": "Jezik sistema",
+          "sl": "Slovenščina",
+          "en": "English"
+        },
+        "help": "Velja po ponovnem zagonu."
+      },
+      "font_size": {
+        "label": "Velikost pisave (koda)"
+      },
+      "code_font": {
+        "label": "Pisava kode in terminala",
+        "help": "Ime pisave, nameščene v sistemu (npr. JetBrains Mono, Cascadia Code, Consolas). Prazno = pisava teme (IBM Plex Mono, v temi Otoki JetBrains Mono). Če pisave ni, se uporabi privzeta."
+      },
+      "density": {
+        "label": "Gostota vmesnika",
+        "option": {
+          "compact": "Kompaktna",
+          "comfortable": "Udobna"
+        }
+      },
+      "show_recent": {
+        "label": "Prikaži nedavne projekte"
+      },
+      "panel": {
+        "left": {
+          "visible": {
+            "label": "Levi panel viden"
+          },
+          "width": {
+            "label": "Širina levega panela (px)"
+          }
+        },
+        "right": {
+          "visible": {
+            "label": "Desni panel viden"
+          },
+          "width": {
+            "label": "Širina desnega panela (px)"
+          }
+        },
+        "bottom": {
+          "visible": {
+            "label": "Spodnji panel viden"
+          },
+          "height": {
+            "label": "Višina spodnjega panela (px)"
+          },
+          "view": {
+            "label": "Spodnji panel prikazuje",
+            "option": {
+              "terminal": "Terminal",
+              "git": "Git"
+            }
+          }
+        }
+      },
+      "left_view": {
+        "label": "Levi panel prikazuje",
+        "option": {
+          "project": "Projekt",
+          "github": "GitHub"
+        }
+      }
+    },
+    "startup": {
+      "behavior": {
+        "label": "Ob zagonu aplikacije",
+        "option": {
+          "start_screen": "Odpri začetni zaslon",
+          "last_project": "Odpri zadnji projekt"
+        }
+      },
+      "at_login": {
+        "label": "Zaženi ob prijavi v Windows",
+        "help": "Vpiše se v register trenutnega uporabnika (HKCU\\…\\Run)."
+      }
+    },
+    "projects": {
+      "clone_folder": {
+        "label": "Privzeta mapa za nove projekte in klone",
+        "help": "Znak ~ pomeni domačo mapo uporabnika."
+      },
+      "open": {
+        "label": "Odprti projekti (zavihki v zgornji vrstici)"
+      }
+    },
+    "project": {
+      "excluded_folders": {
+        "label": "Izključene mape (ločene z vejico)"
+      },
+      "last": {
+        "label": "Zadnji odprti projekt"
+      }
+    },
+    "env": {
+      "git": {
+        "path": {
+          "label": "Pot do Gita (prazno = samodejna zaznava)"
+        }
+      },
+      "claude": {
+        "path": {
+          "label": "Pot do Claude Code (prazno = samodejna zaznava)"
+        }
+      },
+      "codex": {
+        "path": {
+          "label": "Pot do Codex (prazno = samodejna zaznava)"
+        }
+      }
+    },
+    "git": {
+      "refresh_s": {
+        "label": "Rezervno osveževanje Git statusa (s, 0 = izklop)"
+      },
+      "commit_title": {
+        "label": "Osnutek naslova commita"
+      },
+      "commit_body": {
+        "label": "Osnutek opisa commita"
+      }
+    },
+    "github": {
+      "clone_protocol": {
+        "label": "Protokol pri kloniranju",
+        "option": {
+          "https": "HTTPS",
+          "ssh": "SSH"
+        }
+      },
+      "oauth_client_id": {
+        "label": "Client ID aplikacije OAuth (prijava prek GitHuba)",
+        "help": "Ni skrivnost. Prazno = uporabi spremenljivko okolja AW_GITHUB_CLIENT_ID; brez njega je na voljo prijava z žetonom."
+      }
+    },
+    "agent": {
+      "default": {
+        "label": "Privzeti agent",
+        "option": {
+          "claude": "Claude Code",
+          "codex": "Codex"
+        }
+      },
+      "terminal_on_start": {
+        "label": "Agentov terminal se odpre",
+        "option": {
+          "center": "V sredini",
+          "bottom": "V spodnjem panelu"
+        }
+      }
+    },
+    "chat": {
+      "width": {
+        "label": "Širina pogovora",
+        "option": {
+          "narrow": "Ozko (760 px)",
+          "medium": "Srednje (960 px)",
+          "wide": "Široko (1200 px)",
+          "full": "Celotna širina"
+        },
+        "help": "Največja širina sporočil in vnosa v zavihku Pogovor."
+      },
+      "activity": {
+        "label": "Pas »Dogajanje« ob pogovoru",
+        "help": "Desno od pogovora: kaj Claude ta trenutek dela, njegova opravila in spremenjene datoteke. V ozkem zavihku se skrije sam."
+      },
+      "trust_project": {
+        "label": "Pogovor zaupa nastavitvam projekta (.claude)",
+        "help": "Nastavitve projekta lahko same zaganjajo ukaze (hooki). Mapa, ki ji že zaupa Claude Code, je zaupana."
+      },
+      "mode": {
+        "label": "Način dovoljenj v novih pogovorih",
+        "option": {
+          "default": "Vprašaj pred dejanjem",
+          "acceptEdits": "Samodejno urejanje",
+          "plan": "Načrt"
+        },
+        "help": "S tem načinom se začne vsak nov pogovor tega projekta. Samodejno urejanje: Claude ureja datoteke projekta brez vprašanja, za ukaze še vpraša. Nastavi ga tudi »Vedno v tem projektu« na kartici dovoljenja."
+      }
+    },
+    "terminal": {
+      "shell": {
+        "label": "Lupina",
+        "help": "PowerShell, pwsh, cmd ali WSL (le zaznane možnosti)."
+      },
+      "font_size": {
+        "label": "Velikost pisave terminala"
+      },
+      "scrollback": {
+        "label": "Zgodovina izpisa (vrstic)",
+        "help": "Koliko vrstic preteklega izpisa hrani terminal. Velja za na novo odprte poglede."
+      },
+      "folder": {
+        "label": "Privzeta mapa terminala",
+        "option": {
+          "project": "Mapa projekta",
+          "home": "Domača mapa"
+        }
+      },
+      "on_close": {
+        "label": "Ob zapiranju aktivne seje",
+        "option": {
+          "ask": "Vprašaj",
+          "end": "Končaj sejo"
+        }
+      }
+    },
+    "app": {
+      "first_run_done": {
+        "label": "Prvi zagon opravljen"
+      }
+    }
+  },
+  "settings": {
+    "scope": {
+      "app": "Aplikacija",
+      "project": "Projekt",
+      "env": "Okolje"
+    },
+    "error": {
+      "range": "{label}: vrednost mora biti med {min} in {max}.",
+      "font_name": "{label}: ime sme vsebovati črke, številke, presledke, piko, vezaj in podčrtaj (največ 60 znakov).",
+      "unknown_option": "{label}: neznana možnost „{value}“.",
+      "open_project": "Odprite projekt, da spremenite to nastavitev."
+    },
+    "title": "Nastavitve",
+    "close_aria": "Zapri nastavitve",
+    "close_tooltip": "Zapri (Esc)",
+    "search": "Išči nastavitve",
+    "areas_aria": "Področja",
+    "saved_hint": "Spremembe se shranijo takoj.",
+    "no_results": "Ni nastavitev, ki bi ustrezale iskanju »{query}«.",
+    "open_permissions": "Odpri Dovoljenja",
+    "default_value": "privzeto: {value}",
+    "project_only": "Velja za projekt: odprite projekt in nastavitev spremenite tam.",
+    "empty": "prazno",
+    "reset": "Ponastavi",
+    "reset_tooltip": "Vrne privzeto vrednost ({value})",
+    "reset_aria": "Ponastavi: {label}",
+    "reset_done": "Ponastavljeno: {label}",
+    "saved": "Shranjeno: {label}",
+    "all_app_settings": "vse nastavitve aplikacije",
+    "autostart_failed": "Samodejnega zagona ni mogoče spremeniti: {error}",
+    "updates": "Samodejne posodobitve",
+    "area": {
+      "general": "Splošno in videz",
+      "projects": "Projekti",
+      "git": "Git",
+      "github": "GitHub",
+      "agent": "AI agent",
+      "permissions": "Dovoljenja",
+      "terminal": "Terminal",
+      "advanced": "Napredno"
+    },
+    "note": {
+      "git": "Ime in e-naslov avtorja commitov se bereta iz Git nastavitev (git config user.name in user.email).",
+      "agent": "Dovoljenja za Claude Code: Nastavitve → Dovoljenja.",
+      "advanced": "Ponovna zaznava orodij in ponastavitev nastavitev aplikacije."
+    },
+    "tools": {
+      "environment": "Okolje: {name}",
+      "not_found": "ni dosegljivo",
+      "title": "Ponovna zaznava orodij",
+      "help": "Znova poišče Git, lupine, agente in gh v Windows in WSL. Ničesar ne namešča.",
+      "detect": "Zaznaj znova"
+    },
+    "reset_all": {
+      "title": "Ponastavitev nastavitev",
+      "confirm": "Vse nastavitve aplikacije in okolja se vrnejo na privzeto. Projekti, njihove nastavitve in globalni Git ostanejo nespremenjeni.",
+      "action": "Ponastavi nastavitve aplikacije",
+      "help": "Vrne vse nastavitve aplikacije in okolja na privzeto. Projektov in Git nastavitev ne spremeni."
+    },
+    "shell": {
+      "cmd": "Ukazni poziv (cmd)"
+    }
+  },
+  "start": {
+    "shortcut": {
+      "terminal": "Terminal (spodnji panel)",
+      "branches": "Veje in Git dejanja",
+      "commit": "Commit",
+      "push": "Push",
+      "pull": "Pull",
+      "git_window": "Okno Git",
+      "settings": "Nastavitve"
+    },
+    "tagline": "Agenti, Git in terminal v enem oknu. Podatki ostanejo na tem računalniku; lokalni Git deluje tudi brez GitHub prijave.",
+    "open_project": "Odpri projekt",
+    "new_project": "Nov projekt",
+    "clone": "Kloniraj repozitorij",
+    "connect_github": "Poveži GitHub",
+    "recent": {
+      "title": "Nedavni projekti",
+      "hidden": "Seznam nedavnih projektov je skrit (Nastavitve → Splošno in videz).",
+      "search": "Išči projekte",
+      "search_aria": "Išči nedavne projekte",
+      "empty": "Še ni nedavnih projektov.",
+      "no_results": "Ni projektov, ki bi ustrezali iskanju »{query}«.",
+      "open_aria": "Odpri projekt {name}",
+      "actions_aria": "Dejanja za projekt {name}",
+      "more": "Več dejanj",
+      "open": "Odpri",
+      "copy_path": "Kopiraj pot",
+      "remove": "Odstrani s seznama",
+      "remove_tooltip": "Datotek projekta ne izbriše."
+    },
+    "copied": "Pot je kopirana.",
+    "copy_failed": "Poti ni bilo mogoče kopirati v odložišče.",
+    "env": {
+      "title": "Okolje",
+      "refresh_aria": "Preveri orodja znova",
+      "overview": "Pregled orodij",
+      "failed": "Zaznava orodij ni uspela: {error}",
+      "available": "dosegljivo",
+      "not_installed": "ni nameščeno",
+      "not_found": "ni najdeno"
+    },
+    "refresh": "Preveri znova",
+    "github": {
+      "refresh_aria": "Preveri prijavo GitHub znova",
+      "failed": "Stanja GitHuba ni bilo mogoče preveriti: {error}",
+      "connected_as": "Povezan račun {user}",
+      "connected": "Povezan račun",
+      "not_connected": "Ni povezano",
+      "optional": "Prijava je neobvezna: potrebna je le za seznam vaših repozitorijev in dostop do zasebnih.",
+      "unknown_user": "neznan uporabnik",
+      "dialog_connected": "Povezan račun: {user}",
+      "dialog_not_connected": "Račun ni povezan.",
+      "dialog_help": "Prijava je neobvezna. Odprite projekt in v levem meniju izberite GitHub: prijavite se v brskalniku, z žetonom ali z orodjem gh. Gesla ne vnašate v aplikacijo."
+    },
+    "shortcuts": {
+      "title": "Bližnjice v delovnem prostoru"
+    }
+  },
+  "tools": {
+    "title": "Pregled orodij",
+    "subtitle": "Preverjanje samo bere stanje; ničesar ne namešča in ne spreminja.",
+    "refresh": "Preveri znova",
+    "continue": "Nadaljuj na začetni zaslon",
+    "environment": "Okolje",
+    "state": {
+      "found": "Dosegljivo",
+      "optional_missing": "Neobvezno, ni dosegljivo",
+      "missing": "Ni dosegljivo"
+    }
+  },
+  "dialogs": {
+    "more": "… in še {n}",
+    "branch_name_empty": "Vnesite ime veje.",
+    "open_project": {
+      "title": "Odpri projekt",
+      "help": "Vnesite pot do mape projekta ali jo poiščite z »Prebrskaj…« (tudi v WSL). Mapa ostane nespremenjena; Git se ne inicializira.",
+      "path": "Pot do mape",
+      "placeholder": "C:\\Projekti\\moj-projekt",
+      "env_wsl": "Zaznano okolje: WSL ({distro})",
+      "env_windows": "Okolje: Windows"
+    },
+    "unsaved": {
+      "title": "Neshranjene spremembe",
+      "text": "Datoteka »{name}« ima neshranjene spremembe.",
+      "discard": "Zavrzi"
+    },
+    "session": {
+      "title": "Seja je še aktivna",
+      "running": "Proces »{title}« še teče. Zapiranje ga bo končalo.",
+      "env": "Okolje: {env}. Neshranjeno delo v seji lahko ostane izgubljeno.",
+      "end": "Končaj proces"
+    },
+    "rename": {
+      "title": "Preimenuj zavihek",
+      "label": "Ime zavihka",
+      "hint": "Prazno ime vrne samodejno ime."
+    },
+    "quit": {
+      "title": "Zapreti aplikacijo?",
+      "sessions": "Tekoči terminali in seje agentov bodo končani:",
+      "unsaved": "Neshranjene spremembe bodo izgubljene:",
+      "confirm": "Zapri aplikacijo"
+    }
+  },
+  "window": {
+    "minimize": "Pomanjšaj",
+    "maximize": "Povečaj",
+    "close": "Zapri",
+    "restore": "Obnovi"
+  },
+  "frame": {
+    "start": "Začetek",
+    "tools": "Pregled orodij",
+    "settings": "Nastavitve",
+    "settings_tooltip": "Nastavitve aplikacije (okno)",
+    "local_data": "Podatki so shranjeni lokalno."
+  },
+  "new_project": {
+    "open_failed": "Projekta ni mogoče odpreti: {error}",
+    "git_failed": "Git repozitorija ni bilo mogoče ustvariti ({error}) — projekt je ustvarjen brez Gita.",
+    "title": "Nov projekt",
+    "help": "Ustvari prazno mapo in jo odpre kot projekt. Obstoječe datoteke se ne prepišejo.",
+    "name": "Ime projekta",
+    "name_placeholder": "moj-projekt",
+    "location": "Lokacija",
+    "git": "Ustvari Git repozitorij (git init)",
+    "summary": "Mapa: {path}\nOkolje: {env}",
+    "open": "Odpri projekt",
+    "create": "Ustvari",
+    "choose_location": "Izberite lokacijo.",
+    "absolute_location": "Vnesite celotno pot lokacije (npr. C:\\Projekti).",
+    "is_file": "»{path}« je datoteka.",
+    "not_empty": "Mapa »{path}« že obstaja in ni prazna — odprite jo z »Odpri projekt«.",
+    "create_failed": "Mape ni mogoče ustvariti: {error}",
+    "git_timeout": "Git v okolju {env} ni odgovoril v {seconds} s — projekt je ustvarjen brez Gita.",
+    "git_missing": "Git v okolju {env} ni dosegljiv — projekt je ustvarjen brez Gita."
+  },
+  "folder_browser": {
+    "title": "Izberi mapo",
+    "places_aria": "Mesta",
+    "parent": "Nadrejena mapa",
+    "path_aria": "Pot do mape",
+    "choose": "Izberi to mapo",
+    "open_failed": "Mape ni mogoče odpreti: {error}",
+    "no_subfolders": "Mapa nima podmap.",
+    "wsl_missing": "WSL ni dosegljiv ali nima distribucij.",
+    "more": {
+      "one": "Še {n} mapa ni prikazana. Vpiši pot zgoraj.",
+      "two": "Še {n} mapi nista prikazani. Vpiši pot zgoraj.",
+      "few": "Še {n} mape niso prikazane. Vpiši pot zgoraj.",
+      "other": "Še {n} map ni prikazanih. Vpiši pot zgoraj."
+    },
+    "home": "Domača mapa",
+    "enter_path": "Vpiši pot do mape ali izberi mesto na levi.",
+    "full_path": "Vpiši celotno pot, na primer C:\\Projekti. Vneseno: {path}",
+    "wsl_unreachable": "Distribucija WSL ni dosegljiva. Preveri, da se zažene (v terminalu: wsl -d <ime>), in poskusi znova.",
+    "not_found": "Mapa ne obstaja: {path}",
+    "read_failed": "Mape ni mogoče prebrati: {error}"
+  },
+  "search": {
+    "mode": {
+      "all": "Vse",
+      "files": "Datoteke",
+      "text": "Besedilo"
+    },
+    "placeholder": "Ime datoteke ali besedilo v projektu",
+    "aria": "Išči povsod",
+    "results_aria": "Zadetki",
+    "searching": "Iščem …",
+    "failed": "Iskanje ni uspelo: {error}",
+    "hint": "Vpiši ime datoteke ali besedilo. Puščici izbirata, Enter odpre.",
+    "too_short": "Za iskanje po besedilu vpiši vsaj {n} znaka.",
+    "no_results": "Ni zadetkov za »{query}«.",
+    "empty_line": "(prazna vrstica)"
+  },
+  "chrome": {
+    "view": {
+      "projects": "Projekti",
+      "files": "Datoteke",
+      "github": "GitHub",
+      "history": "Zgodovina vnosov"
+    },
+    "open_projects_aria": "Odprti projekti",
+    "all_projects": "Vsi odprti projekti",
+    "open_project_aria": "Odpri projekt",
+    "open_project_tip": "Odpri projekt v novem zavihku",
+    "branches_aria": "Veje (Ctrl+Shift+B)",
+    "branch_tip": "Veja: {branch} — veje in Git dejanja (Ctrl+Shift+B)",
+    "branches_tip": "Veje in Git dejanja (Ctrl+Shift+B)",
+    "fetch_tip": "Fetch: prenese oddaljene spremembe, ne spremeni dela",
+    "pull_tip": "Pull: prenese in združi oddaljene spremembe (Ctrl+T)",
+    "push_tip": "Push: pošlje lokalne commite ({key})",
+    "commit_tip": "Commit izbranih sprememb: odpre sporočilo v panelu Spremembe (Ctrl+K)",
+    "refresh_aria": "Osveži",
+    "refresh_tip": "Osveži stanje Gita",
+    "changes_panel_aria": "Panel sprememb",
+    "changes_panel_tip": "Pokaži / skrij panel Spremembe",
+    "theme_aria": "Tema",
+    "theme_tip": "Tema vmesnika",
+    "theme_head": "Tema",
+    "theme_dark": "temna",
+    "theme_light": "svetla",
+    "theme_system": "Kot sistem",
+    "more": "Več dejanj",
+    "new_branch": "Nova veja…",
+    "merge_into": "Merge v trenutno vejo…",
+    "start_screen": "Začetni zaslon",
+    "tools": "Pregled orodij",
+    "settings_menu": "Nastavitve…",
+    "settings_aria": "Nastavitve",
+    "settings_tip": "Nastavitve (Ctrl+Alt+S)",
+    "open_conflicts": "Odpri reševanje konfliktov",
+    "changes": "Spremembe",
+    "refresh_changes": "Osveži spremembe",
+    "hide_panel_aria": "Skrij panel",
+    "hide_changes_tip": "Skrij panel Spremembe",
+    "messages": "Sporočila",
+    "git_ops": "Git opravila",
+    "terminal_tip": "Pokaži / skrij Terminal (Ctrl+J)",
+    "not_git": "Ni Git repozitorij",
+    "messages_empty": "Ni sporočil o izvajanju."
+  },
+  "workspace": {
+    "no_changes": "Za to datoteko Git ne kaže sprememb.",
+    "chat_closed": "Pogovor je zaprt — vnos lahko vstaviš s klikom.",
+    "only_images": "Vnos je imel le slike — slik ni mogoče znova priložiti.",
+    "no_chat": "Pogovor je na voljo le za projekte v okolju Windows.",
+    "chat_status": {
+      "waiting_you": "Pogovor: čaka nate",
+      "waiting_permission": "Pogovor: čaka na dovoljenje",
+      "running": "Pogovor: teče",
+      "finished": "Pogovor: končal"
+    },
+    "folder_gone": "Mapa ne obstaja več: {name}",
+    "projects": {
+      "session_gone": "Seja je medtem končana.",
+      "chat_running": "pogovor teče",
+      "waiting_you": "čaka nate",
+      "finished": "končal",
+      "running_aria": "Tekoče seje: {n}",
+      "running_tip": "tekoče seje: {n}",
+      "close": "Zapri projekt",
+      "close_aria": "Zapri projekt {name}",
+      "new": "Nov projekt…",
+      "open_folder": "Odpri mapo…",
+      "heading": "Odprti projekti",
+      "row_aria": "Projekt {name}",
+      "show_session_aria": "Pokaži sejo {title} ({project})",
+      "empty": "Ni odprtih projektov.",
+      "unsaved": "Neshranjene spremembe v datotekah: {names}. Shrani jih pred preklopom projekta?",
+      "close_title": "Zapri projekt »{name}«",
+      "close_running": "V projektu tečejo seje — ob zaprtju projekta bodo končane:",
+      "close_confirm": "Končaj seje in zapri"
+    }
+  },
+  "attention": {
+    "finished": "{who} je končal — na vrsti si",
+    "waiting": "{who} čaka na {what}",
+    "waits_for": {
+      "permission": "dovoljenje",
+      "answer": "odgovor na vprašanje",
+      "trust": "zaupanje mapi",
+      "reply": "tvoj odgovor"
+    }
+  },
+  "parallel": {
+    "click_resume": "klik izbere odprt zavihek ali nadaljuje zadnji pogovor ({agent})",
+    "click_terminal": "klik izbere odprt zavihek ali odpre terminal",
+    "tip": "Vzporedna naloga »{name}« · veja {branch} iz {base} · {folder} · {click}",
+    "caption": "iz {base} · {agent}",
+    "terminal": "terminal",
+    "rename_failed": "Veja je preimenovana, seznam nalog pa ni posodobljen: {error}"
+  },
+  "trash": {
+    "unavailable": "Koš ni na voljo.",
+    "refused": "Koš ni sprejel datoteke (koda {code}).",
+    "aborted": "Brisanje v Koš je bilo prekinjeno."
+  },
+  "tool": {
+    "git": {
+      "why": "Brez Gita ni pregleda sprememb, vej, commitov in kloniranja.",
+      "hint": "Namesti Git for Windows (git-scm.com/download/win ali `winget install Git.Git`) in znova preveri."
+    },
+    "powershell": {
+      "why": "Windows PowerShell je privzeta lupina terminala.",
+      "hint": "Windows PowerShell je del Windows; preveri, da je v PATH, ali izberi drugo lupino v nastavitvah."
+    },
+    "pwsh": {
+      "why": "Neobvezna novejša lupina.",
+      "hint": "Namesti z `winget install Microsoft.PowerShell`."
+    },
+    "cmd": {
+      "name": "Ukazni poziv (cmd)",
+      "why": "Ukazni poziv je ena od lupin terminala.",
+      "hint": "cmd.exe je del Windows; preveri sistemsko spremenljivko PATH."
+    },
+    "wsl": {
+      "why": "WSL omogoča projekte v Linuxu (Ubuntu).",
+      "hint": "Neobvezno: v skrbniškem PowerShellu zaženi `wsl --install`."
+    },
+    "claude": {
+      "why": "Brez Claude Code ni mogoče zagnati tega agenta (Codex, terminal in Git delujejo).",
+      "hint": "Namesti Claude Code po uradnih navodilih (docs.claude.com → Claude Code), npr. `npm install -g @anthropic-ai/claude-code`, in se prijavi z ukazom `claude`."
+    },
+    "codex": {
+      "why": "Neobvezno: drugi agent v meniju »+« spodnjega panela.",
+      "hint": "Namesti Codex CLI po uradnih navodilih (developers.openai.com/codex), npr. `npm install -g @openai/codex`, in se prijavi z ukazom `codex`."
+    },
+    "gh": {
+      "why": "Neobvezno: za seznam GitHub repozitorijev in prijavo. Lokalni Git deluje tudi brez njega.",
+      "hint": "Namesti z `winget install GitHub.cli`, nato se prijavi z `gh auth login`."
+    },
+    "in_wsl": {
+      "claude": {
+        "why": "V tej distribuciji WSL Claude Code ni nameščen (prijave in orodja niso skupna z Windows).",
+        "hint": "V terminalu distribucije namesti Claude Code (npr. `npm install -g @anthropic-ai/claude-code`)."
+      },
+      "codex": {
+        "why": "Neobvezno: v tej distribuciji WSL Codex ni nameščen (prijave in orodja niso skupna z Windows).",
+        "hint": "V terminalu distribucije namesti Codex CLI (npr. `npm install -g @openai/codex`)."
+      },
+      "git": {
+        "hint": "V distribuciji namesti Git (npr. `sudo apt install git`) in znova preveri."
+      },
+      "gh": {
+        "hint": "Neobvezno: v distribuciji namesti `gh` (npr. `sudo apt install gh`)."
+      }
+    },
+    "broken": {
+      "why": "Orodje je najdeno, vendar se ne zažene (ukaz za različico je spodletel).",
+      "hint": "Preveri namestitev ali v nastavitvah izberi drugo pot."
+    }
+  },
+  "wsl_path": {
+    "other_distro": "Pot pripada drugi distribuciji WSL: {name}",
+    "cannot_map": "Poti ni mogoče preslikati v WSL: {path}",
+    "not_absolute": "Pričakovana absolutna pot v WSL: {path}"
+  },
+  "tree": {
+    "outside_project": "Pot je zunaj projekta: {path}",
+    "menu": {
+      "root": "Ni na voljo za koren projekta.",
+      "empty_clip": "Odložišče datotek je prazno.",
+      "new": "Novo",
+      "cut": "Odreži",
+      "copy_path": "Kopiraj pot",
+      "rename": "Preimenuj…",
+      "refactor": "Refactor",
+      "delete": "Izbriši…",
+      "reveal": "Pokaži v Raziskovalcu",
+      "terminal": "Odpri terminal tukaj",
+      "gitignore": "Dodaj v .gitignore",
+      "copy_abs": "Absolutna pot",
+      "copy_rel": "Pot od korena projekta"
+    },
+    "dialog": {
+      "name": "Ime",
+      "create": "Ustvari",
+      "next": "Naprej"
+    },
+    "refactor": {
+      "unsaved": "Neshranjene spremembe — shrani in ponovi.",
+      "searching": "Iščem sklice …",
+      "searching_progress": "Iščem sklice … {done} / {total} datotek",
+      "preview_title": "Refactor: »{old}« → »{new}«",
+      "apply": "Preimenuj in posodobi ({n})",
+      "none": "Sklicev ni.",
+      "hidden": "{n} dodatnih pojavitev imena ni prikazanih.",
+      "title": "Refactor: preimenuj",
+      "search_failed": "Iskanje sklicev ni uspelo: {error}",
+      "update_failed": "Teh datotek ni bilo mogoče posodobiti:\n{files}",
+      "done": "Preimenovano; posodobljenih sklicev: {n}."
+    },
+    "delete": {
+      "many_files": "več kot 10 000 datotek",
+      "ask_dir": "Izbriši »{name}« in vso vsebino ({count})?",
+      "ask": "Izbriši »{name}«?",
+      "unsaved": {
+        "one": "Neshranjene spremembe v {n} datoteki se bodo izgubile.",
+        "two": "Neshranjene spremembe v {n} datotekah se bodo izgubile.",
+        "few": "Neshranjene spremembe v {n} datotekah se bodo izgubile.",
+        "other": "Neshranjene spremembe v {n} datotekah se bodo izgubile."
+      },
+      "wsl": "Projekt je v WSL: brisanje je trajno.",
+      "permanently": "Izbriši trajno",
+      "no_trash": "Koš ni na voljo — izbrišem trajno?",
+      "failed": "Brisanje ni uspelo: {error}"
+    },
+    "search": "Poišči datoteko…",
+    "empty_folder": "Mapa je prazna.",
+    "dim_more_tip": "Prikazanih je prvih {n}. Vse pokaže »Pokaži v Raziskovalcu« (desni klik).",
+    "more": "… in še {n}",
+    "no_results": "Ni zadetkov.",
+    "copied": "Kopirano: {text}",
+    "reveal_failed": "Raziskovalca ni mogoče odpreti: {error}",
+    "create_failed": "Ustvarjanje ni uspelo: {error}",
+    "rename_failed": "Preimenovanje ni uspelo: {error}",
+    "rename_impossible": "Preimenovanje ni mogoče: {error}",
+    "paste_failed": "Lepljenje ni uspelo: {error}",
+    "paste_exists": "»{name}« v mapi »{folder}« že obstaja.",
+    "gitignore": {
+      "changed": ".gitignore se je medtem spremenil — poskusite znova.",
+      "failed": "Zapis v .gitignore ni uspel: {error}",
+      "added": "Dodano v .gitignore: {line}",
+      "already": "Že v .gitignore.",
+      "tracked": "»{name}« je že v Gitu — .gitignore je ne odstrani iz repozitorija."
+    }
+  },
+  "fileops": {
+    "protected": "Mapa .git je zaščitena.",
+    "missing": "»{name}« ne obstaja več.",
+    "folder_missing": "Mapa »{name}« ne obstaja več.",
+    "exists": "»{name}« že obstaja.",
+    "invalid_name": "Neveljavno ime.",
+    "forbidden_chars": "Ime ne sme vsebovati znakov < > : \" \\ | ? *",
+    "reserved": "»{name}« je rezervirano ime v Windows.",
+    "trailing": "Ime se ne sme končati s piko ali presledkom.",
+    "empty_name": "Vnesite ime.",
+    "slash": "Ime ne sme vsebovati »/«.",
+    "reveal_failed": "Poti ni mogoče pokazati v Raziskovalcu.",
+    "rename_root": "Korena projekta ni mogoče preimenovati.",
+    "copy_suffix": "kopija",
+    "move_into_itself": "Mape ni mogoče premakniti vase.",
+    "copy_into_itself": "Mape ni mogoče kopirati vase.",
+    "delete_root": "Korena projekta ni mogoče izbrisati.",
+    "not_git": "Projekt ni Git repozitorij.",
+    "ignore_root": "Korena projekta ni mogoče dodati v .gitignore.",
+    "ignore_newline": "Imena z novo vrstico ni mogoče dodati v .gitignore.",
+    "new": {
+      "file": "Datoteka",
+      "file_title": "Nova datoteka",
+      "dir": "Mapa",
+      "dir_title": "Nova mapa",
+      "py": "Python datoteka",
+      "py_title": "Nova Python datoteka",
+      "pkg": "Python paket",
+      "pkg_title": "Nov Python paket",
+      "js": "JavaScript",
+      "js_title": "Nova JavaScript datoteka",
+      "ts": "TypeScript",
+      "ts_title": "Nova TypeScript datoteka",
+      "vue": "Vue komponenta",
+      "vue_title": "Nova Vue komponenta",
+      "html": "HTML",
+      "html_title": "Nova HTML datoteka",
+      "css": "CSS",
+      "css_title": "Nova CSS datoteka",
+      "md": "Markdown",
+      "md_title": "Nova Markdown datoteka"
+    }
+  },
+  "github": {
+    "access": {
+      "unchecked": "ni preverjeno",
+      "works": "deluje",
+      "fails": "ne deluje",
+      "part": "{name}: {state}",
+      "part_note": "{name}: {state} ({note})",
+      "api": "Dostop do GitHub API",
+      "git": "Dostop Gita (push/pull)",
+      "ok": "Povezava je popolna. {parts}",
+      "not_ok": "Povezava ni potrjena. {parts}",
+      "user": "uporabnik {user}",
+      "no_login": "ni prijave",
+      "no_git": "Git ni dosegljiv",
+      "pick_repo": "izberi repozitorij za preverjanje"
+    },
+    "not_connected": "Račun GitHub ni povezan.",
+    "unreachable": "GitHuba ni bilo mogoče doseči: {error}",
+    "unexpected": "Nepričakovan odgovor GitHuba.",
+    "token": {
+      "bad_shape_paste": "Žeton ni veljavne oblike. Prilepite celoten žeton brez presledkov.",
+      "rejected": "GitHub je žeton zavrnil. Preverite, da je cel in da ni potekel.",
+      "invalid": "Shranjeni žeton ni več veljaven (potekel ali preklican). Prijavite se znova.",
+      "store_missing": "Hramba poverilnic sistema ni dosegljiva: {error}",
+      "read_failed": "Žetona ni bilo mogoče prebrati iz hrambe poverilnic: {error}",
+      "save_failed": "Žetona ni bilo mogoče shraniti v hrambo poverilnic: {error}",
+      "delete_failed": "Žetona ni bilo mogoče odstraniti iz hrambe poverilnic: {error}",
+      "bad_shape": "Žeton ni veljavne oblike (pričakovane so črke, številke in podčrtaji, brez presledkov)."
+    },
+    "api": {
+      "no_user": "GitHub ni potrdil računa (HTTP {status}).",
+      "forbidden": "Dovoljenja ali dostop do organizacije niso zadostni (potrebno je dovoljenje »repo«; pri organizacijah avtorizacija SSO) ali pa je dosežena omejitev zahtev. Poskusite pozneje ali se prijavite znova.",
+      "repos_failed": "Seznama repozitorijev ni bilo mogoče pridobiti (HTTP {status})."
+    },
+    "gh": {
+      "missing": "Orodje gh (GitHub CLI) ni nameščeno. Namesti ga z `winget install GitHub.cli` ali se prijavi z žetonom. Lokalni Git in kloniranje z URL-jem delujeta tudi brez njega.",
+      "timeout": "Orodje gh se ni odzvalo pravočasno. Preveri omrežje.",
+      "launch": "Orodja gh ni bilo mogoče zagnati: {detail}",
+      "not_logged_in": "Račun GitHub ni povezan. Uporabi »Prijava«.",
+      "expired": "Prijava je potekla ali ni veljavna. Uporabi »Prijava« za ponovno prijavo.",
+      "forbidden": "Dovoljenja ali dostop do organizacije niso zadostni (potrebno je dovoljenje »repo«; pri organizacijah avtorizacija SSO). Prijavi se znova.",
+      "auth_expired": "Prijava v GitHub je potekla ali ni veljavna. Uporabi »Prijava«.",
+      "repos_failed": "Seznama repozitorijev ni bilo mogoče pridobiti. {detail}",
+      "unreadable": "Odgovor GitHuba ni berljiv."
+    },
+    "http": {
+      "not_allowed": "Naslov ni dovoljen."
+    },
+    "oauth": {
+      "bad_client": "GitHub ne pozna tega Client ID-ja. Preverite ga v Nastavitvah (GitHub).",
+      "bad_status": "Nepričakovan odgovor GitHuba (HTTP {status}).",
+      "expired": "Koda je potekla. Začnite prijavo znova.",
+      "denied": "Prijava je bila na GitHubu zavrnjena.",
+      "no_device_flow": "Aplikacija OAuth nima vklopljene prijave z napravo (»Enable Device Flow« v nastavitvah aplikacije na GitHubu).",
+      "bad_grant": "GitHub je zavrnil način prijave.",
+      "bad_device_code": "GitHub je zavrnil kodo naprave. Začnite prijavo znova.",
+      "failed": "Prijava ni uspela ({kind}).",
+      "no_client": "Client ID aplikacije OAuth ni nastavljen (Nastavitve → GitHub).",
+      "no_code": "Nepričakovan odgovor GitHuba (ni kode).",
+      "bad_code": "Nepričakovan odgovor GitHuba (neveljavna koda).",
+      "bad_uri": "GitHub je vrnil nepričakovan naslov za potrditev.",
+      "cancelled": "Prijava je preklicana."
+    },
+    "panel": {
+      "access_failed": "Dostopa ni bilo mogoče preveriti: {error}",
+      "login_tab": "GitHub prijava",
+      "login_hint": "Prijavo opravi v terminalu (spodaj); nato izberi Osveži.",
+      "signed_in": "Račun GitHub je povezan: {login}.",
+      "sign_in_token": "Prijava z žetonom",
+      "token_intro": "Na GitHubu ustvarite osebni žeton (classic) z dovoljenjem »repo« in ga prilepite sem. Shrani se v Windows Credential Manager — ne v nastavitve, dnevnik ali projekt.",
+      "token_create": "Ustvari žeton na github.com",
+      "token_label": "Žeton",
+      "sign_in": "Prijava",
+      "token_empty": "Prilepite žeton.",
+      "token_failed": "Prijava ni uspela ({kind}). Poskusite znova.",
+      "sign_in_github": "Prijava prek GitHuba",
+      "oauth_intro": "Na github.com vnesite to kodo in potrdite dostop. Brskalnik se odpre sam; gesla v aplikacijo ne vnašate.",
+      "code_aria": "Koda za prijavo: {code}",
+      "code_copied": "Koda je kopirana.",
+      "code_copy": "Kopiraj kodo",
+      "open_github": "Odpri github.com",
+      "waiting": "Čakam na potrditev v brskalniku …",
+      "oauth_interrupted": "Prijava je bila prekinjena (povezava z oknom je bila prekinjena). Začnite jo znova.",
+      "oauth_failed": "Prijava ni uspela ({kind}). Zaprite okno in poskusite znova.",
+      "sign_out_title": "Odjava z GitHuba",
+      "sign_out_gh": "Orodje gh bo odstranilo shranjeno prijavo za github.com (žeton v svoji hrambi). Poverilnic, ki jih uporabljajo druge aplikacije (npr. Git Credential Manager), aplikacija ne briše. Lokalni Git in projekti ostanejo nespremenjeni.",
+      "sign_out_token": "Žeton se izbriše iz Windows Credential Managerja; Git v aplikaciji bo za github.com spet uporabljal poverilnice sistema (npr. Git Credential Manager). Na GitHubu žeton ostane veljaven, dokler ga ne prekličete v Settings → Applications oziroma Developer settings → Tokens. Lokalni Git in projekti ostanejo nespremenjeni.",
+      "sign_out": "Odjava",
+      "sign_out_more": "Odjava…",
+      "logout_tab": "GitHub odjava",
+      "loading": "Stanje GitHuba se nalaga",
+      "refresh": "Osveži",
+      "refresh_aria": "Osveži GitHub",
+      "clone_url": "Kloniraj z URL-jem",
+      "clone_url_more": "Kloniraj z URL-jem…",
+      "why_sign_in": "Prijava je potrebna le za seznam vaših repozitorijev in zasebne repozitorije. Gesla v aplikacijo ne vnašate.",
+      "sign_in_gh": "Prijava z orodjem gh",
+      "token_forget": "Odstrani shranjeni žeton",
+      "no_sign_in_needed": "Za lokalni Git in kloniranje z URL-jem prijava ni potrebna.",
+      "account_menu": "Dejanja računa GitHub",
+      "check_access": "Preveri dostop",
+      "check_access_to": "Preveri dostop do {name}",
+      "api_tip": "Dostop do GitHub API: seznam repozitorijev s prijavo v aplikaciji (žeton) ali z orodjem gh.",
+      "git_tip": "Dostop Gita (push/pull prek HTTPS ali SSH): git ls-remote na izbranem repozitoriju, brez pozivov za geslo. Za preverjanje najprej izberite repozitorij.",
+      "checking": "Preverjam dostop …",
+      "check_tip": "API in Git (push/pull) sta ločena; povezava je potrjena šele, ko delujeta oba.",
+      "repos": "Repozitoriji",
+      "search": "Išči repozitorije",
+      "no_match": "Noben repozitorij ne ustreza iskanju.",
+      "no_repos": "Ni dostopnih repozitorijev.",
+      "shown_first": "Prikazanih je prvih {shown} od {total}; zožite iskanje.",
+      "private": "zaseben",
+      "public": "javen",
+      "repo_aria": "Repozitorij {name}, {kind}",
+      "this_project": "Ta projekt",
+      "last_push": "Zadnji push: {when}",
+      "clone_more": "Kloniraj…",
+      "clone_aria": "Kloniraj {name}",
+      "open_browser": "Odpri v brskalniku",
+      "open_browser_aria": "Odpri {name} v brskalniku"
+    }
+  },
+  "format": {
+    "today_at": "danes {time}",
+    "yesterday_at": "včeraj {time}",
+    "yesterday": "včeraj",
+    "now": "zdaj",
+    "minutes_ago": "pred {n} min",
+    "date": "{d}. {m}. {y}",
+    "date_short": "{d}. {m}.",
+    "month_short": {
+      "1": "jan",
+      "2": "feb",
+      "3": "mar",
+      "4": "apr",
+      "5": "maj",
+      "6": "jun",
+      "7": "jul",
+      "8": "avg",
+      "9": "sep",
+      "10": "okt",
+      "11": "nov",
+      "12": "dec"
+    },
+    "day": {
+      "today": "Danes",
+      "yesterday": "Včeraj"
+    },
+    "weekday_short": {
+      "0": "pon.",
+      "1": "tor.",
+      "2": "sre.",
+      "3": "čet.",
+      "4": "pet.",
+      "5": "sob.",
+      "6": "ned."
+    },
+    "weekday_date": "{wd}, {d}. {m}.",
+    "weekday_date_year": "{wd}, {d}. {m}. {y}"
+  },
+  "diff": {
+    "mode": {
+      "unified": "Vrstni",
+      "split": "Drugo ob drugo"
+    },
+    "prev_file": "Prejšnja datoteka",
+    "next_file": "Naslednja datoteka",
+    "image": {
+      "before": "Prej",
+      "after": "Potem"
+    },
+    "tab_title": "{name} (razlike)",
+    "refresh": "Osveži razlike"
+  },
+  "prompt_history": {
+    "empty": "Še ni poslanih sporočil. Sporočila, ki jih pošlješ v Pogovoru, se shranijo tukaj.",
+    "load_failed": "Zgodovine vnosov ni bilo mogoče prebrati.",
+    "images": {
+      "one": "{n} slika",
+      "two": "{n} sliki",
+      "few": "{n} slike",
+      "other": "{n} slik"
+    },
+    "search": "Išči v vnosih",
+    "clear_tip": "Počisti zgodovino projekta",
+    "list_label": "Poslana sporočila",
+    "no_matches": "Ni zadetkov za »{query}«",
+    "clear_search": "Počisti iskanje",
+    "more": "Prikazanih je {shown} od {total} — zožite iskanje.",
+    "tip_chat": "Pogovor: {title}",
+    "tip_chat_closed": "Pogovor je zaprt",
+    "tip_images": {
+      "one": "{n} slika (ne priloži se znova)",
+      "two": "{n} sliki (ne priložita se znova)",
+      "few": "{n} slike (ne priložijo se znova)",
+      "other": "{n} slik (ne priložijo se znova)"
+    },
+    "tip_insert": "Klik ali Enter vstavi besedilo v vnos Pogovora.",
+    "row_label": "Vnos ob {time}: {text}",
+    "open_chat_label": "Odpri pogovor {title}",
+    "open_chat": "Odpri pogovor",
+    "clear_title": "Počisti zgodovino vnosov",
+    "clear_question": "Počistim zgodovino vnosov projekta »{name}«? Pogovori ostanejo."
+  },
+  "merge": {
+    "title": "Konflikti",
+    "abort": "Prekini postopek",
+    "abort_more": "Prekini postopek …",
+    "next_unresolved": "Naslednja nerešena",
+    "filter": {
+      "all": "Vse",
+      "waiting": "Čaka",
+      "saved": "Shranjeno",
+      "resolved": "Razrešeno"
+    },
+    "ws": {
+      "banner": "Prišlo je do Git konflikta. Projekt: {project} · {op} · {left} ← {right} · konfliktnih datotek: {files} (nerešenih: {open})",
+      "side_left": "{path} · leva stran",
+      "side_right": "{path} · desna stran",
+      "abort_title": "Prekini {op}",
+      "abort_text": "Git bo poskusil prekiniti postopek (git {kind} --abort) in obnoviti stanje pred njim. Rezultati reševanja konfliktov, ki niso shranjeni v datoteke, se ne obnovijo; lokalne spremembe v prizadetih datotekah so lahko izgubljene."
+    },
+    "links": {
+      "apply": {
+        "left": "Uporabi levo stran v rezultatu (konflikt {n})",
+        "right": "Uporabi desno stran v rezultatu (konflikt {n})"
+      },
+      "ignore": {
+        "left": "Zavrni levo stran (konflikt {n}); ko sta zavrnjeni obe, ostane sredina",
+        "right": "Zavrni desno stran (konflikt {n}); ko sta zavrnjeni obe, ostane sredina"
+      },
+      "add": {
+        "left": "Dodaj še levo stran za desno (konflikt {n}; vrstni red: desno, nato levo)",
+        "right": "Dodaj še desno stran za levo (konflikt {n}; vrstni red: levo, nato desno)"
+      },
+      "take": {
+        "modified_left": "Prenesi spremembo s strani levo v rezultat (samo ta del)",
+        "modified_right": "Prenesi spremembo s strani desno v rezultat (samo ta del)",
+        "added_left": "Prenesi dodane vrstice s strani levo v rezultat (samo ta del)",
+        "added_right": "Prenesi dodane vrstice s strani desno v rezultat (samo ta del)",
+        "deleted_left": "Prenesi izbris s strani levo v rezultat (samo ta del)",
+        "deleted_right": "Prenesi izbris s strani desno v rezultat (samo ta del)"
+      },
+      "skip": {
+        "modified_left": "Ne prenesi: spremembo s strani levo (samo ta del)",
+        "modified_right": "Ne prenesi: spremembo s strani desno (samo ta del)",
+        "added_left": "Ne prenesi: dodane vrstice s strani levo (samo ta del)",
+        "added_right": "Ne prenesi: dodane vrstice s strani desno (samo ta del)",
+        "deleted_left": "Ne prenesi: izbris s strani levo (samo ta del)",
+        "deleted_right": "Ne prenesi: izbris s strani desno (samo ta del)"
+      }
+    },
+    "list": {
+      "operation": "Postopek: {op}",
+      "remaining": "Ostaja {left} od {total}",
+      "saved_note": "Shranjeno ≠ razrešeno v Gitu: datoteko označite v Merge Toolu.",
+      "no_state": "Ni datotek s tem stanjem."
+    },
+    "dialog": {
+      "project": "Projekt",
+      "close_aria": "Zapri okno",
+      "close_tip": "Zapri (Esc) — seznam se znova odpre iz pasu konflikta ali panela Git",
+      "search": "Išči po poti …",
+      "search_aria": "Išči po poti",
+      "by_folder": "Po mapah",
+      "by_folder_tip": "Združi datoteke po mapah",
+      "table_aria": "Konfliktne datoteke",
+      "col_file": "Datoteka",
+      "col_state": "Stanje",
+      "accept_left": "Sprejmi levo",
+      "accept_right": "Sprejmi desno",
+      "accept_delete": "Sprejmi izbris",
+      "scope_selected": "Velja za celo izbrano datoteko.",
+      "scope_file": "Velja za celo datoteko »{name}«.",
+      "pick_file": "Izberite datoteko.",
+      "resolve": "Razreši …",
+      "resolve_tip": "Odpre tridelno okno za izbrano datoteko (Enter ali dvojni klik)",
+      "continue": "Nadaljuj",
+      "title_op": "Konflikti · {op}",
+      "count": "Nerešenih: {left} od {total}",
+      "summary": "Konfliktnih datotek: {files} · nerešenih: {left}. Izberite datoteko in »Razreši …« (ali dvojni klik).",
+      "summary_blocks": "Konfliktnih datotek: {files} · nerešenih: {left} · konfliktnih delov: {blocks}. Izberite datoteko in »Razreši …« (ali dvojni klik).",
+      "all_resolved": "Vse konfliktne datoteke so razrešene.",
+      "next_step": "Naslednji korak: »{label}« odpre okno s sporočilom. Git postopek se nadaljuje (commit) šele, ko ga tam potrdite; push ni del tega koraka.",
+      "no_match": "Ni datotek, ki bi ustrezale iskanju.",
+      "repo_root": "(koren repozitorija)",
+      "row_aria_sides": "{path}: {blocks}, {state}; levo {left}, desno {right}",
+      "accept_delete_text": "Na strani »{who}« datoteke ni ({state}). Datoteka »{path}« bo izbrisana (git rm), izbris pa označen kot razrešen. Drugih datotek se ne dotakne.",
+      "accept_side_text": "Za CELO datoteko »{path}« bo uporabljena različica s strani »{who}«. Vsi konfliktni deli in morebitni ročni popravki v delovni datoteki bodo zamenjani s to različico; datoteka se označi kot razrešena v Gitu (git add). Drugih datotek se ne dotakne.",
+      "use_left_version": "Uporabi levo različico",
+      "use_right_version": "Uporabi desno različico",
+      "accept_file_title": "Sprejmi celo datoteko",
+      "unknown": "neznano"
+    },
+    "side": {
+      "left": "Leva stran",
+      "right": "Desna stran"
+    },
+    "tool": {
+      "title": "Reševanje konflikta",
+      "unsaved": "neshranjeno",
+      "close_tip": "Zapri (Esc) — ob neshranjenem rezultatu vpraša",
+      "reload": "Naloži z diska",
+      "overwrite": "Prepiši z mojo različico",
+      "keep": "Obdrži urejanje",
+      "restore": "Obnovi ga",
+      "discard_restored": "Zavrzi obnovljeno",
+      "close_unsaved": "Rezultat reševanja »{name}« ni shranjen v datoteko. Brez shranjevanja se izbire v tem oknu izgubijo; datoteka ostane v konfliktu.",
+      "close_partly": "Rezultat reševanja »{name}« je shranjen, ne pa vse delo v oknu.",
+      "close_manual": "Ročni popravek nerešenega konflikta se v datoteko zapiše šele, ko je konflikt rešen — ob zaprtju se izgubi.",
+      "pos": "Datoteka {index} od {total} · nerešenih datotek: {waiting}",
+      "pos_count": "Datotek: {total} · nerešenih datotek: {waiting}",
+      "read_failed": "Datoteke ni mogoče prebrati: {error}",
+      "draft_auto": "Obnovljen je neshranjen rezultat iz prekinjene povezave (ob {when}). Datoteka še ni shranjena — shranite ga ali ga zavrzite.",
+      "draft_offer": "Neshranjen rezultat iz prekinjene povezave (ob {when}) ni obnovljen samodejno, ker se je datoteka medtem spremenila.",
+      "done_resolved": "Shranjeno ✓ · označeno kot razrešeno v Gitu ✓. Postopek še ni zaključen — ko so razrešene vse datoteke, ga nadaljujete na seznamu konfliktov.",
+      "next_file": "Naslednja datoteka: {name}",
+      "conflict_list": "Seznam konfliktov",
+      "gone_unsaved": "Datoteka ni več v konfliktu v Gitu, vi pa imate neshranjen rezultat.",
+      "gone": "Datoteka ni več v konfliktu (razrešena v Gitu ali postopek je zaključen/prekinjen).",
+      "prev": "Prejšnji konflikt",
+      "prev_tip": "Prejšnji konflikt (Alt+↑)",
+      "all_list": "Seznam vseh konfliktov",
+      "next": "Naslednji konflikt",
+      "next_tip": "Naslednji konflikt (Alt+↓)",
+      "next_unresolved": "Naslednji nerešeni",
+      "next_unresolved_tip": "Skoči na naslednji nerešeni konflikt",
+      "use_left": "Levo",
+      "use_left_tip": "Trenutni konflikt: uporabi levo stran",
+      "use_right": "Desno",
+      "use_right_tip": "Trenutni konflikt: uporabi desno stran",
+      "use_both_lr": "Obe: levo → desno",
+      "use_both_lr_tip": "Trenutni konflikt: obe strani, najprej levo",
+      "use_both_rl": "Obe: desno → levo",
+      "use_both_rl_tip": "Trenutni konflikt: obe strani, najprej desno",
+      "reset": "Povrni",
+      "reset_tip": "Vrne trenutni konflikt v nerešeno stanje",
+      "undo": "Razveljavi",
+      "undo_tip": "Razveljavi (Ctrl+Z)",
+      "redo": "Uveljavi",
+      "redo_tip": "Uveljavi (Ctrl+Y)",
+      "auto": "Razreši enostavno",
+      "auto_tip": "Razreši enostavno: prenese vse nekonfliktne spremembe in razreši konflikte, kjer se spremembi strani ne prekrivata (en korak razveljavitve)",
+      "base": "Osnovna različica",
+      "base_tip": "Skupni prednik obeh strani (stopnja 1), če obstaja",
+      "legend": "Legenda barv",
+      "legend_conflict": "konflikt",
+      "legend_modified": "spremenjeno",
+      "legend_added": "dodano",
+      "legend_deleted": "izbrisano",
+      "legend_ok": "že v rezultatu",
+      "result": "Rezultat",
+      "result_detail": "urejanje · shrani se v delovno datoteko",
+      "result_detail_tip": "Rezultat se ureja tukaj in shrani v delovno datoteko",
+      "abort": "Prekini postopek…",
+      "abort_tip": "Prekine celoten postopek (zahteva potrditev)",
+      "saved_note": "Shranjeno ≠ razrešeno: označitev v Gitu je ločeno dejanje.",
+      "save": "Shrani rezultat",
+      "save_tip": "Ctrl+S — zapiše datoteko, v Gitu ne označi",
+      "mark": "Označi kot razrešeno",
+      "mark_tip": "Shrani rezultat in izvede »git add« samo za to datoteko (po potrditvi)",
+      "stage_ro": "stopnja {stage} · samo za branje",
+      "changes": "sprememb: {count}",
+      "marker_view": "pogled iz oznak",
+      "rejected_left": "Konflikt {n}: leva stran je zavrnjena. Odločite še o drugi strani.",
+      "rejected_right": "Konflikt {n}: desna stran je zavrnjena. Odločite še o drugi strani.",
+      "skip_left": "Sprememba s strani leve se ne prenese (razveljavite s Ctrl+Z).",
+      "skip_right": "Sprememba s strani desne se ne prenese (razveljavite s Ctrl+Z).",
+      "took_left": "Sprememba s strani leve je prenesena v rezultat (vrstice {start}–{end}).",
+      "took_right": "Sprememba s strani desne je prenesena v rezultat (vrstice {start}–{end}).",
+      "auto_nothing": "Ni ničesar enostavnega za razrešiti.",
+      "auto_nothing_left": "Ni ničesar enostavnega za razrešiti. Nerešenih konfliktov: {left} — strani se prekrivata, odločite ročno.",
+      "auto_done_left": "Razrešeno enostavno: prenesenih sprememb {moved}, rešenih konfliktov {solved}. Ostane nerešenih: {left}. Razveljavite s Ctrl+Z.",
+      "auto_done_all": "Razrešeno enostavno: prenesenih sprememb {moved}, rešenih konfliktov {solved}. Vsi konflikti so rešeni. Razveljavite s Ctrl+Z.",
+      "pos_chip": "Konflikt {index} od {total}",
+      "no_parts": "Ni konfliktnih delov",
+      "hint_none": "V datoteki ni več oznak konflikta; rezultat lahko še vedno urejate.",
+      "hint_open": "Nerešenih konfliktov: {left} od {total}. Nerešeni del kaže osnovo (skupnega prednika); » « na robu prenese stran v rezultat, × jo zavrne. V datoteko se nerešeni del shrani z Gitovimi oznakami in obema stranema.",
+      "hint_done": "Vsi konflikti so rešeni. Preglejte rezultat: aplikacija ne trdi, da je koda pravilna.",
+      "markers_left": "oznake konflikta ostajajo",
+      "saved_unmarked": "shranjeno · v Gitu še ni označeno",
+      "nav": {
+        "resolved": "rešen",
+        "unresolved": "nerešen",
+        "chip": "Konflikt {n}: {state}",
+        "item": "Konflikt {n}"
+      },
+      "mixed_eol": "mešani konci vrstic",
+      "no_part": "V datoteki ni konfliktnega dela.",
+      "applied": {
+        "left": "Konflikt {n}: rezultat je uporabljen po levi strani.",
+        "right": "Konflikt {n}: rezultat je uporabljen po desni strani.",
+        "both_lr": "Konflikt {n}: rezultat je uporabljen po obeh strani (levo, nato desno).",
+        "both_rl": "Konflikt {n}: rezultat je uporabljen po obeh strani (desno, nato levo).",
+        "manual": "Konflikt {n}: rezultat je uporabljen po ročnem popravku.",
+        "ignored": "Konflikt {n}: obe strani sta zavrnjeni, velja sredina."
+      },
+      "next_conflict": "Naprej: konflikt {n}.",
+      "all_parts_resolved": "Vsi deli so rešeni.",
+      "all_resolved": "Vsi konflikti so rešeni.",
+      "base_title": "Osnovna različica (skupni prednik)",
+      "base_missing": "Osnovne različice (stopnja 1) ni: datoteke ni bilo v skupnem predniku.",
+      "base_binary": "Osnovna različica ni besedilo ({size}).",
+      "external_kept": "Datoteka se je spremenila zunaj aplikacije. Ničesar nisem prepisal.",
+      "save_failed": "Shranjevanje ni uspelo: {error}",
+      "saved_manual": "Shranjeno. Ročni popravek nerešenega konflikta ni v datoteki — zapiše se, ko je konflikt rešen.",
+      "saved_msg": "Shranjen rezultat: {path}",
+      "external_gone": "Datoteka je bila zunaj aplikacije izbrisana ali premaknjena.",
+      "external_reloaded": "Datoteka {path} se je spremenila zunaj aplikacije; naložena je nova vsebina.",
+      "external_unsaved": "Datoteka se je spremenila zunaj aplikacije, vi pa imate neshranjen rezultat.",
+      "mark_text": "Rezultat se bo shranil v »{path}« in v Gitu se izvede `git add` samo za to datoteko. Drugih datotek se ne dotakne.",
+      "mark_warn_open": "OPOZORILO: nerešenih konfliktov: {left}. V datoteko se zapišejo z Gitovimi oznakami (<<<<<<< ======= >>>>>>>) in obema stranema; če jih ne rešite, bodo oznake ostale v kodi.",
+      "mark_warn_markers": "OPOZORILO: v besedilu so oznake konflikta. V datoteko se zapišejo z Gitovimi oznakami (<<<<<<< ======= >>>>>>>) in obema stranema; če jih ne rešite, bodo oznake ostale v kodi.",
+      "mark_title": "Označi datoteko kot rešeno",
+      "mark_ok": "Označi kot rešeno",
+      "marked": "Datoteka je označena kot razrešena v Gitu.",
+      "binary": "Binarna datoteka: besedilne primerjave ni, izberite eno stran",
+      "too_large": "Datoteka je prevelika za besedilni prikaz: izberite eno stran",
+      "facts_note": "Datoteka ni označena kot razrešena, dokler ne izberete ene od možnosti.",
+      "base_info": "Osnovna različica: {size} · id {id}",
+      "base_none": "Osnovna različica: ni (datoteke ni bilo v skupnem predniku).",
+      "side_missing": "Datoteke na tej strani ni (izbrisana).",
+      "blob_text": "Tip: besedilo · velikost: {size}",
+      "blob_binary": "Tip: binarno · velikost: {size}",
+      "blob_id": "Id: {id} · način: {mode}",
+      "preview": "Preglej spremembe",
+      "keep_left": "Obdrži levo različico",
+      "keep_right": "Obdrži desno različico",
+      "confirm_delete": "Potrdi izbris",
+      "content": "Vsebina (id {id})",
+      "pick_title": "Razreši konflikt",
+      "pick_delete": "»{path}«: Datoteka bo izbrisana (`git rm`). Drugih datotek se ne dotakne.",
+      "pick_left": "»{path}«: V delovno mapo se prenese leva različica in doda v staging. Drugih datotek se ne dotakne.",
+      "pick_right": "»{path}«: V delovno mapo se prenese desna različica in doda v staging. Drugih datotek se ne dotakne.",
+      "keep_version": "Obdrži različico",
+      "oplog_keep_side": "Obdrži stran",
+      "side_resolved": "Konflikt je razrešen v Gitu."
+    }
+  },
+  "agent": {
+    "all_permissions_title": "{name} – vsa dovoljenja",
+    "start_regular": "Običajno",
+    "not_found": "{name} v okolju »{env}« ni najden. {hint}",
+    "cmd_wrapper": "{name} je nameščen kot ukazna ovojnica ({file}), ki je pogovor ne more zagnati. Namesti uradni program `{exe}.exe` ali v nastavitvah (AI agent) izberi pot do njega.",
+    "state": {
+      "waiting": "Agent čaka na tvoj odgovor",
+      "finished": "Agent je končal odgovor — še ni pregledan"
+    },
+    "install": {
+      "claude": "Namesti Claude Code po uradnih navodilih (docs.claude.com → Claude Code), npr. `npm install -g @anthropic-ai/claude-code`, in se enkrat prijavi z ukazom `claude` v terminalu.",
+      "codex": "Namesti Codex CLI po uradnih navodilih (developers.openai.com/codex), npr. `npm install -g @openai/codex`, in se enkrat prijavi z ukazom `codex` v terminalu."
+    },
+    "cmd_wrapper_task": "{name} je nameščen kot ukazna ovojnica ({file}), ki je ni mogoče varno zagnati z nalogo. Namesti uradni program `{exe}.exe` ali v nastavitvah (AI agent) izberi pot do njega.",
+    "unknown": "Neznan agent: {id}."
+  },
+  "permissions": {
+    "error": {
+      "form": "Pravilo mora biti Orodje ali Orodje(vsebina), npr. Bash(npm test:*).",
+      "not_utf8": "Datoteka ni v kodiranju UTF-8.",
+      "read_failed": "Datoteke ni mogoče prebrati: {reason}.",
+      "invalid_json": "Datoteke ni mogoče prebrati (neveljaven JSON, vrstica {line}).",
+      "bad_shape": "Datoteka ima nepričakovano obliko (permissions.allow ni seznam besedil).",
+      "empty": "Vnesite pravilo, npr. Bash(npm test:*).",
+      "one_line": "Pravilo je v eni vrstici.",
+      "empty_content": "Vsebina v oklepaju je prazna.",
+      "unbalanced": "Oklepaji v vsebini niso uravnoteženi.",
+      "write_failed": "Datoteke ni mogoče zapisati: {reason}.",
+      "concurrent": "Datoteko je hkrati spreminjal drug program. Poskusite znova."
+    },
+    "warning": {
+      "tracked": "Datoteka .claude/settings.local.json je v repozitoriju — pravila bodo šla v commit.",
+      "not_excluded": "Datoteke .claude/settings.local.json ni bilo mogoče izločiti iz Gita; preverite, da ne gre v commit."
+    },
+    "explain": {
+      "shell_all": "Dovoli vse ukaze {tool}.",
+      "shell_exact": "Dovoli le povsem enak ukaz {tool}.",
+      "shell_prefix": "Dovoli ukaze {tool}, ki se začnejo z »{prefix}«.",
+      "shell_pattern": "Dovoli ukaze {tool}, ki ustrezajo vzorcu »{pattern}«.",
+      "runs_project_code": "V vsakem projektu zažene kodo tega projekta.",
+      "mcp_server": "Dovoli vsa orodja strežnika MCP {server}.",
+      "mcp_tool": "Dovoli orodje {tool}.",
+      "tool_all": "Dovoli vsa dejanja orodja {tool}.",
+      "tool_content": "Dovoli orodje {tool} za »{content}«."
+    },
+    "area": {
+      "note": "Pravila »dovoli« za Claude Code (Pogovor in terminal). Ukaz, ki ga pravilo pokrije, se izvede brez vprašanja.",
+      "applies": "Spremembe veljajo v nekaj sekundah, tudi v odprtih pogovorih.",
+      "locked": "Velja za projekt: odprite projekt in pravila urejajte tam.",
+      "wsl": "Projekt je v WSL; njegova dovoljenja ureja Claude Code v WSL.",
+      "untrusted": "Claude Code teh pravil ne naloži, dokler mapi ne zaupaš (Pogovor vpraša ob prvem sporočilu).",
+      "empty": "Ni pravil. Claude Code bo vprašal za vsako dejanje, ki ga način dovoljenj ne dovoli.",
+      "shared": "Iz skupnih nastavitev projekta (.claude/settings.json, v gitu) — le za branje",
+      "exact_note": {
+        "one": "{n} točno pravilo pokrije le povsem enak ukaz.",
+        "two": "{n} točni pravili pokrijeta le povsem enak ukaz.",
+        "few": "{n} točna pravila pokrijejo le povsem enak ukaz.",
+        "other": "{n} točnih pravil pokrije le povsem enak ukaz."
+      },
+      "all_projects": "Vsi projekti",
+      "this_project_named": "Ta projekt · {name}",
+      "clean_more": "Počisti točna pravila…",
+      "add_rule": "Dodaj pravilo",
+      "readonly_deny": "Zavrni ({n}) — le za branje",
+      "readonly_ask": "Vprašaj ({n}) — le za branje",
+      "tag_exact": "točno",
+      "tag_broad": "široko",
+      "remove_aria": "Odstrani pravilo {rule}",
+      "remove": "Odstrani pravilo",
+      "removed": "Odstranjeno: {rule}",
+      "rule": "Pravilo",
+      "add": "Dodaj",
+      "add_broad": "Dodaj široko pravilo",
+      "broad_info": "Široko pravilo: {meaning} Claude Code ne bo vprašal za nobeno od teh dejanj.",
+      "exists": "Pravilo že obstaja.",
+      "clean_title": "Počisti točna pravila",
+      "clean_explain": "Točno pravilo pokrije le povsem enak ukaz. Izbrana pravila se zamenjajo s predponami ukazov z dovolilnega seznama (kot »Vedno v tem projektu«) ali odstranijo.",
+      "clean_row": "Počisti {rule}",
+      "clean_count": "Počisti ({n})",
+      "cleaned": "Počiščeno pravil: {n}",
+      "outcome": {
+        "covered": "odstrani (že pokrito)",
+        "no_prefix": "odstrani (ni varne predpone)"
+      }
+    }
+  },
+  "terminal": {
+    "state": {
+      "running": "teče",
+      "exited": "končana",
+      "failed": "napaka",
+      "open": "seja odprta"
+    },
+    "shell_missing": "Lupina »{exe}« ni najdena. V nastavitvah (Terminal) izberi drugo lupino.",
+    "start_failed": "Seje ni mogoče zagnati: {error}",
+    "read_failed": "Branje izpisa ni uspelo: {error}",
+    "pty": {
+      "incomplete": "Namestitev je nepopolna: manjka OpenConsole.exe (pywinpty), zato terminal ne more teči. Namestite aplikacijo znova (v razvoju: znova namestite pywinpty).",
+      "windows_only": "Terminal (ConPTY) je na voljo samo v Windows.",
+      "no_package": "Manjka paket pywinpty (`python -m pip install pywinpty`).",
+      "no_command": "Ukaz ni najden: {exe}"
+    },
+    "paste": {
+      "unsafe_name": "Ime datoteke vsebuje znak $, % ali `, ki ga lupina razlaga — pot ni prilepljena.",
+      "too_large": "Slika je prevelika (največ {mb} MB).",
+      "not_image": "Na odložišču ni slike v zapisu PNG, JPEG, GIF ali WebP.",
+      "closed": "Slika ni prilepljena — terminal je bil zaprt.",
+      "save_failed": "Slike ni bilo mogoče shraniti."
+    },
+    "dock": {
+      "processes": "Procesi",
+      "new": "Nov terminal ali agent",
+      "new_terminal": "Nov terminal",
+      "hide_tip": "Skrij panel (seje tečejo naprej)",
+      "no_sessions": "Ni sej. Zagnane terminale in agente najdeš tukaj.",
+      "col": {
+        "name": "Ime",
+        "state": "Stanje",
+        "pid": "PID",
+        "shell": "Lupina · okolje",
+        "size": "Mere",
+        "place": "Mesto",
+        "id": "ID seje"
+      }
+    },
+    "agent_start_failed": "{name} se ni zagnal: {error}",
+    "task": {
+      "no_subfolder": "V mapi naloge ni podmape {folder} — seja se odpre v korenu naloge.",
+      "close_open": "Okno za zaprtje naloge je že odprto."
+    },
+    "place": {
+      "center": "sredina",
+      "bottom": "spodaj"
+    },
+    "tab": {
+      "move": "Premakni",
+      "move_bottom": "Premakni v spodnji panel",
+      "open_center": "Odpri v sredini",
+      "task_terminal": "Terminal v mapi naloge",
+      "finish_task": "Zaključi nalogo…",
+      "to_bottom": "Na dno",
+      "tip": "Projekt: {project} · Okolje: {env} · Mapa: {cwd}",
+      "tip_session": "{title} · {shell}{env} · Projekt: {project} · Mapa: {cwd} · {state} · ID: {id}",
+      "tip_all": "Vsa dovoljenja (brez vprašanj) · {tip}",
+      "tip_task": "Vzporedna naloga »{branch}« · veja {branch} iz {base} · {tip}"
+    },
+    "status": {
+      "running": "Seja teče",
+      "exited": "Seja je končana",
+      "exited_code": "Seja je končana (koda {code})",
+      "failed_code": "Seja je končala z napako (koda {code})",
+      "open": "Seja odprta"
+    },
+    "ended_message": "»{title}«: {state}.",
+    "agent_form": {
+      "all_permissions": "Vsa dovoljenja – agent ureja datoteke in zaganja ukaze brez vprašanj",
+      "tab": "Nova naloga {n}",
+      "title": "Nova naloga za {name}",
+      "placeholder": "Opiši nalogo za agenta (neobvezno)…",
+      "aria": "Navodilo za agenta",
+      "start": "Zaženi agenta",
+      "note": "Začetno navodilo se preda kot argument ukaza; nadaljnji pogovor poteka v seji."
+    }
+  },
+  "task": {
+    "gone": "Naloga ne obstaja več.",
+    "copy_failed": "{file} ni kopirana: {error}",
+    "error": {
+      "no_repo": "Projekt nima Git repozitorija.",
+      "bad_name": "Iz imena »{name}« ni mogoče narediti imena mape: {problem}",
+      "include_check": "Git ni mogel preveriti datotek iz .worktreeinclude.",
+      "is_file": "»{folder}« je datoteka.",
+      "folder_not_empty": "Mapa »{folder}« že obstaja in ni prazna. Izberite drugo ime naloge.",
+      "folder_check": "Mape »{folder}« ni mogoče preveriti: {error}",
+      "no_base": "Izhodiščna veja »{base}« ne obstaja.",
+      "no_base_hint": "Izberite lokalno vejo.",
+      "head_unreadable": "Trenutne veje glavne mape ni bilo mogoče prebrati.",
+      "not_merged": "Veja »{branch}« ni združena v »{base}« (izgubljenih commitov: {lost}).",
+      "dirty": "V mapi naloge so necommitane spremembe (datotek: {n}).",
+      "detached": "V mapi naloge so commiti na odklopljenem HEAD, ki niso na nobeni veji (commitov: {n}).",
+      "folder_exists": "Mapa naloge še obstaja — zaprite zavihek naloge in izberite »Pospravi nalogo«."
+    },
+    "finish": {
+      "missing": "Mapa naloge ne obstaja več — necommitanih sprememb ni mogoče preveriti.",
+      "dirty_title": "Naloga »{branch}« ima necommitane spremembe",
+      "dirty_text": "Pred zaključkom jih v mapi naloge commitajte (agent ali »Terminal v mapi naloge«) ali zavrzite. Aplikacija ne commita sama.",
+      "title": "Zaključi nalogo »{branch}«",
+      "switch_text": "Glavna mapa je na veji »{head}«. Naloga se združi v »{base}«, zato glavno mapo najprej preklopite na »{base}«.",
+      "switch_text_detached": "Glavna mapa je na odklopljenem HEAD. Naloga se združi v »{base}«, zato glavno mapo najprej preklopite na »{base}«.",
+      "switch": "Preklopi na {base}"
+    },
+    "names_more": "{names} in še {n}",
+    "new": {
+      "title": "Vzporedna naloga",
+      "folder": "Mapa: {folder}",
+      "copies": "Kopira iz .worktreeinclude: {files}",
+      "no_copies": "Brez datotek iz .worktreeinclude.",
+      "venv_note": "(.venv ni kopiran — v mapi naloge ga ustvari sam)",
+      "no_agent": "Brez agenta",
+      "intro_branch": "Nova veja v ločeni mapi (git worktree). Glavna mapa in veja {branch} ostaneta nedotaknjeni.",
+      "intro": "Nova veja v ločeni mapi (git worktree). Glavna mapa ostane nedotaknjena.",
+      "name": "Ime naloge (ime veje)",
+      "name_placeholder": "prijava",
+      "base": "Izhodišče",
+      "start": "Zaženi",
+      "no_commits": "Repozitorij še nima commitov — naredite prvi commit.",
+      "enter_name": "Vnesite ime naloge.",
+      "choose_base": "Izberite izhodiščno vejo.",
+      "failed": "Naloge ni bilo mogoče ustvariti: {error}",
+      "created_with_problems": "Naloga je ustvarjena, a:\n{problems}",
+      "create": "Ustvari"
+    },
+    "close": {
+      "title": "Zapri nalogo »{branch}«",
+      "only_tab": "Samo zapri zavihek",
+      "only_tabs": "Samo zapri zavihke",
+      "note_tab": "»Pospravi« izbriše mapo naloge in vejo; »Samo zapri zavihek« ju pusti.",
+      "note_tabs": "»Pospravi« izbriše mapo naloge in vejo; »Samo zapri zavihke« ju pusti.",
+      "note_cancel": "»Pospravi« izbriše mapo naloge in vejo; »Prekliči« ju pusti.",
+      "missing": "Mapa naloge ne obstaja več.",
+      "merged": "Veja {branch} je združena v {base}.",
+      "not_merged": "Veja {branch} ni združena v {base} (commitov samo na njej: {n}).",
+      "clean": "V mapi ni necommitanih sprememb.",
+      "dirty": "Necommitane spremembe: {n}.",
+      "detached": "Commiti na odklopljenem HEAD v mapi naloge (niso na nobeni veji): {n}.",
+      "changed_copies": "Spremenjene kopije iz .worktreeinclude se izbrišejo z mapo naloge: {files}",
+      "running": {
+        "one": "Seja {names} teče — zaprtje jo konča.",
+        "two": "Seji {names} tečeta — zaprtje ju konča.",
+        "few": "Seje {names} tečejo — zaprtje jih konča.",
+        "other": "Seje {names} tečejo — zaprtje jih konča."
+      },
+      "clean_up": "Pospravi nalogo",
+      "delete": "Izbriši nalogo…"
+    },
+    "read_failed": "Naloge ni mogoče prebrati ({error}).",
+    "state_failed": "Stanja naloge »{branch}« ni mogoče prebrati ({error}).",
+    "state_failed_tab": "Stanja naloge »{branch}« ni mogoče prebrati ({error}) — zavihek se le zapre.",
+    "state_failed_tabs": "Stanja naloge »{branch}« ni mogoče prebrati ({error}) — zavihki naloge ostanejo odprti.",
+    "delete_title": "Izbriši nalogo »{branch}«",
+    "clean_up_failed": "Naloge »{branch}« ni bilo mogoče pospraviti: {error}",
+    "forget": {
+      "title": "Naloga »{branch}« nima več mape",
+      "text": "Mapa {folder} ne obstaja. »Pozabi nalogo« jo odstrani s seznama; veja {branch} ostane.",
+      "button": "Pozabi nalogo"
+    },
+    "loss": {
+      "text": "Mapa naloge in veja bosta izbrisani.",
+      "lost": "Izgubljenih commitov: {n} (samo na veji {branch}).",
+      "detached": "Commitov na odklopljenem HEAD: {n}.",
+      "dirty": "Necommitane datoteke: {n}.",
+      "copies": "Spremenjene kopije iz .worktreeinclude: {n}.",
+      "more": "… in še {n}"
+    }
+  },
+  "syntax": {
+    "msg": {
+      "expected_value": "Pričakovana je vrednost",
+      "expected_comma": "Pričakovana je vejica »,«",
+      "expected_colon": "Pričakovano je dvopičje »:«",
+      "expected_property": "Pričakovano je ime lastnosti v dvojnih narekovajih",
+      "extra_data": "Odvečna vsebina za koncem dokumenta",
+      "unterminated_string": "Niz ni zaključen",
+      "control_character": "Neveljaven kontrolni znak v nizu",
+      "invalid_escape": "Neveljavno ubežno zaporedje",
+      "invalid_unicode_escape": "Neveljavno ubežno zaporedje \\uXXXX",
+      "trailing_comma_object": "Odvečna vejica pred koncem objekta",
+      "trailing_comma_array": "Odvečna vejica pred koncem seznama",
+      "mapping_not_allowed": "Zapis »ključ: vrednost« na tem mestu ni dovoljen",
+      "missing_colon": "Manjka dvopičje »:«",
+      "expected_key": "Pričakovan je ključ (preveri zamik)",
+      "expected_dash": "Pričakovan je element seznama »-« (preveri zamik)",
+      "sequence_not_allowed": "Element seznama na tem mestu ni dovoljen",
+      "unexpected_content": "Nepričakovana vsebina (preveri zamik)",
+      "expected_comma_bracket": "Pričakovana je vejica »,« ali »]«",
+      "expected_comma_brace": "Pričakovana je vejica »,« ali »}}«",
+      "unexpected_end": "Nepričakovan konec dokumenta (niz ni zaključen)",
+      "bad_value_start": "Znak na tem mestu ne more začeti vrednosti",
+      "duplicate_anchor": "Sidro je določeno dvakrat",
+      "undefined_alias": "Sklic na sidro, ki ne obstaja",
+      "expected_equals": "Za ključem je pričakovan enačaj »=«",
+      "missing_table_bracket": "Manjka »]« na koncu glave tabele",
+      "expected_newline": "Za stavkom je pričakovana nova vrstica",
+      "invalid_key_start": "Neveljaven začetek ključa",
+      "invalid_value": "Neveljavna vrednost",
+      "invalid_statement": "Neveljaven stavek",
+      "illegal_character": "Nedovoljen znak",
+      "unclosed_array": "Seznam ni zaključen",
+      "unclosed_inline_table": "Vrstična tabela ni zaključena",
+      "duplicate_key": "Ključ je določen dvakrat",
+      "duplicate_table": "Tabela je določena dvakrat",
+      "key_redefined": "Ključ je že določen drugače"
+    },
+    "label": "Napaka sintakse ({language}): vrstica {line}, stolpec {column}",
+    "yaml": {
+      "invalid": "Neveljavna sintaksa YAML",
+      "invalid_document": "Neveljaven YAML",
+      "bad_character": "Znak na tem mestu v YAML ni dovoljen"
+    },
+    "toml": {
+      "invalid": "Neveljavna sintaksa TOML"
+    }
+  },
+  "editor": {
+    "menu": {
+      "cut": "Izreži",
+      "paste": "Prilepi",
+      "select_all": "Izberi vse"
+    },
+    "clipboard_unavailable": "Odložišče ni dosegljivo — prilepi s Ctrl+V.",
+    "missing": "Datoteka je bila zunaj aplikacije izbrisana ali premaknjena.",
+    "image": {
+      "too_large": "Slika je prevelika za predogled ({size}; meja {limit}).",
+      "broken": "Slike ni mogoče prikazati (poškodovana ali nepodprta oblika)."
+    },
+    "open_external": "Odpri v privzetem programu",
+    "svg": {
+      "invalid": "SVG trenutno ni veljaven",
+      "too_large": "Prevelik za urejanje ({size}; meja {limit}) — le predogled",
+      "view": {
+        "code": "Koda",
+        "both": "Oboje",
+        "image": "Slika"
+      },
+      "view_label": "Prikaz SVG"
+    },
+    "preview": "Predogled",
+    "preview_tip": "Predogled ob strani — osveži se ob shranjevanju",
+    "db_info": "{size} · samo za branje",
+    "mixed_eol": "Mešani konci vrstic (ohrani se prevladujoči)",
+    "banner": {
+      "reload": "Naloži z diska",
+      "overwrite": "Prepiši z mojo različico",
+      "keep": "Obdrži urejanje"
+    },
+    "read_failed": "Datoteke ni mogoče prebrati: {error}",
+    "open_failed": "Datoteke ni mogoče odpreti: {error}",
+    "save_failed": "Shranjevanje ni uspelo: {error}",
+    "binary": "Binarne datoteke ({size}) ni mogoče urejati kot besedila.",
+    "too_large": "Datoteka je prevelika za urejanje ({size}; meja {limit}).",
+    "problem_tip": "{message}. Klik pokaže vrstico.",
+    "changed_not_saved": "Datoteka se je spremenila zunaj aplikacije. Ničesar nisem prepisal.",
+    "reloaded": "Datoteka {path} se je spremenila zunaj aplikacije; naložena je nova vsebina.",
+    "saved": "Shranjeno: {path}",
+    "changed_dirty": "Datoteka se je spremenila zunaj aplikacije, vi pa imate neshranjene spremembe.",
+    "groups": {
+      "new_tab": "Nov zavihek",
+      "hidden_tabs": "Skriti zavihki",
+      "new_tip_agent": "Nova naloga, terminal ali agent",
+      "new_tip": "Nova naloga ali terminal",
+      "new_task": "Nova naloga",
+      "new_parallel": "Vzporedna naloga…",
+      "agent_in_terminal": "{name} v terminalu",
+      "agent_in_terminal_all": "{name} v terminalu – vsa dovoljenja",
+      "open_task": "Odpri nalogo {name}",
+      "open_task_state": "Odpri nalogo {name} · {state}",
+      "parallel_tasks": "Vzporedne naloge",
+      "more_tasks": "in še {n} (meni +)",
+      "empty_title": "Ni odprtih zavihkov.",
+      "empty_text": "Odprite datoteko iz drevesa ali začnite delo z agentom.",
+      "open_file": "Odpri datoteko",
+      "split_right": "Razdeli in premakni desno",
+      "split_down": "Razdeli in premakni navzdol",
+      "move_to": "Premakni v",
+      "beside": "ob {title}",
+      "merge_all": "Združi vse skupine",
+      "close_others": "Zapri ostale v skupini"
+    }
+  },
+  "browser": {
+    "default": "Privzeti brskalnik ({name})",
+    "default_program": "Privzeti program za HTML",
+    "open": "Odpri v brskalniku",
+    "pick": "Izberi brskalnik",
+    "gone": "Tega brskalnika ni več v sistemu.",
+    "not_page": "V brskalniku se odpirajo le strani HTML.",
+    "url_copied": "Naslov je kopiran.",
+    "open_failed": "Brskalnika ni bilo mogoče odpreti.",
+    "open_manually": "Odprite ga ročno: {url}",
+    "copy_url": "Kopiraj naslov",
+    "file_gone": "Datoteke ni več: {name}",
+    "start_failed": "Brskalnika ni mogoče zagnati: {error}",
+    "open_default_tip": "Odpri v privzetem brskalniku ({name})",
+    "open_program_tip": "Odpri s programom, ki ga ima Windows za strani HTML"
+  },
+  "preview": {
+    "reload": "Osveži predogled",
+    "follows_saves": "Osveži se ob shranjevanju",
+    "reload_tip": "Osveži predogled — sam se osveži ob shranjevanju",
+    "not_found": "Datoteke ni v projektu.",
+    "tab_title": "Predogled: {name}"
+  },
+  "image": {
+    "zoom_out": "Pomanjšaj (Ctrl+−)",
+    "zoom_in": "Povečaj (Ctrl+=)",
+    "fit": "Prilagodi oknu",
+    "actual_size": "Dejanska velikost (Ctrl+0)"
+  },
+  "project": {
+    "error": {
+      "folder_missing": "Mapa ne obstaja: {path}",
+      "wsl_distro": "Za okolje WSL izberite distribucijo."
+    }
+  },
+  "js": {
+    "window": {
+      "restore": "Obnovi",
+      "maximize": "Povečaj"
+    },
+    "chat": {
+      "image_transfer_failed": "Slike ni bilo mogoče prenesti v aplikacijo.",
+      "image_still_too_large": "Slika je prevelika tudi po pomanjšanju."
+    },
+    "terminal": {
+      "drop_failed": "Poti spuščene datoteke ni bilo mogoče prebrati.",
+      "drop_app_only": "Pot spuščene datoteke se vpiše le v oknu aplikacije.",
+      "paste_unavailable": "Slike tukaj ni mogoče prilepiti.",
+      "image_too_large": "Slika je prevelika (največ 20 MB).",
+      "paste_image_hint": "Sliko prilepi s Ctrl+V.",
+      "paste_hint": "Prilepi s Ctrl+V."
+    },
+    "db": {
+      "sort_by": "Razvrsti po {column} (naraščajoče)",
+      "sorted_desc": "Razvrščeno padajoče — klik: naraščajoče",
+      "sorted_asc": "Razvrščeno naraščajoče — klik: padajoče",
+      "row_header": "Vrstica"
+    },
+    "git_log": {
+      "label": "Zgodovina commitov",
+      "ref_local": "{name} — lokalna veja",
+      "ref_local_current": "{name} — lokalna veja (trenutna)",
+      "ref_remote": "{name} — oddaljena veja",
+      "ref_tag": "{name} — oznaka",
+      "ref_head": "{name} — odklopljen HEAD"
+    },
+    "diff": {
+      "image_failed": "Slike ni mogoče prikazati"
+    },
+    "image": {
+      "percent": "{n} %"
+    }
+  },
+  "migration": {
+    "failed": "Podatkov iz prejšnje različice ni bilo mogoče posodobiti. Nastavitve so začasno privzete; podatki so shranjeni in posodobitev se poskusi ob naslednjem zagonu."
+  }
+}

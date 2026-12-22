@@ -1,0 +1,2666 @@
+{
+  "common": {
+    "files": {
+      "one": "{n} file",
+      "other": "{n} files"
+    },
+    "on": "On",
+    "off": "Off",
+    "close": "Close",
+    "cancel": "Cancel",
+    "open": "Open",
+    "save": "Save",
+    "rename": "Rename",
+    "browse": "Browse…",
+    "outside_project": "The path is outside the project.",
+    "exit_code": "exit code {code}",
+    "clear": "Clear",
+    "retry": "Try again",
+    "delete": "Delete",
+    "show": "Show",
+    "hide": "Hide",
+    "quoted": "“{value}”",
+    "close_tab": "Close tab",
+    "copy": "Copy"
+  },
+  "git": {
+    "conflicts": {
+      "one": "{n} conflict",
+      "other": "{n} conflicts"
+    },
+    "changes": {
+      "one": "{n} change",
+      "other": "{n} changes"
+    },
+    "error": {
+      "bad_name": "The name “{path}” is not valid UTF-8, so the app cannot pass it to Git.",
+      "bad_name_hint": "Rename the file, or add or commit it with Git in a terminal.",
+      "no_repo": "The folder is not a Git repository.",
+      "no_repo_hint": "Open a folder that contains a repository (Git is not initialized automatically).",
+      "worktree_busy": "The branch is checked out in another folder (a parallel task or a worktree).",
+      "worktree_busy_hint": "Open that folder, or switch to another branch there.",
+      "conflict": "Git reported a conflict.",
+      "conflict_hint": "Resolve the conflicted files (right panel, Conflicts group) or abort the operation.",
+      "unrelated": "The branches have no common history.",
+      "unrelated_hint": "Check that you picked the right branch.",
+      "divergent": "The local and remote branches have diverged.",
+      "divergent_hint": "Choose a pull mode (merge or rebase) in the Git settings.",
+      "local_changes": "Local changes would be overwritten.",
+      "local_changes_hint": "Commit first, or discard the changes in the affected files.",
+      "no_upstream": "The branch has no upstream.",
+      "no_upstream_hint": "Set an upstream when you push (e.g. origin/<branch>).",
+      "no_remote": "The remote is not set or cannot be reached.",
+      "no_remote_hint": "Add a remote (git remote add origin <url>) or check the URL.",
+      "rejected": "The remote repository rejected the push.",
+      "rejected_hint": "Pull first (merge the remote changes), then try again.",
+      "auth": "No access to the remote repository.",
+      "auth_hint": "Check your sign-in (GitHub, the credential manager or your SSH key).",
+      "network": "The remote repository cannot be reached.",
+      "network_hint": "Check the network and the remote URL.",
+      "no_identity": "Git does not know your name and email.",
+      "no_identity_hint": "Set user.name and user.email (Settings → Git).",
+      "nothing": "Nothing to commit.",
+      "nothing_hint": "Stage some files first.",
+      "already_up_to_date": "Already up to date.",
+      "exit_code": "Git exited with code {code}.",
+      "missing": "Git is not available.",
+      "missing_hint": "Install Git (git-scm.com) or pick its path in Settings.",
+      "timeout": "Git did not respond in time.",
+      "timeout_hint": "Try again.",
+      "no_commits": "The repository has no commits yet.",
+      "first_commit_hint": "Make the first commit first.",
+      "detached": "HEAD is detached.",
+      "detached_merge_hint": "Switch to the branch you want to merge into.",
+      "bad_rev": "Branch or commit “{ref}” does not exist.",
+      "bad_commit": "Invalid commit id.",
+      "empty_message": "The commit message is empty.",
+      "detached_rebase_hint": "Switch to the branch you want to rebase.",
+      "detached_pull_hint": "Switch to a branch, then pull again.",
+      "detached_push_hint": "Switch to a branch, then push again."
+    },
+    "clone": {
+      "default_name": "repository",
+      "no_url": "Enter the repository URL.",
+      "bad_url": "The repository URL is not valid.",
+      "no_target": "Choose a target folder.",
+      "target_not_empty": "The target folder “{target}” is not empty.",
+      "target_not_empty_hint": "Choose another folder; existing files are never overwritten.",
+      "bad_target": "Cannot create the target folder: {error}",
+      "missing_hint": "Install Git (git-scm.com) or pick its path in Settings.",
+      "title": "Clone repository",
+      "intro": "Enter an HTTPS or SSH address (or the path to a local repository). No GitHub sign-in is needed if Git already has access to the repository.",
+      "source": "Source (URL)",
+      "url_placeholder": "https://github.com/owner/repository.git",
+      "target": "Target folder",
+      "summary": "Source: {source}\nTarget: {target}",
+      "running": "Cloning…",
+      "done": "Cloned to {target}",
+      "go": "Clone"
+    },
+    "preview": {
+      "old_git": "Conflict preview needs Git 2.38 or later.",
+      "same_branch": "A branch cannot be merged into itself.",
+      "same_branch_hint": "Choose another branch."
+    },
+    "state": {
+      "modified": "modified",
+      "added": "added",
+      "deleted": "deleted",
+      "unchanged": "unchanged",
+      "missing": "version not available",
+      "renamed_from": "renamed from {path}",
+      "renamed_to": "renamed to {path}",
+      "renamed": "renamed",
+      "copied": "copied",
+      "type_changed": "type changed",
+      "untracked": "untracked",
+      "conflict": "conflict"
+    },
+    "status": {
+      "conflict": {
+        "both_deleted": "Deleted on both sides",
+        "added_ours": "Added on our side",
+        "deleted_theirs": "Modified here, deleted there",
+        "added_theirs": "Added on their side",
+        "deleted_ours": "Deleted here, modified there",
+        "both_added": "Both sides added the file",
+        "both_modified": "Both sides modified"
+      },
+      "no_repo": "Not a Git repository",
+      "clean": "clean",
+      "detached": "detached HEAD",
+      "detached_at": "detached HEAD · {head}",
+      "gh_detached": "detached HEAD — opens the default branch",
+      "gh_gone": "the branch is no longer on GitHub — opens the default",
+      "gh_not_pushed": "the branch is not on GitHub yet — opens the default",
+      "gh_code": "Code on GitHub",
+      "gh_pulls": "Pull requests on GitHub",
+      "gh_actions": "Actions on GitHub",
+      "push_tip": {
+        "one": "Push: sends {n} commit to {upstream} ({key})",
+        "other": "Push: sends {n} commits to {upstream} ({key})"
+      },
+      "push_elsewhere": "{why} Push to another branch or remote: {key}."
+    },
+    "log": {
+      "bad_rev": "Invalid branch or commit.",
+      "no_rev": "There is no branch or commit “{rev}”.",
+      "unreadable": "Cannot read the commit.",
+      "diff_title": "{path} · {sha} ↔ parent {parent}",
+      "diff_title_first": "{path} · {sha} (first commit)",
+      "binary": "Binary file: a text diff cannot be shown.",
+      "file": {
+        "added": "added",
+        "modified": "modified",
+        "deleted": "deleted",
+        "renamed": "renamed",
+        "copied": "copied",
+        "type_changed": "type changed"
+      },
+      "ref": {
+        "local": "local branch",
+        "remote": "remote branch",
+        "tag": "tag",
+        "head": "detached HEAD"
+      },
+      "no_message": "(no message)",
+      "search_placeholder": "Search: message, author or hash…",
+      "search_label": "Search history",
+      "all_branches": "All branches",
+      "branch_label": "Branch",
+      "col": {
+        "message": "Message",
+        "author": "Author",
+        "date": "Date",
+        "hash": "Hash"
+      },
+      "load_older": "Load older",
+      "detail_label": "Commit details",
+      "branch_current": "{name} (current)",
+      "matches": "Matches: {n}",
+      "matches_more": "Matches: {n} (first shown)",
+      "count": "Commits: {n}",
+      "count_more": "Commits: {n}+",
+      "search_no_graph": "The graph is not drawn while searching: only matches are shown.",
+      "no_matches": "No commits match “{query}” (searched up to {limit}).",
+      "empty": "This repository has no commits yet.",
+      "pick": "Select a commit in the history.",
+      "copy_hash": "Copy hash",
+      "copy_hash_tip": "Copy the full hash",
+      "committer": "Committer",
+      "first_commit": "First commit (no parents): files are compared with an empty state.",
+      "parent": "Parent",
+      "parents": "Parents",
+      "merge_note": "Merge commit: changed files and diffs are shown against the selected parent.",
+      "pick_parent": "Select the parent in the history",
+      "actions": "Actions",
+      "act": {
+        "new_branch": "New branch here…",
+        "checkout": "Check out this commit…",
+        "cherry_pick": "Cherry-pick…",
+        "cherry_pick_tip": "Apply this commit's changes to the current branch as a new commit",
+        "revert": "Revert…",
+        "revert_tip": "A new commit that undoes this commit's changes (history stays)",
+        "switch": "Switch",
+        "compare": "Compare",
+        "merge": "Merge into current…",
+        "rebase": "Rebase current onto it…",
+        "rebase_tip": "Commits of the current branch move on top of “{name}” (they get new ids)"
+      },
+      "parent_note": {
+        "revert": "Reverting a merge commit takes the changes against parent {n} (selected above).",
+        "cherry_pick": "Cherry-picking a merge commit takes the changes against parent {n} (selected above)."
+      },
+      "files": "Changed files ({n})",
+      "no_files": "This commit changes no files against the selected parent.",
+      "file_tip": "{file} — open diff",
+      "copied": "Hash {sha} copied."
+    },
+    "diff": {
+      "same": "The content is the same (only metadata such as permissions may have changed).",
+      "too_large": "The file is too large to show a diff.",
+      "image_too_large": "The image is too large to preview a diff.",
+      "no_repo": "The folder is not a Git repository, so no diff can be shown.",
+      "unreadable": "Cannot read the file: {error}",
+      "missing_both": "Cannot read the content (the file exists on neither side).",
+      "size_before": "before: {size} B",
+      "size_after": "after: {size} B",
+      "binary": "Binary file — no text diff ({sizes}).",
+      "new_file": "New file: {title}",
+      "deleted_file": "Deleted file: {title}"
+    },
+    "op": {
+      "side_unknown": "{title}: source unknown",
+      "source_unknown": "Source unknown",
+      "continue": "Continue {kind}",
+      "onto": "Branch being rebased onto (onto)",
+      "applying": "Your change being applied",
+      "current_branch": "Current branch",
+      "current_commit": "Current commit",
+      "changes_from": "Changes from",
+      "changes_from_commit": "Changes from commit",
+      "reverting_commit": "Reverting commit"
+    },
+    "conflict": {
+      "kind": {
+        "both_modified": "Both sides modified the file",
+        "both_added": "Both sides added a file with the same name",
+        "deleted_right": "Modified on the left, deleted on the right",
+        "deleted_left": "Deleted on the left, modified on the right",
+        "added_left": "Added on the left side only",
+        "added_right": "Added on the right side only",
+        "both_deleted": "Deleted on both sides",
+        "other": "Conflict"
+      },
+      "state": {
+        "waiting": "waiting",
+        "saved": "saved",
+        "resolved": "resolved"
+      },
+      "gone": "The file is not (or no longer) in conflict.",
+      "gone_hint": "Refresh the conflict list."
+    },
+    "resolve": {
+      "bad_path": "The path is not valid.",
+      "outside": "The path is outside the project.",
+      "marked": "“{path}”: marked as resolved in Git.",
+      "deletion_marked": "“{path}”: deletion confirmed in Git.",
+      "kept_left": "“{path}”: kept the left side's version.",
+      "kept_right": "“{path}”: kept the right side's version.",
+      "deletion_confirmed": "“{path}”: deletion confirmed.",
+      "no_operation": "No operation is in progress.",
+      "unresolved": "Some files are still in conflict.",
+      "unresolved_hint": "Resolve all conflicted files, then continue.",
+      "empty_message_hint": "Enter a merge commit message.",
+      "merge_done": "Merge finished (a merge commit was created).",
+      "next_conflict": "The operation continued, but the next step is in conflict again.",
+      "skipped_next_conflict": "A step without changes was skipped; the next step is in conflict again.",
+      "skipped": "{title}: the step brought no changes (they are already on the branch) and was skipped.",
+      "continued": "{title}: the operation continued.",
+      "aborted": "{title} aborted."
+    },
+    "oplog": {
+      "state": {
+        "running": "Running",
+        "ok": "Succeeded",
+        "error": "Error"
+      },
+      "clipped": "… (output truncated)",
+      "unexpected": "Unexpected error: {error}",
+      "label": {
+        "fetch": "Fetch",
+        "pull": "Pull",
+        "push": "Push",
+        "merge": "Merge",
+        "cherry_pick": "Cherry-pick",
+        "revert_commit": "Revert",
+        "rebase": "Rebase",
+        "continue_operation": "Continue operation",
+        "abort_operation": "Abort operation",
+        "resolve_with_side": "Accept whole file",
+        "mark_resolved": "Mark as resolved",
+        "commit_selected": "Commit",
+        "stage": "Stage",
+        "unstage": "Unstage",
+        "switch_branch": "Switch branch",
+        "create_branch": "New branch",
+        "rename_branch": "Rename branch",
+        "delete_branch": "Delete branch",
+        "checkout_revision": "Check out commit",
+        "create_task": "Parallel task",
+        "remove_task": "Clean up task",
+        "forget_task": "Forget task"
+      },
+      "view_label": "Git operations",
+      "intro": "Git actions you started in this project (since the app started). Credentials are hidden.",
+      "empty": "No Git operations recorded. Fetch, pull, push, commit, branch switches and conflict resolution are recorded here.",
+      "shown": "Showing the last {shown} of {total} entries.",
+      "running_now": "Running…",
+      "output": "Git output"
+    },
+    "branch": {
+      "bad_name": "The branch name is not valid.",
+      "bad_name_hint": "Use letters, digits, `-`, `_`, `/` and no spaces.",
+      "bad_rev": "Tag or commit “{rev}” does not exist.",
+      "exists": "Branch “{name}” already exists.",
+      "exists_hint": "Choose another name.",
+      "no_local": "Local branch “{name}” does not exist.",
+      "delete_current": "The current branch cannot be deleted.",
+      "delete_current_hint": "Switch to another branch first.",
+      "unmerged_safe": "Branch “{name}” is not fully merged, but its commits stay reachable from other branches.",
+      "unmerged_safe_hint": "You can delete it without losing commits.",
+      "unmerged": "Branch “{name}” is not merged: commits that would be lost: {n}.",
+      "unmerged_hint": "Delete it anyway if you do not need them.",
+      "more": "… ({n} more)",
+      "dirty": "You have local changes ({count}): {files}.",
+      "dirty_hint": "Commit, or continue switching — the changes carry over if they do not overlap."
+    },
+    "commit": {
+      "note_staged_part": "“{path}”: only the staged part is included; unstaged changes stay in the working folder.",
+      "note_whole_file": "“{path}”: the whole file from the working folder is included (the staged part too).",
+      "stale_content": "The staged content of “{path}” changed since it was shown.",
+      "stale_content_hint": "Review the changes (the list is refreshed) and choose again what goes into the commit.",
+      "unstaged": "“{path}” is no longer staged.",
+      "unstaged_hint": "The list of changes is refreshed; choose again what goes into the commit.",
+      "empty_message_hint": "Enter a commit title.",
+      "nothing_picked": "No changes selected.",
+      "nothing_picked_hint": "Check the files that should go into the commit.",
+      "conflicts": "The repository has unresolved conflicts.",
+      "conflicts_hint": "Resolve the conflicts first (Merge Tool), then commit.",
+      "in_progress": "A partial commit is not possible during an operation ({operation}).",
+      "in_progress_hint": "Include the whole stage, or finish the operation with “{action}”.",
+      "no_effect": "The selected changes change nothing compared with the last commit.",
+      "no_effect_hint": "Choose other files or refresh the list of changes.",
+      "index_sync": "The commit was made, but the staging area was not updated.",
+      "index_sync_hint": "Files from the commit may show in the list as a reversed staged change — do not commit it. The command “git reset -q -- <paths>” syncs the staging area with the last commit (it does not change the working folder).",
+      "done": "Commit made.",
+      "done_files": {
+        "one": "Commit made: {n} file",
+        "other": "Commit made: {n} files"
+      },
+      "describe_hint": "Enter a short description of the changes.",
+      "nothing_staged": "No staged changes.",
+      "done_summary": "Commit made: {summary}"
+    },
+    "history": {
+      "bad_rev": "The commit or branch is not valid.",
+      "not_found": "“{rev}” was not found.",
+      "not_found_hint": "Refresh the history and try again.",
+      "op_running": "{title} is in progress — finish or abort it.",
+      "detached": "HEAD is detached — switch to a branch.",
+      "dirty": "You have local changes ({count}): {files}. {action} needs a clean working folder — commit or discard the changes.",
+      "bad_parent": "The merge commit has no parent {m}.",
+      "pick_already": "Commit {sha} is already on branch “{branch}”.",
+      "pick_already_hint": "No cherry-pick is needed.",
+      "pick_empty": "Commit {sha} brings no new changes — they are already on branch “{branch}”.",
+      "pick_empty_hint": "No cherry-pick is needed; nothing changed.",
+      "pick_done": "Cherry-pick {sha} onto “{branch}”: created commit {new}.",
+      "not_in_branch": "Commit {sha} is not in the history of branch “{branch}”.",
+      "not_in_branch_hint": "You can only revert commits of the current branch.",
+      "revert_empty": "Reverting {sha} changes nothing — the changes of this commit no longer exist on branch “{branch}”.",
+      "revert_empty_hint": "Nothing changed.",
+      "revert_done": "Revert {sha} on “{branch}”: created commit {new}.",
+      "rebase_same": "A branch cannot be rebased onto itself.",
+      "rebase_up_to_date": "Branch “{branch}” already contains all commits from “{onto}” — no rebase is needed.",
+      "rebase_published": {
+        "one": "{n} commit from “{branch}” is already on the remote. A rebase would change its id, and the push would then need a force push, which the app does not do. Use Merge “{onto}” into “{branch}”.",
+        "other": "{n} commits from “{branch}” are already on the remote. A rebase would change their ids, and the push would then need a force push, which the app does not do. Use Merge “{onto}” into “{branch}”."
+      },
+      "rebase_ff": "Rebase “{branch}” onto “{onto}”: the branch moved forward (fast-forward).",
+      "rebase_done": {
+        "one": "Rebase “{branch}” onto “{onto}”: {n} commit moved.",
+        "other": "Rebase “{branch}” onto “{onto}”: {n} commits moved."
+      },
+      "head_now": "HEAD is now {sha}."
+    },
+    "stage": {
+      "none": "No files to stage.",
+      "done": "Files staged: {n}.",
+      "all": "All changes are staged."
+    },
+    "unstage": {
+      "none": "No files to unstage.",
+      "done": "Files unstaged: {n}.",
+      "all": "The staging area is empty."
+    },
+    "fetch": {
+      "done": "Fetch finished.",
+      "done_nothing": "Fetch finished. No new changes."
+    },
+    "pull": {
+      "up_to_date": "Pull ({mode}): already up to date.",
+      "done": "Pull ({mode}): finished."
+    },
+    "push": {
+      "no_remote": "Remote “{remote}” does not exist.",
+      "no_remote_hint": "Choose one of the existing remotes.",
+      "target": {
+        "empty": "Enter the target branch name.",
+        "dash": "A branch name cannot start with “-”.",
+        "space": "A branch name cannot contain spaces.",
+        "char": "A branch name cannot contain “{char}”.",
+        "control": "A branch name cannot contain control characters.",
+        "reserved": "“{name}” is not an allowed branch name.",
+        "slash": "A branch name cannot start or end with “/” or contain “//”.",
+        "dot_end": "A branch name cannot end with a dot.",
+        "dot_part": "No part of the name (between “/”) can start with a dot.",
+        "lock": "No part of the name (between “/”) can end with “.lock”.",
+        "bad": "The target branch name is not valid."
+      },
+      "nothing": "No commits to push.",
+      "same_hint": "Branch “{branch}” is already the same as {where}. Make a commit first.",
+      "bad_upto": "The selected commit is not among the commits to push.",
+      "bad_upto_hint": "Open the Push window again and choose a commit.",
+      "upstream_not_set": "upstream not set",
+      "upstream_set": "upstream set",
+      "stale_hint": "The remote already has these commits on {where} (the remote data was stale — fetch).",
+      "remote_same": "Push to {where}: the remote branch is already the same{note}.",
+      "new_branch": "Push to {where}: new branch at “{short}” (no new commits){note}.",
+      "upto": "(up to {short})",
+      "done": {
+        "one": "Push to {where}: {n} commit{note}.",
+        "other": "Push to {where}: {n} commits{note}."
+      },
+      "blocked_detached": "Detached HEAD: switch to a branch, then push.",
+      "blocked_same": "No commits to push — the branch is the same as {upstream}.",
+      "dialog": {
+        "title": "Push commits to {repo}",
+        "target_label": "Target branch on the remote",
+        "known_label": "Known branches on the remote",
+        "known_tip": "Known branches on the remote (Tab in the field completes a started name)",
+        "new_tag": "new",
+        "new_tag_tip": "This branch is not known on the remote (as of the last fetch): push creates it.",
+        "files": "Changed files",
+        "more_label": "More push options",
+        "with_tags": "Push with tags (--follow-tags)",
+        "upto_selected": "Push only up to the selected commit",
+        "set_upstream": "Branch “{branch}” has no upstream yet: push publishes it and sets tracking to {where} (--set-upstream).",
+        "other_target": "Push to {where}; the upstream stays {upstream}.",
+        "loading": "Loading commits…",
+        "upto": {
+          "one": "Push only up to “{short}” ({n} commit)",
+          "other": "Push only up to “{short}” ({n} commits)"
+        },
+        "upto_tip": "Select an older commit in the list (or right-click it).",
+        "create_branch": "No new commits — push creates branch {where} at the current commit of “{branch}”.",
+        "nothing": "No commits to push — the branch is the same as {where}.",
+        "all": {
+          "one": "Push all ({n} commit)",
+          "other": "Push all ({n} commits)"
+        },
+        "note": {
+          "one": "{n} commit → {where}",
+          "other": "{n} commits → {where}"
+        },
+        "note_new": "new branch → {where}",
+        "load_failed": "Could not load the commits: {error}"
+      }
+    },
+    "merge": {
+      "done": "Branch “{branch}” is merged into “{into}”."
+    },
+    "dialog": {
+      "ok": "OK",
+      "new_branch": {
+        "title": "New branch",
+        "start": "Start point: “{start}”. Changes in the working folder stay.",
+        "start_detached": "Start point: “{start}” (detached HEAD). Changes in the working folder stay.",
+        "name": "Branch name",
+        "switch": "Switch to the new branch",
+        "during_op": "{operation} is in progress: the branch will be created without switching, and the operation continues on the current branch.",
+        "create": "Create"
+      },
+      "rename": {
+        "title": "Rename branch “{name}”",
+        "note": "Only the local branch is renamed; the branch on the remote stays.",
+        "name": "New name"
+      },
+      "revision": {
+        "title": "Check out tag or commit",
+        "note": "HEAD will be detached (not on any branch). Create a branch to keep working.",
+        "field": "Tag or commit id",
+        "empty": "Enter a tag or commit id.",
+        "go": "Check out"
+      },
+      "preview": {
+        "up_to_date": "Branch “{ref}” is already merged into “{into}”. Nothing to merge.",
+        "fast_forward": "Fast-forward, no conflicts · commits: {n}",
+        "clean": "No conflicts · commits: {n}",
+        "conflicts": "Conflicts · files: {n}",
+        "unavailable": "Preview not available: {reason}",
+        "title_merge": "Merge “{ref}” into “{into}”",
+        "title": "Conflict preview",
+        "note": "“{ref}” → “{into}”. The preview changes nothing.",
+        "conflict_note": "A conflict does not abort the merge automatically — resolve conflicts in the Merge Tool.",
+        "still_possible": "The merge is still possible.",
+        "blocked": "Local changes in files the merge changes — Git will refuse the merge. Commit first.",
+        "merge": "Merge"
+      },
+      "continue": {
+        "merge": {
+          "one": "A merge commit will be created with {n} staged file. Nothing is pushed.",
+          "other": "A merge commit will be created with {n} staged files. Nothing is pushed."
+        },
+        "other": "Git will run “{kind} --continue” with the staged changes ({n}). Nothing is pushed.",
+        "message": "Commit message",
+        "empty": "Enter a commit message."
+      }
+    },
+    "window": {
+      "branches": "Branches",
+      "branches_tip": "Show / hide branches",
+      "refresh": "Refresh history",
+      "hide": "Hide panel"
+    },
+    "sync": {
+      "ahead_tip": {
+        "one": "{n} commit to push to {upstream} — opens the Push window ({key})",
+        "other": "{n} commits to push to {upstream} — opens the Push window ({key})"
+      },
+      "behind_tip": {
+        "one": "{n} commit on {upstream} (at the last fetch) — Pull ({key})",
+        "other": "{n} commits on {upstream} (at the last fetch) — Pull ({key})"
+      },
+      "behind_remote_tip": {
+        "one": "{n} commit on the remote (at the last fetch) — Pull ({key})",
+        "other": "{n} commits on the remote (at the last fetch) — Pull ({key})"
+      }
+    },
+    "panel": {
+      "current": "{name} — current branch",
+      "select_tip": "{title} · click: show only this branch in the log",
+      "nothing_to_push": "No commits to push",
+      "nothing_to_pull": "No new commits on the remote (at the last fetch)",
+      "upstream_tip": "Upstream: the tracked remote branch",
+      "no_upstream": "No upstream — the first push sets it.",
+      "no_remote": "No remote is set (git remote add origin <url>).",
+      "last_fetch_tip": "Last fetch: {when}. The ↑/↓ counts are as of then.",
+      "no_fetch": "no fetch yet",
+      "no_fetch_tip": "The ↑/↓ counts are as of the last fetch; Fetch updates them.",
+      "local": "Local",
+      "remote": "Remote",
+      "to_push": "To push: {n}",
+      "to_pull": "To pull: {n}",
+      "branch_actions": "Actions for branch {name}"
+    },
+    "actions": {
+      "push_caption": {
+        "one": "{n} commit to push to {upstream}",
+        "other": "{n} commits to push to {upstream}"
+      },
+      "upstream_gone": "Branch {upstream} is no longer on the remote — push publishes it again",
+      "no_upstream": "The branch has no upstream yet — push publishes it for the first time",
+      "push_button_tip": "Push — opens the Push window ({key})",
+      "ready_to_push": "Branch “{branch}” is ready to push.",
+      "busy": "The previous Git action is still running.",
+      "pull_mode": "Pull with mode “{mode}” (from the configuration).",
+      "pull_mode_what": "mode {mode}",
+      "no_remote": "No remote is set.",
+      "no_remote_hint": "Add one: git remote add origin <url>.",
+      "what_upstream": "set upstream",
+      "what_tags": "with tags",
+      "what_upto": "up to {sha}",
+      "commit_what": "{title} · files: {n}",
+      "commit_failed": "Commit failed: {error}",
+      "commit_failed_unexpected": "Commit failed because of an unexpected error: {error}",
+      "commit_closing": "The commit was not made (the app is closing).",
+      "files_what": "files: {n}"
+    },
+    "branch_ops": {
+      "dirty_title": "Local changes",
+      "switch_anyway": "Switch anyway",
+      "dirty_what": "{name} (with local changes)",
+      "switched": "Switched to “{name}”.",
+      "moved_branch": "The main folder is no longer on branch “{expected}” (it is now on “{now}”) — the merge is not run.",
+      "moved_detached": "The main folder is no longer on branch “{expected}” (it now has a detached HEAD) — the merge is not run.",
+      "finish_again": "Finish the task again.",
+      "conflict_stop": "On a conflict the {op} stops: resolve the conflicts and choose Continue, or abort the {op}.",
+      "rebase_ff": {
+        "one": "Branch “{branch}” has no commits of its own, so it only moves forward to “{onto}” ({n} commit).",
+        "other": "Branch “{branch}” has no commits of its own, so it only moves forward to “{onto}” ({n} commits)."
+      },
+      "rebase_text": "Commits from “{branch}” that “{onto}” does not have ({moving}) move on top of “{onto}”, which has new commits: {incoming}. The moved commits get new ids. They are not on the remote yet, so a normal push is enough.",
+      "rebase_merges": "Merge commits ({n}) are not kept — the rebase flattens the history.",
+      "rebase_title": "Rebase “{branch}” onto “{onto}”",
+      "rebase_what": "{branch} onto {onto}",
+      "pick_text": "The changes of commit {sha} are applied to “{branch}” as a new commit.",
+      "pick_text_parent": "The changes of commit {sha} (against parent {m}) are applied to “{branch}” as a new commit.",
+      "revert_text": "A new commit on “{branch}” undoes the changes of commit {sha}. History is not rewritten, so a revert is safe even after a push.",
+      "revert_text_parent": "A new commit on “{branch}” undoes the changes of commit {sha} (against parent {m}). History is not rewritten, so a revert is safe even after a push.",
+      "new_what": "{name} from {start}",
+      "new_what_switch": "{name} from {start} + switch",
+      "created": "Branch “{name}” created.",
+      "renamed": "Branch “{old}” renamed to “{new}”.",
+      "delete_unmerged": "Branch “{name}” is not merged: commits lost: {n}.",
+      "delete_anyway": "Delete anyway",
+      "delete_text": "Branch “{name}” will be deleted. Its commits stay reachable.",
+      "delete_title": "Delete branch",
+      "unmerged_what": "{name} (unmerged)",
+      "deleted": "Branch “{name}” deleted.",
+      "checkout_title": "Check out commit",
+      "checkout_text": "The working folder checks out commit {sha} (detached HEAD). Save new commits to a branch (“New branch here…”), or they are hard to find after the switch.",
+      "checked_out": "Checked out “{rev}” (detached HEAD · {short})."
+    },
+    "changes_panel": {
+      "group": {
+        "conflicts": "Conflicts",
+        "staged": "Staged",
+        "unstaged": "Unstaged",
+        "untracked": "Untracked"
+      },
+      "no_changes": "No changes.",
+      "select_all": "Select all: {group}",
+      "stage_all": "Stage all",
+      "unstage_all": "Unstage all",
+      "include": "Include in commit: {path}",
+      "partial": "partial",
+      "partial_tip": "The file has staged and unstaged changes.",
+      "stage": "Stage",
+      "unstage": "Unstage",
+      "from_path": "(from {path})",
+      "title_placeholder": "Commit title (required)",
+      "title_label": "Commit title",
+      "body_placeholder": "Longer description (optional)",
+      "body_label": "Commit description",
+      "commit_tip": "Commit the selected changes (Ctrl+Enter in the message)",
+      "commit_push": "Commit & Push…",
+      "commit_push_tip": "Commit the selected changes, then the Push window",
+      "push_only": "Push without a new commit",
+      "kbd_tip": "Commit from the message field",
+      "title_long": {
+        "one": "The title has {n} character — at most {max} are recommended; put details in the description.",
+        "other": "The title has {n} characters — at most {max} are recommended; put details in the description."
+      },
+      "state_unknown": "The Git state is not known yet.",
+      "conflicts_first": "Resolve the conflicts first (“Resolve conflicts”).",
+      "nothing_selected": "No changes selected — mark files for the commit.",
+      "from_index": "{n} from staging",
+      "from_worktree": "{n} from the working folder",
+      "summary": {
+        "one": "{n} file goes into the commit ({parts}).",
+        "other": "{n} files go into the commit ({parts})."
+      },
+      "left_staged": {
+        "one": "Staged but not selected (stays staged): {n} file.",
+        "other": "Staged but not selected (stays staged): {n} files."
+      },
+      "mark_first": "Mark changes for the commit first.",
+      "push_tip": "Push window: commits not yet on the remote",
+      "pick_one": "Select at least one change for the commit.",
+      "title_missing": "Enter a commit title — a short description of what the changes do."
+    },
+    "branch_menu": {
+      "op_running": "{title} in progress — finish or abort it.",
+      "no_staged": "No staged changes",
+      "revision": "Check out tag or commit…",
+      "continue": "Continue…",
+      "abort": "Abort…",
+      "new_from": "New branch from “{name}”…",
+      "preview": "Check conflicts with “{current}”",
+      "merge": "Merge “{name}” into “{current}”…",
+      "rebase": "Rebase “{current}” onto “{name}”…",
+      "switch": "Switch",
+      "rename": "Rename…",
+      "delete": "Delete…",
+      "in_task": "Open in parallel task “{task}”",
+      "in_folder": "Open in another folder: {path}",
+      "open_task": "Open task",
+      "search": "Search branches and actions",
+      "op_head": "{title} in progress · unresolved: {n}",
+      "more_matches": "… and {n} more; narrow the search.",
+      "more_recent": "Showing {shown} of {total} (current and recent). Search above for the others.",
+      "no_matches": "No matches.",
+      "current": "{name} (current branch)"
+    }
+  },
+  "chat": {
+    "action": {
+      "interrupted_on_close": "Interrupted when the app was closed.",
+      "interrupted": "Interrupted.",
+      "verb": {
+        "read": "Read",
+        "edit": "Edited",
+        "write": "Wrote",
+        "run": "Ran",
+        "search": "Searched",
+        "search_files": "Searched files",
+        "open": "Opened",
+        "search_web": "Searched the web",
+        "subagent": "Subagent",
+        "todos": "Updated the to-do list"
+      },
+      "denied": "denied",
+      "failed": "error",
+      "success": "Succeeded",
+      "diff": "Diff",
+      "copy_command": "Copy command",
+      "show_all": {
+        "one": "Show all ({n} line)",
+        "other": "Show all ({n} lines)"
+      }
+    },
+    "error": {
+      "not_signed_in": "Claude Code is not signed in. Run “claude” in a terminal and sign in.",
+      "rate_limit": "The usage limit has been reached. Try again later.",
+      "with_detail": "Error: {detail}",
+      "unknown": "unknown error"
+    },
+    "note": {
+      "stopped": "Stopped.",
+      "crashed": "Claude Code stopped unexpectedly.",
+      "resume_lost": "The previous Claude Code session could not be resumed — the reply runs in a new session (Claude does not see the earlier conversation).",
+      "cleared": "New context — Claude does not see the earlier messages (like /clear in Claude Code).",
+      "effort_changed": "The effort has changed — Claude Code continues the same session in a new process and will ask again for permissions given “for this session”.",
+      "unsent": "The message could not be sent during work — send it again when the reply ends."
+    },
+    "output": {
+      "truncated": "… (truncated)"
+    },
+    "title": {
+      "new": "New chat",
+      "image": "Image"
+    },
+    "aside": {
+      "empty_question": "Write a question after /btw, e.g. “/btw what does this error mean?”.",
+      "empty_chat": "The chat is still empty — just ask in the chat.",
+      "busy": "Claude is still answering the previous side question.",
+      "closed": "The chat is closed.",
+      "starting": "Claude Code is starting or stopping — ask the side question in a moment.",
+      "not_started": "Claude Code did not start — the side question was not asked.",
+      "failed": "The side question could not be asked — ask in the chat.",
+      "no_answer": "Claude did not answer this — try again or ask in the chat.",
+      "timeout": "The side answer did not arrive in time — try again.",
+      "unsupported": "This version of the Claude Code connection does not support side questions.",
+      "title": "Aside",
+      "tip": "Side question (/btw): Claude answers from the chat, without tools, even while working. It doesn't go into the chat.",
+      "aria": "Side answer",
+      "copy": "Copy answer",
+      "close": "Close the side answer",
+      "answering": "Claude is answering aside…"
+    },
+    "permission": {
+      "denied_by_user": "The user denied it.",
+      "title": {
+        "run": "Claude wants to run a command",
+        "write": "Claude wants to write a file",
+        "edit": "Claude wants to edit a file",
+        "web": "Claude wants to access the web",
+        "tool": "Claude wants to use the {tool} tool"
+      },
+      "long_command": "Long command — lines: {lines}, characters: {chars}. Read it to the end.",
+      "allowed": "Allowed",
+      "allowed_session": "Allowed in this session",
+      "allowed_project": "Allowed in this project",
+      "denied": "Denied",
+      "denied_reason": "Denied: {reason}",
+      "quoted": "“{value}”",
+      "and_more": "and {n} more",
+      "still_asks": "Still asks for {values} (not on the list of safe commands).",
+      "script_block": "Claude Code always asks about a command with a script block {{ … }}.",
+      "no_rule_for_loops": "No rule is saved for loops, conditions and here-documents (<<).",
+      "remember_rules": "Without asking in future chats too: {rules} (saved in the project's .claude/settings.local.json; edit in Settings → Permissions).",
+      "remember_mode": "New chats in this project start in the “{mode}” mode (Settings → AI agent).",
+      "also": {
+        "session": {
+          "one": "“Allow in this session” also applies to {n} waiting card with the same rule.",
+          "other": "“Allow in this session” also applies to {n} waiting cards with the same rule."
+        },
+        "project": {
+          "one": "“Allow in this session” and “Always in this project” also apply to {n} waiting card with the same rule.",
+          "other": "“Allow in this session” and “Always in this project” also apply to {n} waiting cards with the same rule."
+        }
+      },
+      "aria": "Permission",
+      "project_hint": "“Always in this project”: {hint}",
+      "allow": "Allow",
+      "allow_session": "Allow in this session",
+      "allow_project": "Always in this project",
+      "deny_more": "Deny…",
+      "reason": "Reason (optional)",
+      "deny": "Deny"
+    },
+    "image": {
+      "too_many": {
+        "one": "A message can have at most {n} image.",
+        "other": "A message can have at most {n} images."
+      },
+      "gone": "The image {name} is no longer among the pasted images (they are deleted after 7 days).",
+      "too_large": "The image {name} is too large (at most 3.75 MB).",
+      "total_too_large": "The images are too large together (at most 20 MB in one message).",
+      "unreadable": "The image {name} could not be read.",
+      "not_image": "{name} is not a PNG, JPEG, GIF or WebP image.",
+      "token": "[Image {n}]",
+      "label": "Image {n}",
+      "gone_aria": "{label} — no longer saved",
+      "gone_tip": "The image is no longer saved (pasted images are deleted after 7 days)",
+      "zoom_title": "{name} — click to enlarge",
+      "zoom_aria": "{label} — enlarge",
+      "attached_aria": "Attached images",
+      "save_failed": "The image couldn't be saved.",
+      "remove_aria": "Remove image {n}",
+      "remove": "Remove image",
+      "too_large_one": "The image is too large (at most 3.75 MB)."
+    },
+    "context": {
+      "part": {
+        "system_prompt": "System prompt",
+        "system_tools": "System tools",
+        "mcp_tools": "MCP tools",
+        "custom_agents": "Custom agents",
+        "memory_files": "Memory files (CLAUDE.md)",
+        "skills": "Skills",
+        "messages": "Messages",
+        "compact_buffer": "Compact buffer",
+        "autocompact_buffer": "Autocompact buffer",
+        "free_space": "Free space"
+      },
+      "warn": "The context is almost full — /clear starts a new context.",
+      "warn_sr": "Almost full:",
+      "measured": "Measured after the last reply.",
+      "percent": "Context {p}%",
+      "used": "{used} of {limit} tokens used ({p}%)"
+    },
+    "duration": {
+      "min_s": "{m} min {s} s",
+      "s": "{s} s"
+    },
+    "tests": {
+      "passed": {
+        "one": "{n} passed",
+        "other": "{n} passed"
+      },
+      "failed": {
+        "one": "{n} failed",
+        "other": "{n} failed"
+      }
+    },
+    "truncated": {
+      "one": "… truncated ({n} character)",
+      "other": "… truncated ({n} characters)"
+    },
+    "render": {
+      "image": "image"
+    },
+    "now": {
+      "read": "Reading",
+      "edit": "Editing",
+      "write": "Writing",
+      "run": "Running a command",
+      "search": "Searching",
+      "search_files": "Searching files",
+      "fetch": "Reading a web page",
+      "search_web": "Searching the web",
+      "subagent": "Working with a subagent",
+      "todos": "Updating the tasks"
+    },
+    "side": {
+      "todo": {
+        "completed": "Done",
+        "in_progress": "In progress",
+        "pending": "Pending"
+      },
+      "bg": {
+        "local_bash": "Background command",
+        "local_agent": "Background subagent",
+        "remote_agent": "Remote agent",
+        "local_workflow": "Background workflow",
+        "other": "Background task",
+        "done": "done",
+        "stopped": "stopped"
+      },
+      "waiting_for": {
+        "permission": "permission",
+        "question": "question",
+        "trust": "trust"
+      },
+      "waiting": "Waiting for you: {what}",
+      "turn": "Your turn — Claude is waiting for your answer",
+      "reply_running": "Reply in progress",
+      "bg_one": "In the background: {description}",
+      "bg_extra": {
+        "one": "in the background: {n} task",
+        "other": "in the background: {n} tasks"
+      },
+      "bg_running": {
+        "one": "{n} task running in the background",
+        "other": "{n} tasks running in the background"
+      },
+      "aria": "Chat activity",
+      "todos": "Tasks",
+      "progress": "Done {done} of {total}",
+      "files": "Changed files",
+      "background": "In the background",
+      "running": "Running",
+      "open_diff": "{path} — open the diff"
+    },
+    "waiting_you": "waiting for you",
+    "copied": "Message copied.",
+    "copy_message": "Copy message",
+    "thinking": "Thinking",
+    "tab": {
+      "log_aria": "Chat with Claude Code",
+      "older": "Show older messages",
+      "empty": "Write a message — Claude Code works in the project folder.",
+      "jump": "To the latest message",
+      "stop": "Stop",
+      "send": "Send",
+      "tooltip": "{title} · Chat with Claude Code · Folder: {cwd}",
+      "cannot_send": "The message can't be sent right now — Claude Code is starting or stopping."
+    },
+    "clear": {
+      "busy": "A new context is possible once the reply finishes (or you stop it).",
+      "asking": "A new context is possible once Claude answers the side question."
+    },
+    "input": {
+      "placeholder": "Write a message… (Ctrl+V pastes an image)",
+      "aria": "Message for Claude Code",
+      "hint": "Enter sends · Shift+Enter new line · ↑ previous entry · /btw side question · /clear new context"
+    },
+    "mode": {
+      "all": "All permissions",
+      "all_note": "Claude Code edits files and runs commands without asking. Applies only to this chat, until you close the app."
+    },
+    "picker": {
+      "mode": "Permission mode",
+      "model": "Model: {model}",
+      "effort": "Effort: how much Claude thinks before answering"
+    },
+    "model": {
+      "default": "Default model",
+      "fable": "Fable",
+      "opus": "Opus",
+      "sonnet": "Sonnet",
+      "haiku": "Haiku"
+    },
+    "effort": {
+      "default": "Default effort",
+      "low": "Effort: low",
+      "medium": "Effort: medium",
+      "high": "Effort: high",
+      "xhigh": "Effort: very high",
+      "max": "Effort: max"
+    },
+    "during": {
+      "label": "while working",
+      "tip": "Sent while working: Claude received it at the next step of the current work."
+    },
+    "code": {
+      "lang_default": "code",
+      "copy_aria": "Copy code",
+      "copy": "Copy"
+    },
+    "bg_row": {
+      "running": "running in the background",
+      "done": "done in the background",
+      "failed": "failed in the background",
+      "running_aria": "Running in the background",
+      "done_aria": "Done"
+    },
+    "trust": {
+      "aria": "Folder trust",
+      "title": "Do you trust this folder?",
+      "explain": "Project settings in this folder (the .claude folder, hooks) can run commands on their own. Without trust, Claude Code works without this project's settings and CLAUDE.md.",
+      "trust": "Trust",
+      "dont": "Don't trust",
+      "trusted": "The folder is trusted",
+      "untrusted": "Without project settings",
+      "cancelled": "Cancelled"
+    },
+    "question": {
+      "aria": "Question",
+      "title": "Claude is asking you",
+      "no_answer": "No answer",
+      "other": "Other…",
+      "answer": "Answer"
+    }
+  },
+  "db": {
+    "error": {
+      "read_only": "Only reading (SELECT) is allowed — the database is open read-only.",
+      "stopped": "Stopped.",
+      "too_long": "The query took too long (over {s} s) and was stopped.",
+      "one_statement": "Only one query can run at a time.",
+      "empty_query": "Enter a SELECT query.",
+      "no_table": "Table “{name}” is no longer in the database.",
+      "no_column": "Column “{name}” isn't in the table.",
+      "too_big": "The value in the database is too large to show (over {mb} MB).",
+      "open": "The database can't be opened: {reason}"
+    },
+    "view": {
+      "mode": {
+        "rows": "Rows",
+        "schema": "Schema",
+        "query": "Query"
+      },
+      "refresh": "Refresh database",
+      "no_tables": "The database has no tables.",
+      "empty_table": "The table is empty.",
+      "no_match": "No rows with “{q}”.",
+      "no_count": "Counting the rows took too long.",
+      "no_result": "The query returned no rows.",
+      "running": "Query running…",
+      "rows_first": "Showing the first {n} rows",
+      "rows": {
+        "one": "{n} row",
+        "other": "{n} rows"
+      },
+      "pager_of": "{span} of {total}",
+      "side_label": "Tables and views",
+      "rows_label": "Table rows",
+      "result_label": "Query result",
+      "search_placeholder": "Search rows…",
+      "search": "Search rows",
+      "prev_page": "Previous page",
+      "next_page": "Next page",
+      "run": "Run",
+      "run_tip": "Run query (Ctrl+Enter)",
+      "stop": "Stop",
+      "tables": "Tables",
+      "views": "Views",
+      "more": "… and {n} more"
+    },
+    "value": {
+      "blob_first": "BLOB · {size} — showing the first {n} bytes",
+      "text_first": "Showing the first {shown} of {total} characters.",
+      "copied": "Copied: {column} · row {n}",
+      "title": "{column} · row {n}"
+    }
+  },
+  "setting": {
+    "ui": {
+      "theme": {
+        "label": "Theme",
+        "option": {
+          "system": "System",
+          "light": "Light",
+          "dark": "Dark",
+          "islands": "Islands",
+          "graphite": "Graphite",
+          "midnight": "Midnight",
+          "contrast": "High contrast",
+          "sand": "Sand"
+        }
+      },
+      "language": {
+        "label": "Interface language",
+        "option": {
+          "system": "System language",
+          "sl": "Slovenščina",
+          "en": "English"
+        },
+        "help": "Takes effect after a restart."
+      },
+      "font_size": {
+        "label": "Font size (code)"
+      },
+      "code_font": {
+        "label": "Code and terminal font",
+        "help": "Name of a font installed on the system (e.g. JetBrains Mono, Cascadia Code, Consolas). Empty = the theme's font (IBM Plex Mono; JetBrains Mono in the Islands theme). If the font is missing, the default is used."
+      },
+      "density": {
+        "label": "Interface density",
+        "option": {
+          "compact": "Compact",
+          "comfortable": "Comfortable"
+        }
+      },
+      "show_recent": {
+        "label": "Show recent projects"
+      },
+      "panel": {
+        "left": {
+          "visible": {
+            "label": "Left panel visible"
+          },
+          "width": {
+            "label": "Left panel width (px)"
+          }
+        },
+        "right": {
+          "visible": {
+            "label": "Right panel visible"
+          },
+          "width": {
+            "label": "Right panel width (px)"
+          }
+        },
+        "bottom": {
+          "visible": {
+            "label": "Bottom panel visible"
+          },
+          "height": {
+            "label": "Bottom panel height (px)"
+          },
+          "view": {
+            "label": "Bottom panel shows",
+            "option": {
+              "terminal": "Terminal",
+              "git": "Git"
+            }
+          }
+        }
+      },
+      "left_view": {
+        "label": "Left panel shows",
+        "option": {
+          "project": "Project",
+          "github": "GitHub"
+        }
+      }
+    },
+    "startup": {
+      "behavior": {
+        "label": "On app start",
+        "option": {
+          "start_screen": "Open the start screen",
+          "last_project": "Open the last project"
+        }
+      },
+      "at_login": {
+        "label": "Start when signing in to Windows",
+        "help": "Adds an entry to the current user's registry (HKCU\\…\\Run)."
+      }
+    },
+    "projects": {
+      "clone_folder": {
+        "label": "Default folder for new projects and clones",
+        "help": "~ stands for the user's home folder."
+      },
+      "open": {
+        "label": "Open projects (tabs in the top bar)"
+      }
+    },
+    "project": {
+      "excluded_folders": {
+        "label": "Excluded folders (comma-separated)"
+      },
+      "last": {
+        "label": "Last opened project"
+      }
+    },
+    "env": {
+      "git": {
+        "path": {
+          "label": "Path to Git (empty = detect automatically)"
+        }
+      },
+      "claude": {
+        "path": {
+          "label": "Path to Claude Code (empty = detect automatically)"
+        }
+      },
+      "codex": {
+        "path": {
+          "label": "Path to Codex (empty = detect automatically)"
+        }
+      }
+    },
+    "git": {
+      "refresh_s": {
+        "label": "Fallback Git status refresh (s, 0 = off)"
+      },
+      "commit_title": {
+        "label": "Commit title draft"
+      },
+      "commit_body": {
+        "label": "Commit description draft"
+      }
+    },
+    "github": {
+      "clone_protocol": {
+        "label": "Clone protocol",
+        "option": {
+          "https": "HTTPS",
+          "ssh": "SSH"
+        }
+      },
+      "oauth_client_id": {
+        "label": "OAuth app client ID (sign in with GitHub)",
+        "help": "Not a secret. Empty = use the AW_GITHUB_CLIENT_ID environment variable; without it, sign-in with a token is available."
+      }
+    },
+    "agent": {
+      "default": {
+        "label": "Default agent",
+        "option": {
+          "claude": "Claude Code",
+          "codex": "Codex"
+        }
+      },
+      "terminal_on_start": {
+        "label": "Agent terminal opens",
+        "option": {
+          "center": "In the center",
+          "bottom": "In the bottom panel"
+        }
+      }
+    },
+    "chat": {
+      "width": {
+        "label": "Chat width",
+        "option": {
+          "narrow": "Narrow (760 px)",
+          "medium": "Medium (960 px)",
+          "wide": "Wide (1200 px)",
+          "full": "Full width"
+        },
+        "help": "Maximum width of messages and input in the Chat tab."
+      },
+      "activity": {
+        "label": "“Activity” strip beside the chat",
+        "help": "Right of the chat: what Claude is doing right now, its to-dos and changed files. Hides itself in a narrow tab."
+      },
+      "trust_project": {
+        "label": "Chat trusts the project settings (.claude)",
+        "help": "Project settings can run commands on their own (hooks). A folder Claude Code already trusts is trusted."
+      },
+      "mode": {
+        "label": "Permission mode in new chats",
+        "option": {
+          "default": "Ask before acting",
+          "acceptEdits": "Auto-edit",
+          "plan": "Plan"
+        },
+        "help": "Every new chat in this project starts in this mode. Auto-edit: Claude edits project files without asking and still asks before running commands. “Always in this project” on a permission card sets it too."
+      }
+    },
+    "terminal": {
+      "shell": {
+        "label": "Shell",
+        "help": "PowerShell, pwsh, cmd or WSL (detected options only)."
+      },
+      "font_size": {
+        "label": "Terminal font size"
+      },
+      "scrollback": {
+        "label": "Scrollback (lines)",
+        "help": "How many lines of past output the terminal keeps. Applies to newly opened views."
+      },
+      "folder": {
+        "label": "Default terminal folder",
+        "option": {
+          "project": "Project folder",
+          "home": "Home folder"
+        }
+      },
+      "on_close": {
+        "label": "When closing an active session",
+        "option": {
+          "ask": "Ask",
+          "end": "End session"
+        }
+      }
+    },
+    "app": {
+      "first_run_done": {
+        "label": "First run completed"
+      }
+    }
+  },
+  "settings": {
+    "scope": {
+      "app": "App",
+      "project": "Project",
+      "env": "Environment"
+    },
+    "error": {
+      "range": "{label}: the value must be between {min} and {max}.",
+      "font_name": "{label}: the name may contain letters, digits, spaces, dots, hyphens and underscores (up to 60 characters).",
+      "unknown_option": "{label}: unknown option “{value}”.",
+      "open_project": "Open a project to change this setting."
+    },
+    "title": "Settings",
+    "close_aria": "Close settings",
+    "close_tooltip": "Close (Esc)",
+    "search": "Search settings",
+    "areas_aria": "Areas",
+    "saved_hint": "Changes are saved right away.",
+    "no_results": "No settings match “{query}”.",
+    "open_permissions": "Open Permissions",
+    "default_value": "default: {value}",
+    "project_only": "Applies to a project: open the project and change the setting there.",
+    "empty": "empty",
+    "reset": "Reset",
+    "reset_tooltip": "Restores the default value ({value})",
+    "reset_aria": "Reset: {label}",
+    "reset_done": "Reset: {label}",
+    "saved": "Saved: {label}",
+    "all_app_settings": "all app settings",
+    "autostart_failed": "Couldn't change starting at sign-in: {error}",
+    "updates": "Automatic updates",
+    "area": {
+      "general": "General and appearance",
+      "projects": "Projects",
+      "git": "Git",
+      "github": "GitHub",
+      "agent": "AI agent",
+      "permissions": "Permissions",
+      "terminal": "Terminal",
+      "advanced": "Advanced"
+    },
+    "note": {
+      "git": "The commit author's name and email are read from the Git settings (git config user.name and user.email).",
+      "agent": "Permissions for Claude Code: Settings → Permissions.",
+      "advanced": "Detect tools again and reset app settings."
+    },
+    "tools": {
+      "environment": "Environment: {name}",
+      "not_found": "not available",
+      "title": "Detect tools again",
+      "help": "Looks for Git, shells, agents and gh in Windows and WSL again. Installs nothing.",
+      "detect": "Detect again"
+    },
+    "reset_all": {
+      "title": "Reset settings",
+      "confirm": "All app and environment settings return to their defaults. Projects, their settings and global Git stay unchanged.",
+      "action": "Reset app settings",
+      "help": "Returns all app and environment settings to their defaults. Doesn't change projects or Git settings."
+    },
+    "shell": {
+      "cmd": "Command Prompt (cmd)"
+    }
+  },
+  "start": {
+    "shortcut": {
+      "terminal": "Terminal (bottom panel)",
+      "branches": "Branches and Git actions",
+      "commit": "Commit",
+      "push": "Push",
+      "pull": "Pull",
+      "git_window": "Git window",
+      "settings": "Settings"
+    },
+    "tagline": "Agents, Git and a terminal in one window. Your data stays on this computer; local Git works without a GitHub sign-in.",
+    "open_project": "Open project",
+    "new_project": "New project",
+    "clone": "Clone repository",
+    "connect_github": "Connect GitHub",
+    "recent": {
+      "title": "Recent projects",
+      "hidden": "The recent projects list is hidden (Settings → General and appearance).",
+      "search": "Search projects",
+      "search_aria": "Search recent projects",
+      "empty": "No recent projects yet.",
+      "no_results": "No projects match “{query}”.",
+      "open_aria": "Open project {name}",
+      "actions_aria": "Actions for project {name}",
+      "more": "More actions",
+      "open": "Open",
+      "copy_path": "Copy path",
+      "remove": "Remove from list",
+      "remove_tooltip": "Doesn't delete the project's files."
+    },
+    "copied": "Path copied.",
+    "copy_failed": "Couldn't copy the path to the clipboard.",
+    "env": {
+      "title": "Environment",
+      "refresh_aria": "Check tools again",
+      "overview": "Tools overview",
+      "failed": "Tool detection failed: {error}",
+      "available": "available",
+      "not_installed": "not installed",
+      "not_found": "not found"
+    },
+    "refresh": "Check again",
+    "github": {
+      "refresh_aria": "Check GitHub sign-in again",
+      "failed": "Couldn't check the GitHub status: {error}",
+      "connected_as": "Connected as {user}",
+      "connected": "Account connected",
+      "not_connected": "Not connected",
+      "optional": "Signing in is optional: it's only needed to list your repositories and to access private ones.",
+      "unknown_user": "unknown user",
+      "dialog_connected": "Connected account: {user}",
+      "dialog_not_connected": "No account connected.",
+      "dialog_help": "Signing in is optional. Open a project and choose GitHub in the left menu: sign in in the browser, with a token or with the gh tool. You never enter a password in the app."
+    },
+    "shortcuts": {
+      "title": "Workspace shortcuts"
+    }
+  },
+  "tools": {
+    "title": "Tools overview",
+    "subtitle": "The check only reads the current state; it installs and changes nothing.",
+    "refresh": "Check again",
+    "continue": "Continue to the start screen",
+    "environment": "Environment",
+    "state": {
+      "found": "Available",
+      "optional_missing": "Optional, not available",
+      "missing": "Not available"
+    }
+  },
+  "dialogs": {
+    "more": "… and {n} more",
+    "branch_name_empty": "Enter a branch name.",
+    "open_project": {
+      "title": "Open project",
+      "help": "Enter the path to the project folder or find it with “Browse…” (WSL too). The folder stays unchanged; Git is not initialized.",
+      "path": "Folder path",
+      "placeholder": "C:\\Projects\\my-project",
+      "env_wsl": "Detected environment: WSL ({distro})",
+      "env_windows": "Environment: Windows"
+    },
+    "unsaved": {
+      "title": "Unsaved changes",
+      "text": "“{name}” has unsaved changes.",
+      "discard": "Discard"
+    },
+    "session": {
+      "title": "The session is still active",
+      "running": "Process “{title}” is still running. Closing will end it.",
+      "env": "Environment: {env}. Unsaved work in the session may be lost.",
+      "end": "End process"
+    },
+    "rename": {
+      "title": "Rename tab",
+      "label": "Tab name",
+      "hint": "An empty name restores the automatic name."
+    },
+    "quit": {
+      "title": "Close the app?",
+      "sessions": "Running terminals and agent sessions will end:",
+      "unsaved": "Unsaved changes will be lost:",
+      "confirm": "Close app"
+    }
+  },
+  "window": {
+    "minimize": "Minimize",
+    "maximize": "Maximize",
+    "close": "Close",
+    "restore": "Restore"
+  },
+  "frame": {
+    "start": "Start",
+    "tools": "Tools overview",
+    "settings": "Settings",
+    "settings_tooltip": "App settings (window)",
+    "local_data": "Your data is stored locally."
+  },
+  "new_project": {
+    "open_failed": "Couldn't open the project: {error}",
+    "git_failed": "Couldn't create the Git repository ({error}) — the project was created without Git.",
+    "title": "New project",
+    "help": "Creates an empty folder and opens it as a project. Existing files are not overwritten.",
+    "name": "Project name",
+    "name_placeholder": "my-project",
+    "location": "Location",
+    "git": "Create a Git repository (git init)",
+    "summary": "Folder: {path}\nEnvironment: {env}",
+    "open": "Open project",
+    "create": "Create",
+    "choose_location": "Choose a location.",
+    "absolute_location": "Enter the full location path (e.g. C:\\Projects).",
+    "is_file": "“{path}” is a file.",
+    "not_empty": "Folder “{path}” already exists and isn't empty — open it with “Open project”.",
+    "create_failed": "Couldn't create the folder: {error}",
+    "git_timeout": "Git in {env} didn't respond within {seconds} s — the project was created without Git.",
+    "git_missing": "Git isn't available in {env} — the project was created without Git."
+  },
+  "folder_browser": {
+    "title": "Choose a folder",
+    "places_aria": "Places",
+    "parent": "Parent folder",
+    "path_aria": "Folder path",
+    "choose": "Choose this folder",
+    "open_failed": "Couldn't open the folder: {error}",
+    "no_subfolders": "This folder has no subfolders.",
+    "wsl_missing": "WSL isn't available or has no distributions.",
+    "more": {
+      "one": "{n} more folder isn't shown. Type a path above.",
+      "other": "{n} more folders aren't shown. Type a path above."
+    },
+    "home": "Home folder",
+    "enter_path": "Type a folder path or choose a place on the left.",
+    "full_path": "Type the full path, e.g. C:\\Projects. Entered: {path}",
+    "wsl_unreachable": "The WSL distribution isn't reachable. Check that it starts (in a terminal: wsl -d <name>) and try again.",
+    "not_found": "The folder doesn't exist: {path}",
+    "read_failed": "Couldn't read the folder: {error}"
+  },
+  "search": {
+    "mode": {
+      "all": "All",
+      "files": "Files",
+      "text": "Text"
+    },
+    "placeholder": "File name or text in the project",
+    "aria": "Search everywhere",
+    "results_aria": "Results",
+    "searching": "Searching…",
+    "failed": "Search failed: {error}",
+    "hint": "Type a file name or text. The arrow keys select, Enter opens.",
+    "too_short": "Type at least {n} characters to search the text.",
+    "no_results": "No results for “{query}”.",
+    "empty_line": "(empty line)"
+  },
+  "chrome": {
+    "view": {
+      "projects": "Projects",
+      "files": "Files",
+      "github": "GitHub",
+      "history": "Prompt history"
+    },
+    "open_projects_aria": "Open projects",
+    "all_projects": "All open projects",
+    "open_project_aria": "Open project",
+    "open_project_tip": "Open a project in a new tab",
+    "branches_aria": "Branches (Ctrl+Shift+B)",
+    "branch_tip": "Branch: {branch} — branches and Git actions (Ctrl+Shift+B)",
+    "branches_tip": "Branches and Git actions (Ctrl+Shift+B)",
+    "fetch_tip": "Fetch: downloads remote changes without touching your work",
+    "pull_tip": "Pull: downloads and merges remote changes (Ctrl+T)",
+    "push_tip": "Push: sends local commits ({key})",
+    "commit_tip": "Commit the selected changes: opens the message in the Changes panel (Ctrl+K)",
+    "refresh_aria": "Refresh",
+    "refresh_tip": "Refresh the Git status",
+    "changes_panel_aria": "Changes panel",
+    "changes_panel_tip": "Show / hide the Changes panel",
+    "theme_aria": "Theme",
+    "theme_tip": "Interface theme",
+    "theme_head": "Theme",
+    "theme_dark": "dark",
+    "theme_light": "light",
+    "theme_system": "Match the system",
+    "more": "More actions",
+    "new_branch": "New branch…",
+    "merge_into": "Merge into the current branch…",
+    "start_screen": "Start screen",
+    "tools": "Tools overview",
+    "settings_menu": "Settings…",
+    "settings_aria": "Settings",
+    "settings_tip": "Settings (Ctrl+Alt+S)",
+    "open_conflicts": "Resolve conflicts",
+    "changes": "Changes",
+    "refresh_changes": "Refresh changes",
+    "hide_panel_aria": "Hide panel",
+    "hide_changes_tip": "Hide the Changes panel",
+    "messages": "Messages",
+    "git_ops": "Git operations",
+    "terminal_tip": "Show / hide Terminal (Ctrl+J)",
+    "not_git": "Not a Git repository",
+    "messages_empty": "No run messages."
+  },
+  "workspace": {
+    "no_changes": "Git shows no changes for this file.",
+    "chat_closed": "The chat is closed — click the prompt to insert it.",
+    "only_images": "The prompt had only images — images can't be attached again.",
+    "no_chat": "Chat is available only for projects in the Windows environment.",
+    "chat_status": {
+      "waiting_you": "Chat: waiting for you",
+      "waiting_permission": "Chat: waiting for permission",
+      "running": "Chat: running",
+      "finished": "Chat: finished"
+    },
+    "folder_gone": "The folder no longer exists: {name}",
+    "projects": {
+      "session_gone": "The session has ended in the meantime.",
+      "chat_running": "chat running",
+      "waiting_you": "waiting for you",
+      "finished": "finished",
+      "running_aria": "Running sessions: {n}",
+      "running_tip": "running sessions: {n}",
+      "close": "Close project",
+      "close_aria": "Close project {name}",
+      "new": "New project…",
+      "open_folder": "Open folder…",
+      "heading": "Open projects",
+      "row_aria": "Project {name}",
+      "show_session_aria": "Show session {title} ({project})",
+      "empty": "No open projects.",
+      "unsaved": "Unsaved changes in files: {names}. Save them before switching projects?",
+      "close_title": "Close project “{name}”",
+      "close_running": "Sessions are running in the project — closing the project will end them:",
+      "close_confirm": "End sessions and close"
+    }
+  },
+  "attention": {
+    "finished": "{who} has finished — your turn",
+    "waiting": "{who} is waiting for {what}",
+    "waits_for": {
+      "permission": "permission",
+      "answer": "an answer to a question",
+      "trust": "folder trust",
+      "reply": "your reply"
+    }
+  },
+  "parallel": {
+    "click_resume": "click selects the open tab or resumes the last chat ({agent})",
+    "click_terminal": "click selects the open tab or opens a terminal",
+    "tip": "Parallel task “{name}” · branch {branch} from {base} · {folder} · {click}",
+    "caption": "from {base} · {agent}",
+    "terminal": "terminal",
+    "rename_failed": "The branch was renamed, but the task list wasn't updated: {error}"
+  },
+  "trash": {
+    "unavailable": "The Recycle Bin is not available.",
+    "refused": "The Recycle Bin did not accept the file (code {code}).",
+    "aborted": "Moving to the Recycle Bin was interrupted."
+  },
+  "tool": {
+    "git": {
+      "why": "Without Git there are no changes, branches, commits or cloning.",
+      "hint": "Install Git for Windows (git-scm.com/download/win or `winget install Git.Git`) and check again."
+    },
+    "powershell": {
+      "why": "Windows PowerShell is the terminal's default shell.",
+      "hint": "Windows PowerShell is part of Windows; check that it's on PATH, or choose another shell in the settings."
+    },
+    "pwsh": {
+      "why": "Optional newer shell.",
+      "hint": "Install with `winget install Microsoft.PowerShell`."
+    },
+    "cmd": {
+      "name": "Command Prompt (cmd)",
+      "why": "Command Prompt is one of the terminal's shells.",
+      "hint": "cmd.exe is part of Windows; check the PATH system variable."
+    },
+    "wsl": {
+      "why": "WSL enables projects in Linux (Ubuntu).",
+      "hint": "Optional: run `wsl --install` in an administrator PowerShell."
+    },
+    "claude": {
+      "why": "Without Claude Code this agent can't start (Codex, the terminal and Git still work).",
+      "hint": "Install Claude Code following the official instructions (docs.claude.com → Claude Code), e.g. `npm install -g @anthropic-ai/claude-code`, and sign in with the `claude` command."
+    },
+    "codex": {
+      "why": "Optional: a second agent in the bottom panel's “+” menu.",
+      "hint": "Install Codex CLI following the official instructions (developers.openai.com/codex), e.g. `npm install -g @openai/codex`, and sign in with the `codex` command."
+    },
+    "gh": {
+      "why": "Optional: for the list of GitHub repositories and signing in. Local Git works without it.",
+      "hint": "Install with `winget install GitHub.cli`, then sign in with `gh auth login`."
+    },
+    "in_wsl": {
+      "claude": {
+        "why": "Claude Code isn't installed in this WSL distribution (sign-ins and tools aren't shared with Windows).",
+        "hint": "Install Claude Code in the distribution's terminal (e.g. `npm install -g @anthropic-ai/claude-code`)."
+      },
+      "codex": {
+        "why": "Optional: Codex isn't installed in this WSL distribution (sign-ins and tools aren't shared with Windows).",
+        "hint": "Install Codex CLI in the distribution's terminal (e.g. `npm install -g @openai/codex`)."
+      },
+      "git": {
+        "hint": "Install Git in the distribution (e.g. `sudo apt install git`) and check again."
+      },
+      "gh": {
+        "hint": "Optional: install `gh` in the distribution (e.g. `sudo apt install gh`)."
+      }
+    },
+    "broken": {
+      "why": "The tool was found but doesn't start (the version command failed).",
+      "hint": "Check the installation or choose another path in the settings."
+    }
+  },
+  "wsl_path": {
+    "other_distro": "The path belongs to another WSL distribution: {name}",
+    "cannot_map": "The path can't be mapped to WSL: {path}",
+    "not_absolute": "Expected an absolute WSL path: {path}"
+  },
+  "tree": {
+    "outside_project": "The path is outside the project: {path}",
+    "menu": {
+      "root": "Not available for the project root.",
+      "empty_clip": "The file clipboard is empty.",
+      "new": "New",
+      "cut": "Cut",
+      "copy_path": "Copy path",
+      "rename": "Rename…",
+      "refactor": "Refactor",
+      "delete": "Delete…",
+      "reveal": "Show in File Explorer",
+      "terminal": "Open terminal here",
+      "gitignore": "Add to .gitignore",
+      "copy_abs": "Absolute path",
+      "copy_rel": "Path from project root"
+    },
+    "dialog": {
+      "name": "Name",
+      "create": "Create",
+      "next": "Next"
+    },
+    "refactor": {
+      "unsaved": "Unsaved changes — save and try again.",
+      "searching": "Searching references…",
+      "searching_progress": "Searching references… {done} / {total} files",
+      "preview_title": "Refactor: “{old}” → “{new}”",
+      "apply": "Rename and update ({n})",
+      "none": "No references.",
+      "hidden": "{n} more occurrences of the name aren't shown.",
+      "title": "Refactor: rename",
+      "search_failed": "Searching references failed: {error}",
+      "update_failed": "These files couldn't be updated:\n{files}",
+      "done": "Renamed; references updated: {n}."
+    },
+    "delete": {
+      "many_files": "over 10,000 files",
+      "ask_dir": "Delete “{name}” and all its contents ({count})?",
+      "ask": "Delete “{name}”?",
+      "unsaved": {
+        "one": "Unsaved changes in {n} file will be lost.",
+        "other": "Unsaved changes in {n} files will be lost."
+      },
+      "wsl": "The project is in WSL: deleting is permanent.",
+      "permanently": "Delete permanently",
+      "no_trash": "The Recycle Bin isn't available — delete permanently?",
+      "failed": "Deleting failed: {error}"
+    },
+    "search": "Find file…",
+    "empty_folder": "The folder is empty.",
+    "dim_more_tip": "Showing the first {n}. “Show in File Explorer” (right-click) shows all.",
+    "more": "… and {n} more",
+    "no_results": "No results.",
+    "copied": "Copied: {text}",
+    "reveal_failed": "File Explorer can't be opened: {error}",
+    "create_failed": "Creating failed: {error}",
+    "rename_failed": "Renaming failed: {error}",
+    "rename_impossible": "Renaming isn't possible: {error}",
+    "paste_failed": "Pasting failed: {error}",
+    "paste_exists": "“{name}” already exists in folder “{folder}”.",
+    "gitignore": {
+      "changed": ".gitignore changed in the meantime — try again.",
+      "failed": "Writing to .gitignore failed: {error}",
+      "added": "Added to .gitignore: {line}",
+      "already": "Already in .gitignore.",
+      "tracked": "“{name}” is already in Git — .gitignore doesn't remove it from the repository."
+    }
+  },
+  "fileops": {
+    "protected": "The .git folder is protected.",
+    "missing": "“{name}” no longer exists.",
+    "folder_missing": "Folder “{name}” no longer exists.",
+    "exists": "“{name}” already exists.",
+    "invalid_name": "Invalid name.",
+    "forbidden_chars": "The name can't contain the characters < > : \" \\ | ? *",
+    "reserved": "“{name}” is a reserved name in Windows.",
+    "trailing": "The name can't end with a period or a space.",
+    "empty_name": "Enter a name.",
+    "slash": "The name can't contain “/”.",
+    "reveal_failed": "The path can't be shown in File Explorer.",
+    "rename_root": "The project root can't be renamed.",
+    "copy_suffix": "copy",
+    "move_into_itself": "A folder can't be moved into itself.",
+    "copy_into_itself": "A folder can't be copied into itself.",
+    "delete_root": "The project root can't be deleted.",
+    "not_git": "The project isn't a Git repository.",
+    "ignore_root": "The project root can't be added to .gitignore.",
+    "ignore_newline": "A name with a line break can't be added to .gitignore.",
+    "new": {
+      "file": "File",
+      "file_title": "New file",
+      "dir": "Folder",
+      "dir_title": "New folder",
+      "py": "Python file",
+      "py_title": "New Python file",
+      "pkg": "Python package",
+      "pkg_title": "New Python package",
+      "js": "JavaScript",
+      "js_title": "New JavaScript file",
+      "ts": "TypeScript",
+      "ts_title": "New TypeScript file",
+      "vue": "Vue component",
+      "vue_title": "New Vue component",
+      "html": "HTML",
+      "html_title": "New HTML file",
+      "css": "CSS",
+      "css_title": "New CSS file",
+      "md": "Markdown",
+      "md_title": "New Markdown file"
+    }
+  },
+  "github": {
+    "access": {
+      "unchecked": "not checked",
+      "works": "works",
+      "fails": "does not work",
+      "part": "{name}: {state}",
+      "part_note": "{name}: {state} ({note})",
+      "api": "GitHub API access",
+      "git": "Git access (push/pull)",
+      "ok": "The connection is complete. {parts}",
+      "not_ok": "The connection is not confirmed. {parts}",
+      "user": "user {user}",
+      "no_login": "not signed in",
+      "no_git": "Git is not available",
+      "pick_repo": "choose a repository to check"
+    },
+    "not_connected": "No GitHub account is connected.",
+    "unreachable": "Could not reach GitHub: {error}",
+    "unexpected": "Unexpected response from GitHub.",
+    "token": {
+      "bad_shape_paste": "The token is not in a valid format. Paste the whole token without spaces.",
+      "rejected": "GitHub rejected the token. Check that it is complete and has not expired.",
+      "invalid": "The saved token is no longer valid (expired or revoked). Sign in again.",
+      "store_missing": "The system credential store is not available: {error}",
+      "read_failed": "Could not read the token from the credential store: {error}",
+      "save_failed": "Could not save the token to the credential store: {error}",
+      "delete_failed": "Could not remove the token from the credential store: {error}",
+      "bad_shape": "The token is not in a valid format (letters, digits and underscores, no spaces)."
+    },
+    "api": {
+      "no_user": "GitHub did not confirm the account (HTTP {status}).",
+      "forbidden": "The permissions or organization access are not sufficient (the “repo” scope is needed; for organizations, SSO authorization) or the rate limit was reached. Try later or sign in again.",
+      "repos_failed": "Could not get the list of repositories (HTTP {status})."
+    },
+    "gh": {
+      "missing": "The gh tool (GitHub CLI) is not installed. Install it with `winget install GitHub.cli` or sign in with a token. Local Git and cloning by URL work without it.",
+      "timeout": "The gh tool did not respond in time. Check the network.",
+      "launch": "Could not start the gh tool: {detail}",
+      "not_logged_in": "No GitHub account is connected. Use “Sign in”.",
+      "expired": "The sign-in expired or is not valid. Use “Sign in” to sign in again.",
+      "forbidden": "The permissions or organization access are not sufficient (the “repo” scope is needed; for organizations, SSO authorization). Sign in again.",
+      "auth_expired": "The GitHub sign-in expired or is not valid. Use “Sign in”.",
+      "repos_failed": "Could not get the list of repositories. {detail}",
+      "unreadable": "The response from GitHub cannot be read."
+    },
+    "http": {
+      "not_allowed": "The address is not allowed."
+    },
+    "oauth": {
+      "bad_client": "GitHub does not know this Client ID. Check it in Settings (GitHub).",
+      "bad_status": "Unexpected response from GitHub (HTTP {status}).",
+      "expired": "The code expired. Start signing in again.",
+      "denied": "The sign-in was denied on GitHub.",
+      "no_device_flow": "The OAuth app does not have device sign-in enabled (“Enable Device Flow” in the app settings on GitHub).",
+      "bad_grant": "GitHub rejected the sign-in method.",
+      "bad_device_code": "GitHub rejected the device code. Start signing in again.",
+      "failed": "Sign-in failed ({kind}).",
+      "no_client": "The OAuth app Client ID is not set (Settings → GitHub).",
+      "no_code": "Unexpected response from GitHub (no code).",
+      "bad_code": "Unexpected response from GitHub (invalid code).",
+      "bad_uri": "GitHub returned an unexpected verification address.",
+      "cancelled": "Sign-in cancelled."
+    },
+    "panel": {
+      "access_failed": "Couldn't check access: {error}",
+      "login_tab": "GitHub sign-in",
+      "login_hint": "Sign in in the terminal (below), then choose Refresh.",
+      "signed_in": "GitHub account connected: {login}.",
+      "sign_in_token": "Sign in with a token",
+      "token_intro": "Create a personal access token (classic) with the “repo” scope on GitHub and paste it here. It is stored in Windows Credential Manager — not in the settings, the log or the project.",
+      "token_create": "Create a token on github.com",
+      "token_label": "Token",
+      "sign_in": "Sign in",
+      "token_empty": "Paste the token.",
+      "token_failed": "Sign-in failed ({kind}). Try again.",
+      "sign_in_github": "Sign in with GitHub",
+      "oauth_intro": "Enter this code on github.com and confirm access. The browser opens by itself; you don't enter a password in the app.",
+      "code_aria": "Sign-in code: {code}",
+      "code_copied": "Code copied.",
+      "code_copy": "Copy code",
+      "open_github": "Open github.com",
+      "waiting": "Waiting for confirmation in the browser…",
+      "oauth_interrupted": "The sign-in was interrupted (the connection to the window was lost). Start it again.",
+      "oauth_failed": "Sign-in failed ({kind}). Close the window and try again.",
+      "sign_out_title": "Sign out of GitHub",
+      "sign_out_gh": "The gh tool will remove its stored sign-in for github.com (the token in its own store). The app doesn't delete credentials that other apps use (e.g. Git Credential Manager). Local Git and projects stay unchanged.",
+      "sign_out_token": "The token is deleted from Windows Credential Manager; for github.com, Git in the app will use the system credentials again (e.g. Git Credential Manager). The token stays valid on GitHub until you revoke it in Settings → Applications or Developer settings → Tokens. Local Git and projects stay unchanged.",
+      "sign_out": "Sign out",
+      "sign_out_more": "Sign out…",
+      "logout_tab": "GitHub sign-out",
+      "loading": "Loading the GitHub status",
+      "refresh": "Refresh",
+      "refresh_aria": "Refresh GitHub",
+      "clone_url": "Clone from URL",
+      "clone_url_more": "Clone from URL…",
+      "why_sign_in": "Signing in is needed only for the list of your repositories and for private repositories. You don't enter a password in the app.",
+      "sign_in_gh": "Sign in with gh",
+      "token_forget": "Remove the stored token",
+      "no_sign_in_needed": "Local Git and cloning from a URL don't need a sign-in.",
+      "account_menu": "GitHub account actions",
+      "check_access": "Check access",
+      "check_access_to": "Check access to {name}",
+      "api_tip": "GitHub API access: the repository list, with a sign-in in the app (token) or with the gh tool.",
+      "git_tip": "Git access (push/pull over HTTPS or SSH): git ls-remote on the selected repository, without password prompts. Select a repository first to check it.",
+      "checking": "Checking access…",
+      "check_tip": "API and Git (push/pull) are separate; the connection is confirmed only when both work.",
+      "repos": "Repositories",
+      "search": "Search repositories",
+      "no_match": "No repository matches the search.",
+      "no_repos": "No accessible repositories.",
+      "shown_first": "Showing the first {shown} of {total}; narrow the search.",
+      "private": "private",
+      "public": "public",
+      "repo_aria": "Repository {name}, {kind}",
+      "this_project": "This project",
+      "last_push": "Last push: {when}",
+      "clone_more": "Clone…",
+      "clone_aria": "Clone {name}",
+      "open_browser": "Open in browser",
+      "open_browser_aria": "Open {name} in the browser"
+    }
+  },
+  "format": {
+    "today_at": "Today {time}",
+    "yesterday_at": "Yesterday {time}",
+    "yesterday": "Yesterday",
+    "now": "now",
+    "minutes_ago": "{n} min ago",
+    "date": "{mon} {d}, {y}",
+    "date_short": "{mon} {d}",
+    "month_short": {
+      "1": "Jan",
+      "2": "Feb",
+      "3": "Mar",
+      "4": "Apr",
+      "5": "May",
+      "6": "Jun",
+      "7": "Jul",
+      "8": "Aug",
+      "9": "Sep",
+      "10": "Oct",
+      "11": "Nov",
+      "12": "Dec"
+    },
+    "day": {
+      "today": "Today",
+      "yesterday": "Yesterday"
+    },
+    "weekday_short": {
+      "0": "Mon",
+      "1": "Tue",
+      "2": "Wed",
+      "3": "Thu",
+      "4": "Fri",
+      "5": "Sat",
+      "6": "Sun"
+    },
+    "weekday_date": "{wd}, {mon} {d}",
+    "weekday_date_year": "{wd}, {mon} {d}, {y}"
+  },
+  "diff": {
+    "mode": {
+      "unified": "Unified",
+      "split": "Side by side"
+    },
+    "prev_file": "Previous file",
+    "next_file": "Next file",
+    "image": {
+      "before": "Before",
+      "after": "After"
+    },
+    "tab_title": "{name} (diff)",
+    "refresh": "Refresh diff"
+  },
+  "prompt_history": {
+    "empty": "No messages sent yet. Messages you send in Chat are saved here.",
+    "load_failed": "Could not read the prompt history.",
+    "images": {
+      "one": "{n} image",
+      "other": "{n} images"
+    },
+    "search": "Search prompts",
+    "clear_tip": "Clear project history",
+    "list_label": "Sent messages",
+    "no_matches": "No matches for “{query}”",
+    "clear_search": "Clear search",
+    "more": "Showing {shown} of {total} — narrow the search.",
+    "tip_chat": "Chat: {title}",
+    "tip_chat_closed": "The chat is closed",
+    "tip_images": {
+      "one": "{n} image (not attached again)",
+      "other": "{n} images (not attached again)"
+    },
+    "tip_insert": "Click or Enter inserts the text into the Chat input.",
+    "row_label": "Prompt at {time}: {text}",
+    "open_chat_label": "Open chat {title}",
+    "open_chat": "Open chat",
+    "clear_title": "Clear prompt history",
+    "clear_question": "Clear the prompt history of project “{name}”? Chats stay."
+  },
+  "merge": {
+    "title": "Conflicts",
+    "abort": "Abort operation",
+    "abort_more": "Abort operation…",
+    "next_unresolved": "Next unresolved",
+    "filter": {
+      "all": "All",
+      "waiting": "Waiting",
+      "saved": "Saved",
+      "resolved": "Resolved"
+    },
+    "ws": {
+      "banner": "A Git conflict occurred. Project: {project} · {op} · {left} ← {right} · conflicted files: {files} (unresolved: {open})",
+      "side_left": "{path} · left side",
+      "side_right": "{path} · right side",
+      "abort_title": "Abort {op}",
+      "abort_text": "Git will try to abort the operation (git {kind} --abort) and restore the state before it. Conflict resolutions not saved to files are not restored; local changes in the affected files may be lost."
+    },
+    "links": {
+      "apply": {
+        "left": "Use the left side in the result (conflict {n})",
+        "right": "Use the right side in the result (conflict {n})"
+      },
+      "ignore": {
+        "left": "Reject the left side (conflict {n}); when both are rejected, the middle stays",
+        "right": "Reject the right side (conflict {n}); when both are rejected, the middle stays"
+      },
+      "add": {
+        "left": "Also add the left side after the right (conflict {n}; order: right, then left)",
+        "right": "Also add the right side after the left (conflict {n}; order: left, then right)"
+      },
+      "take": {
+        "modified_left": "Apply the change from the left side to the result (this part only)",
+        "modified_right": "Apply the change from the right side to the result (this part only)",
+        "added_left": "Apply the added lines from the left side to the result (this part only)",
+        "added_right": "Apply the added lines from the right side to the result (this part only)",
+        "deleted_left": "Apply the deletion from the left side to the result (this part only)",
+        "deleted_right": "Apply the deletion from the right side to the result (this part only)"
+      },
+      "skip": {
+        "modified_left": "Don't apply the change from the left side (this part only)",
+        "modified_right": "Don't apply the change from the right side (this part only)",
+        "added_left": "Don't apply the added lines from the left side (this part only)",
+        "added_right": "Don't apply the added lines from the right side (this part only)",
+        "deleted_left": "Don't apply the deletion from the left side (this part only)",
+        "deleted_right": "Don't apply the deletion from the right side (this part only)"
+      }
+    },
+    "list": {
+      "operation": "Operation: {op}",
+      "remaining": "{left} of {total} remaining",
+      "saved_note": "Saved ≠ resolved in Git: mark the file in the Merge Tool.",
+      "no_state": "No files with this state."
+    },
+    "dialog": {
+      "project": "Project",
+      "close_aria": "Close window",
+      "close_tip": "Close (Esc) — the list opens again from the conflict bar or the Git panel",
+      "search": "Search by path…",
+      "search_aria": "Search by path",
+      "by_folder": "By folder",
+      "by_folder_tip": "Group files by folder",
+      "table_aria": "Conflicted files",
+      "col_file": "File",
+      "col_state": "State",
+      "accept_left": "Accept left",
+      "accept_right": "Accept right",
+      "accept_delete": "Accept deletion",
+      "scope_selected": "Applies to the whole selected file.",
+      "scope_file": "Applies to the whole file “{name}”.",
+      "pick_file": "Select a file.",
+      "resolve": "Resolve…",
+      "resolve_tip": "Opens the three-way window for the selected file (Enter or double-click)",
+      "continue": "Continue",
+      "title_op": "Conflicts · {op}",
+      "count": "Unresolved: {left} of {total}",
+      "summary": "Conflicted files: {files} · unresolved: {left}. Select a file and “Resolve…” (or double-click).",
+      "summary_blocks": "Conflicted files: {files} · unresolved: {left} · conflicting parts: {blocks}. Select a file and “Resolve…” (or double-click).",
+      "all_resolved": "All conflicted files are resolved.",
+      "next_step": "Next step: “{label}” opens a window with the message. The Git operation continues (commit) only when you confirm it there; push is not part of this step.",
+      "no_match": "No files match the search.",
+      "repo_root": "(repository root)",
+      "row_aria_sides": "{path}: {blocks}, {state}; left {left}, right {right}",
+      "accept_delete_text": "On the “{who}” side the file doesn't exist ({state}). The file “{path}” will be deleted (git rm) and the deletion marked as resolved. Other files are not touched.",
+      "accept_side_text": "For the WHOLE file “{path}”, the version from “{who}” will be used. All conflicting parts and any manual edits in the working file will be replaced with this version; the file is marked as resolved in Git (git add). Other files are not touched.",
+      "use_left_version": "Use the left version",
+      "use_right_version": "Use the right version",
+      "accept_file_title": "Accept the whole file",
+      "unknown": "unknown"
+    },
+    "side": {
+      "left": "Left side",
+      "right": "Right side"
+    },
+    "tool": {
+      "title": "Resolve conflict",
+      "unsaved": "unsaved",
+      "close_tip": "Close (Esc) — asks first if the result is unsaved",
+      "reload": "Reload from disk",
+      "overwrite": "Overwrite with my version",
+      "keep": "Keep editing",
+      "restore": "Restore it",
+      "discard_restored": "Discard restored",
+      "close_unsaved": "The resolution result for “{name}” is not saved to the file. Without saving, the choices in this window are lost; the file stays in conflict.",
+      "close_partly": "The resolution result for “{name}” is saved, but not all the work in this window.",
+      "close_manual": "A manual edit of an unresolved conflict is written to the file only once the conflict is resolved — it is lost on close.",
+      "pos": "File {index} of {total} · unresolved files: {waiting}",
+      "pos_count": "Files: {total} · unresolved files: {waiting}",
+      "read_failed": "Can't read the file: {error}",
+      "draft_auto": "An unsaved result from an interrupted connection (at {when}) has been restored. The file isn't saved yet — save or discard it.",
+      "draft_offer": "An unsaved result from an interrupted connection (at {when}) wasn't restored automatically because the file changed in the meantime.",
+      "done_resolved": "Saved ✓ · marked as resolved in Git ✓. The operation isn't finished yet — once all files are resolved, continue it from the conflict list.",
+      "next_file": "Next file: {name}",
+      "conflict_list": "Conflict list",
+      "gone_unsaved": "The file is no longer in conflict in Git, but you have an unsaved result.",
+      "gone": "The file is no longer in conflict (resolved in Git, or the operation finished or was aborted).",
+      "prev": "Previous conflict",
+      "prev_tip": "Previous conflict (Alt+↑)",
+      "all_list": "List of all conflicts",
+      "next": "Next conflict",
+      "next_tip": "Next conflict (Alt+↓)",
+      "next_unresolved": "Next unresolved",
+      "next_unresolved_tip": "Jump to the next unresolved conflict",
+      "use_left": "Left",
+      "use_left_tip": "Current conflict: use the left side",
+      "use_right": "Right",
+      "use_right_tip": "Current conflict: use the right side",
+      "use_both_lr": "Both: left → right",
+      "use_both_lr_tip": "Current conflict: both sides, left first",
+      "use_both_rl": "Both: right → left",
+      "use_both_rl_tip": "Current conflict: both sides, right first",
+      "reset": "Reset",
+      "reset_tip": "Returns the current conflict to the unresolved state",
+      "undo": "Undo",
+      "undo_tip": "Undo (Ctrl+Z)",
+      "redo": "Redo",
+      "redo_tip": "Redo (Ctrl+Y)",
+      "auto": "Resolve simple conflicts",
+      "auto_tip": "Resolve simple conflicts: applies all non-conflicting changes and resolves conflicts where the two sides' changes don't overlap (one undo step)",
+      "base": "Base version",
+      "base_tip": "The common ancestor of both sides (stage 1), if there is one",
+      "legend": "Color legend",
+      "legend_conflict": "conflict",
+      "legend_modified": "modified",
+      "legend_added": "added",
+      "legend_deleted": "deleted",
+      "legend_ok": "already in the result",
+      "result": "Result",
+      "result_detail": "editing · saved to the working file",
+      "result_detail_tip": "The result is edited here and saved to the working file",
+      "abort": "Abort operation…",
+      "abort_tip": "Aborts the whole operation (asks for confirmation)",
+      "saved_note": "Saved ≠ resolved: marking it in Git is a separate action.",
+      "save": "Save result",
+      "save_tip": "Ctrl+S — writes the file, doesn't mark it in Git",
+      "mark": "Mark as resolved",
+      "mark_tip": "Saves the result and runs “git add” for this file only (after confirmation)",
+      "stage_ro": "stage {stage} · read-only",
+      "changes": "changes: {count}",
+      "marker_view": "view from markers",
+      "rejected_left": "Conflict {n}: the left side is rejected. Decide on the other side too.",
+      "rejected_right": "Conflict {n}: the right side is rejected. Decide on the other side too.",
+      "skip_left": "The change from the left side is not applied (undo with Ctrl+Z).",
+      "skip_right": "The change from the right side is not applied (undo with Ctrl+Z).",
+      "took_left": "The change from the left side is applied to the result (lines {start}–{end}).",
+      "took_right": "The change from the right side is applied to the result (lines {start}–{end}).",
+      "auto_nothing": "Nothing simple to resolve.",
+      "auto_nothing_left": "Nothing simple to resolve. Unresolved conflicts: {left} — the sides overlap; decide manually.",
+      "auto_done_left": "Resolved simple conflicts — changes applied: {moved}, conflicts resolved: {solved}. Still unresolved: {left}. Undo with Ctrl+Z.",
+      "auto_done_all": "Resolved simple conflicts — changes applied: {moved}, conflicts resolved: {solved}. All conflicts are resolved. Undo with Ctrl+Z.",
+      "pos_chip": "Conflict {index} of {total}",
+      "no_parts": "No conflicting parts",
+      "hint_none": "The file has no conflict markers left; you can still edit the result.",
+      "hint_open": "Unresolved conflicts: {left} of {total}. An unresolved part shows the base (the common ancestor); » « at the edge applies a side to the result, × rejects it. In the file, an unresolved part is saved with Git's markers and both sides.",
+      "hint_done": "All conflicts are resolved. Review the result: the app doesn't claim the code is correct.",
+      "markers_left": "conflict markers remain",
+      "saved_unmarked": "saved · not yet marked in Git",
+      "nav": {
+        "resolved": "resolved",
+        "unresolved": "unresolved",
+        "chip": "Conflict {n}: {state}",
+        "item": "Conflict {n}"
+      },
+      "mixed_eol": "mixed line endings",
+      "no_part": "The file has no conflicting part.",
+      "applied": {
+        "left": "Conflict {n}: the result uses the left side.",
+        "right": "Conflict {n}: the result uses the right side.",
+        "both_lr": "Conflict {n}: the result uses both sides (left, then right).",
+        "both_rl": "Conflict {n}: the result uses both sides (right, then left).",
+        "manual": "Conflict {n}: the result uses the manual edit.",
+        "ignored": "Conflict {n}: both sides are rejected; the middle applies."
+      },
+      "next_conflict": "Next: conflict {n}.",
+      "all_parts_resolved": "All parts are resolved.",
+      "all_resolved": "All conflicts are resolved.",
+      "base_title": "Base version (common ancestor)",
+      "base_missing": "There is no base version (stage 1): the file didn't exist in the common ancestor.",
+      "base_binary": "The base version is not text ({size}).",
+      "external_kept": "The file changed outside the app. Nothing was overwritten.",
+      "save_failed": "Saving failed: {error}",
+      "saved_manual": "Saved. The manual edit of an unresolved conflict isn't in the file — it's written once the conflict is resolved.",
+      "saved_msg": "Saved result: {path}",
+      "external_gone": "The file was deleted or moved outside the app.",
+      "external_reloaded": "The file {path} changed outside the app; the new content is loaded.",
+      "external_unsaved": "The file changed outside the app, and you have an unsaved result.",
+      "mark_text": "The result will be saved to “{path}”, and Git runs `git add` for this file only. Other files are not touched.",
+      "mark_warn_open": "WARNING: unresolved conflicts: {left}. They are written to the file with Git's markers (<<<<<<< ======= >>>>>>>) and both sides; if you don't resolve them, the markers stay in the code.",
+      "mark_warn_markers": "WARNING: the text contains conflict markers. They are written to the file with Git's markers (<<<<<<< ======= >>>>>>>) and both sides; if you don't resolve them, the markers stay in the code.",
+      "mark_title": "Mark the file as resolved",
+      "mark_ok": "Mark as resolved",
+      "marked": "The file is marked as resolved in Git.",
+      "binary": "Binary file: there's no text comparison; choose one side",
+      "too_large": "The file is too large to show as text: choose one side",
+      "facts_note": "The file isn't marked as resolved until you choose one of the options.",
+      "base_info": "Base version: {size} · id {id}",
+      "base_none": "Base version: none (the file didn't exist in the common ancestor).",
+      "side_missing": "The file doesn't exist on this side (deleted).",
+      "blob_text": "Type: text · size: {size}",
+      "blob_binary": "Type: binary · size: {size}",
+      "blob_id": "Id: {id} · mode: {mode}",
+      "preview": "Review changes",
+      "keep_left": "Keep the left version",
+      "keep_right": "Keep the right version",
+      "confirm_delete": "Confirm deletion",
+      "content": "Content (id {id})",
+      "pick_title": "Resolve conflict",
+      "pick_delete": "“{path}”: the file will be deleted (`git rm`). Other files are not touched.",
+      "pick_left": "“{path}”: the left version is copied to the working folder and staged. Other files are not touched.",
+      "pick_right": "“{path}”: the right version is copied to the working folder and staged. Other files are not touched.",
+      "keep_version": "Keep version",
+      "oplog_keep_side": "Keep side",
+      "side_resolved": "The conflict is resolved in Git."
+    }
+  },
+  "agent": {
+    "all_permissions_title": "{name} – all permissions",
+    "start_regular": "Regular",
+    "not_found": "{name} was not found in the “{env}” environment. {hint}",
+    "cmd_wrapper": "{name} is installed as a command wrapper ({file}) that the chat cannot start. Install the official program `{exe}.exe` or choose its path in the settings (AI agent).",
+    "state": {
+      "waiting": "The agent is waiting for your answer",
+      "finished": "The agent has finished its reply — not reviewed yet"
+    },
+    "install": {
+      "claude": "Install Claude Code following the official instructions (docs.claude.com → Claude Code), e.g. `npm install -g @anthropic-ai/claude-code`, and sign in once with the `claude` command in a terminal.",
+      "codex": "Install the Codex CLI following the official instructions (developers.openai.com/codex), e.g. `npm install -g @openai/codex`, and sign in once with the `codex` command in a terminal."
+    },
+    "cmd_wrapper_task": "{name} is installed as a command wrapper ({file}) that cannot be started safely with a task. Install the official program `{exe}.exe` or choose its path in the settings (AI agent).",
+    "unknown": "Unknown agent: {id}."
+  },
+  "permissions": {
+    "error": {
+      "form": "A rule must be Tool or Tool(content), e.g. Bash(npm test:*).",
+      "not_utf8": "The file is not UTF-8 encoded.",
+      "read_failed": "The file cannot be read: {reason}.",
+      "invalid_json": "The file cannot be read (invalid JSON, line {line}).",
+      "bad_shape": "The file has an unexpected shape (permissions.allow is not a list of strings).",
+      "empty": "Enter a rule, e.g. Bash(npm test:*).",
+      "one_line": "A rule is a single line.",
+      "empty_content": "The content in parentheses is empty.",
+      "unbalanced": "The parentheses in the content are not balanced.",
+      "write_failed": "The file cannot be written: {reason}.",
+      "concurrent": "Another program was changing the file at the same time. Try again."
+    },
+    "warning": {
+      "tracked": "The file .claude/settings.local.json is in the repository — the rules will go into a commit.",
+      "not_excluded": "The file .claude/settings.local.json could not be excluded from Git; make sure it does not go into a commit."
+    },
+    "explain": {
+      "shell_all": "Allow all {tool} commands.",
+      "shell_exact": "Allow only exactly the same {tool} command.",
+      "shell_prefix": "Allow {tool} commands that start with “{prefix}”.",
+      "shell_pattern": "Allow {tool} commands that match the pattern “{pattern}”.",
+      "runs_project_code": "In every project it runs that project's code.",
+      "mcp_server": "Allow all tools of the MCP server {server}.",
+      "mcp_tool": "Allow the tool {tool}.",
+      "tool_all": "Allow every action of the tool {tool}.",
+      "tool_content": "Allow the tool {tool} for “{content}”."
+    },
+    "area": {
+      "note": "“Allow” rules for Claude Code (Chat and terminal). A command a rule covers runs without asking.",
+      "applies": "Changes take effect within a few seconds, in open chats too.",
+      "locked": "Applies to a project: open the project and edit its rules there.",
+      "wsl": "The project is in WSL; Claude Code in WSL manages its permissions.",
+      "untrusted": "Claude Code doesn't load these rules until you trust the folder (Chat asks at the first message).",
+      "empty": "No rules. Claude Code will ask about every action the permission mode doesn't allow.",
+      "shared": "From the project's shared settings (.claude/settings.json, in git) — read-only",
+      "exact_note": {
+        "one": "{n} exact rule covers only the identical command.",
+        "other": "{n} exact rules cover only the identical command."
+      },
+      "all_projects": "All projects",
+      "this_project_named": "This project · {name}",
+      "clean_more": "Clean up exact rules…",
+      "add_rule": "Add rule",
+      "readonly_deny": "Deny ({n}) — read-only",
+      "readonly_ask": "Ask ({n}) — read-only",
+      "tag_exact": "exact",
+      "tag_broad": "broad",
+      "remove_aria": "Remove rule {rule}",
+      "remove": "Remove rule",
+      "removed": "Removed: {rule}",
+      "rule": "Rule",
+      "add": "Add",
+      "add_broad": "Add broad rule",
+      "broad_info": "Broad rule: {meaning} Claude Code won't ask about any of these actions.",
+      "exists": "The rule already exists.",
+      "clean_title": "Clean up exact rules",
+      "clean_explain": "An exact rule covers only the identical command. The selected rules are replaced with command prefixes from the allow list (like “Always in this project”) or removed.",
+      "clean_row": "Clean up {rule}",
+      "clean_count": "Clean up ({n})",
+      "cleaned": "Rules cleaned up: {n}",
+      "outcome": {
+        "covered": "remove (already covered)",
+        "no_prefix": "remove (no safe prefix)"
+      }
+    }
+  },
+  "terminal": {
+    "state": {
+      "running": "running",
+      "exited": "ended",
+      "failed": "error",
+      "open": "session open"
+    },
+    "shell_missing": "Shell “{exe}” was not found. Choose another shell in the settings (Terminal).",
+    "start_failed": "The session cannot be started: {error}",
+    "read_failed": "Reading the output failed: {error}",
+    "pty": {
+      "incomplete": "The installation is incomplete: OpenConsole.exe (pywinpty) is missing, so the terminal cannot run. Reinstall the app (in development: reinstall pywinpty).",
+      "windows_only": "The terminal (ConPTY) is available only on Windows.",
+      "no_package": "The pywinpty package is missing (`python -m pip install pywinpty`).",
+      "no_command": "Command not found: {exe}"
+    },
+    "paste": {
+      "unsafe_name": "The file name contains $, % or `, which the shell interprets — the path was not pasted.",
+      "too_large": "The image is too large (at most {mb} MB).",
+      "not_image": "The clipboard has no PNG, JPEG, GIF or WebP image.",
+      "closed": "The image was not pasted — the terminal was closed.",
+      "save_failed": "The image could not be saved."
+    },
+    "dock": {
+      "processes": "Processes",
+      "new": "New terminal or agent",
+      "new_terminal": "New terminal",
+      "hide_tip": "Hide panel (sessions keep running)",
+      "no_sessions": "No sessions. Running terminals and agents appear here.",
+      "col": {
+        "name": "Name",
+        "state": "State",
+        "pid": "PID",
+        "shell": "Shell · environment",
+        "size": "Size",
+        "place": "Place",
+        "id": "Session ID"
+      }
+    },
+    "agent_start_failed": "{name} did not start: {error}",
+    "task": {
+      "no_subfolder": "The task folder has no subfolder {folder} — the session opens in the task root.",
+      "close_open": "The close-task window is already open."
+    },
+    "place": {
+      "center": "center",
+      "bottom": "bottom"
+    },
+    "tab": {
+      "move": "Move",
+      "move_bottom": "Move to bottom panel",
+      "open_center": "Open in the center",
+      "task_terminal": "Terminal in task folder",
+      "finish_task": "Finish task…",
+      "to_bottom": "Scroll to bottom",
+      "tip": "Project: {project} · Environment: {env} · Folder: {cwd}",
+      "tip_session": "{title} · {shell}{env} · Project: {project} · Folder: {cwd} · {state} · ID: {id}",
+      "tip_all": "All permissions (never asks) · {tip}",
+      "tip_task": "Parallel task “{branch}” · branch {branch} from {base} · {tip}"
+    },
+    "status": {
+      "running": "Session running",
+      "exited": "Session ended",
+      "exited_code": "Session ended (code {code})",
+      "failed_code": "Session ended with an error (code {code})",
+      "open": "Session open"
+    },
+    "ended_message": "“{title}”: {state}.",
+    "agent_form": {
+      "all_permissions": "All permissions – the agent edits files and runs commands without asking",
+      "tab": "New task {n}",
+      "title": "New task for {name}",
+      "placeholder": "Describe the task for the agent (optional)…",
+      "aria": "Instructions for the agent",
+      "start": "Start agent",
+      "note": "The initial instructions are passed as a command argument; the rest of the conversation happens in the session."
+    }
+  },
+  "task": {
+    "gone": "The task no longer exists.",
+    "copy_failed": "{file} was not copied: {error}",
+    "error": {
+      "no_repo": "The project has no Git repository.",
+      "bad_name": "The name “{name}” cannot be turned into a folder name: {problem}",
+      "include_check": "Git could not check the files from .worktreeinclude.",
+      "is_file": "“{folder}” is a file.",
+      "folder_not_empty": "The folder “{folder}” already exists and is not empty. Choose another task name.",
+      "folder_check": "The folder “{folder}” cannot be checked: {error}",
+      "no_base": "The base branch “{base}” does not exist.",
+      "no_base_hint": "Choose a local branch.",
+      "head_unreadable": "The current branch of the main folder could not be read.",
+      "not_merged": "Branch “{branch}” is not merged into “{base}” (commits that would be lost: {lost}).",
+      "dirty": "The task folder has uncommitted changes (files: {n}).",
+      "detached": "The task folder has commits on a detached HEAD that are not on any branch (commits: {n}).",
+      "folder_exists": "The task folder still exists — close the task tab and choose “Clean up task”."
+    },
+    "finish": {
+      "missing": "The task folder no longer exists — uncommitted changes cannot be checked.",
+      "dirty_title": "Task “{branch}” has uncommitted changes",
+      "dirty_text": "Before finishing, commit them in the task folder (the agent or “Terminal in task folder”) or discard them. The app does not commit on its own.",
+      "title": "Finish task “{branch}”",
+      "switch_text": "The main folder is on branch “{head}”. The task merges into “{base}”, so switch the main folder to “{base}” first.",
+      "switch_text_detached": "The main folder is on a detached HEAD. The task merges into “{base}”, so switch the main folder to “{base}” first.",
+      "switch": "Switch to {base}"
+    },
+    "names_more": "{names} and {n} more",
+    "new": {
+      "title": "Parallel task",
+      "folder": "Folder: {folder}",
+      "copies": "Copies from .worktreeinclude: {files}",
+      "no_copies": "No files from .worktreeinclude.",
+      "venv_note": "(.venv is not copied — create it yourself in the task folder)",
+      "no_agent": "No agent",
+      "intro_branch": "A new branch in a separate folder (git worktree). The main folder and branch {branch} stay untouched.",
+      "intro": "A new branch in a separate folder (git worktree). The main folder stays untouched.",
+      "name": "Task name (branch name)",
+      "name_placeholder": "login",
+      "base": "Base",
+      "start": "Start with",
+      "no_commits": "The repository has no commits yet — make the first commit.",
+      "enter_name": "Enter a task name.",
+      "choose_base": "Choose a base branch.",
+      "failed": "The task could not be created: {error}",
+      "created_with_problems": "The task was created, but:\n{problems}",
+      "create": "Create"
+    },
+    "close": {
+      "title": "Close task “{branch}”",
+      "only_tab": "Close tab only",
+      "only_tabs": "Close tabs only",
+      "note_tab": "“Clean up” deletes the task folder and the branch; “Close tab only” keeps them.",
+      "note_tabs": "“Clean up” deletes the task folder and the branch; “Close tabs only” keeps them.",
+      "note_cancel": "“Clean up” deletes the task folder and the branch; “Cancel” keeps them.",
+      "missing": "The task folder no longer exists.",
+      "merged": "Branch {branch} is merged into {base}.",
+      "not_merged": "Branch {branch} is not merged into {base} (commits only on it: {n}).",
+      "clean": "No uncommitted changes in the folder.",
+      "dirty": "Uncommitted changes: {n}.",
+      "detached": "Commits on a detached HEAD in the task folder (not on any branch): {n}.",
+      "changed_copies": "Changed copies from .worktreeinclude are deleted with the task folder: {files}",
+      "running": {
+        "one": "Session {names} is running — closing ends it.",
+        "other": "Sessions {names} are running — closing ends them."
+      },
+      "clean_up": "Clean up task",
+      "delete": "Delete task…"
+    },
+    "read_failed": "The task cannot be read ({error}).",
+    "state_failed": "The state of task “{branch}” cannot be read ({error}).",
+    "state_failed_tab": "The state of task “{branch}” cannot be read ({error}) — the tab just closes.",
+    "state_failed_tabs": "The state of task “{branch}” cannot be read ({error}) — the task tabs stay open.",
+    "delete_title": "Delete task “{branch}”",
+    "clean_up_failed": "Task “{branch}” could not be cleaned up: {error}",
+    "forget": {
+      "title": "Task “{branch}” no longer has a folder",
+      "text": "The folder {folder} does not exist. “Forget task” removes it from the list; branch {branch} stays.",
+      "button": "Forget task"
+    },
+    "loss": {
+      "text": "The task folder and the branch will be deleted.",
+      "lost": "Commits lost: {n} (only on branch {branch}).",
+      "detached": "Commits on a detached HEAD: {n}.",
+      "dirty": "Uncommitted files: {n}.",
+      "copies": "Changed copies from .worktreeinclude: {n}.",
+      "more": "… and {n} more"
+    }
+  },
+  "syntax": {
+    "msg": {
+      "expected_value": "Expected a value",
+      "expected_comma": "Expected a comma “,”",
+      "expected_colon": "Expected a colon “:”",
+      "expected_property": "Expected a property name in double quotes",
+      "extra_data": "Extra content after the end of the document",
+      "unterminated_string": "Unterminated string",
+      "control_character": "Invalid control character in a string",
+      "invalid_escape": "Invalid escape sequence",
+      "invalid_unicode_escape": "Invalid escape sequence \\uXXXX",
+      "trailing_comma_object": "Trailing comma before the end of an object",
+      "trailing_comma_array": "Trailing comma before the end of an array",
+      "mapping_not_allowed": "A “key: value” entry isn't allowed here",
+      "missing_colon": "Missing colon “:”",
+      "expected_key": "Expected a key (check the indentation)",
+      "expected_dash": "Expected a list item “-” (check the indentation)",
+      "sequence_not_allowed": "A list item isn't allowed here",
+      "unexpected_content": "Unexpected content (check the indentation)",
+      "expected_comma_bracket": "Expected a comma “,” or “]”",
+      "expected_comma_brace": "Expected a comma “,” or “}}”",
+      "unexpected_end": "Unexpected end of the document (unterminated string)",
+      "bad_value_start": "A value can't start with this character",
+      "duplicate_anchor": "The anchor is defined twice",
+      "undefined_alias": "Reference to an anchor that doesn't exist",
+      "expected_equals": "Expected an equals sign “=” after a key",
+      "missing_table_bracket": "Missing “]” at the end of a table header",
+      "expected_newline": "Expected a new line after the statement",
+      "invalid_key_start": "Invalid start of a key",
+      "invalid_value": "Invalid value",
+      "invalid_statement": "Invalid statement",
+      "illegal_character": "Illegal character",
+      "unclosed_array": "Unclosed array",
+      "unclosed_inline_table": "Unclosed inline table",
+      "duplicate_key": "The key is defined twice",
+      "duplicate_table": "The table is defined twice",
+      "key_redefined": "The key is already defined differently"
+    },
+    "label": "Syntax error ({language}): line {line}, column {column}",
+    "yaml": {
+      "invalid": "Invalid YAML syntax",
+      "invalid_document": "Invalid YAML",
+      "bad_character": "This character isn't allowed here in YAML"
+    },
+    "toml": {
+      "invalid": "Invalid TOML syntax"
+    }
+  },
+  "editor": {
+    "menu": {
+      "cut": "Cut",
+      "paste": "Paste",
+      "select_all": "Select all"
+    },
+    "clipboard_unavailable": "The clipboard isn't available — paste with Ctrl+V.",
+    "missing": "The file was deleted or moved outside the app.",
+    "image": {
+      "too_large": "The image is too large to preview ({size}; limit {limit}).",
+      "broken": "The image can't be shown (damaged or unsupported format)."
+    },
+    "open_external": "Open in default app",
+    "svg": {
+      "invalid": "The SVG isn't valid right now",
+      "too_large": "Too large to edit ({size}; limit {limit}) — preview only",
+      "view": {
+        "code": "Code",
+        "both": "Both",
+        "image": "Image"
+      },
+      "view_label": "SVG view"
+    },
+    "preview": "Preview",
+    "preview_tip": "Preview to the side — refreshes on save",
+    "db_info": "{size} · read-only",
+    "mixed_eol": "Mixed line endings (the prevailing one is kept)",
+    "banner": {
+      "reload": "Reload from disk",
+      "overwrite": "Overwrite with my version",
+      "keep": "Keep editing"
+    },
+    "read_failed": "The file can't be read: {error}",
+    "open_failed": "The file can't be opened: {error}",
+    "save_failed": "Saving failed: {error}",
+    "binary": "A binary file ({size}) can't be edited as text.",
+    "too_large": "The file is too large to edit ({size}; limit {limit}).",
+    "problem_tip": "{message}. Click to show the line.",
+    "changed_not_saved": "The file changed outside the app. Nothing was overwritten.",
+    "reloaded": "File {path} changed outside the app; the new content is loaded.",
+    "saved": "Saved: {path}",
+    "changed_dirty": "The file changed outside the app, and you have unsaved changes.",
+    "groups": {
+      "new_tab": "New tab",
+      "hidden_tabs": "Hidden tabs",
+      "new_tip_agent": "New task, terminal or agent",
+      "new_tip": "New task or terminal",
+      "new_task": "New task",
+      "new_parallel": "Parallel task…",
+      "agent_in_terminal": "{name} in terminal",
+      "agent_in_terminal_all": "{name} in terminal – all permissions",
+      "open_task": "Open task {name}",
+      "open_task_state": "Open task {name} · {state}",
+      "parallel_tasks": "Parallel tasks",
+      "more_tasks": "and {n} more (menu +)",
+      "empty_title": "No open tabs.",
+      "empty_text": "Open a file from the tree or start working with an agent.",
+      "open_file": "Open file",
+      "split_right": "Split and move right",
+      "split_down": "Split and move down",
+      "move_to": "Move to",
+      "beside": "next to {title}",
+      "merge_all": "Merge all groups",
+      "close_others": "Close others in group"
+    }
+  },
+  "browser": {
+    "default": "Default browser ({name})",
+    "default_program": "Default program for HTML",
+    "open": "Open in browser",
+    "pick": "Choose browser",
+    "gone": "This browser is no longer installed.",
+    "not_page": "Only HTML pages open in a browser.",
+    "url_copied": "Address copied.",
+    "open_failed": "The browser couldn't be opened.",
+    "open_manually": "Open it manually: {url}",
+    "copy_url": "Copy address",
+    "file_gone": "The file no longer exists: {name}",
+    "start_failed": "The browser can't be started: {error}",
+    "open_default_tip": "Open in the default browser ({name})",
+    "open_program_tip": "Open with the program Windows uses for HTML pages"
+  },
+  "preview": {
+    "reload": "Refresh preview",
+    "follows_saves": "Refreshes on save",
+    "reload_tip": "Refresh preview — refreshes on its own on save",
+    "not_found": "The file isn't in the project.",
+    "tab_title": "Preview: {name}"
+  },
+  "image": {
+    "zoom_out": "Zoom out (Ctrl+−)",
+    "zoom_in": "Zoom in (Ctrl+=)",
+    "fit": "Fit to window",
+    "actual_size": "Actual size (Ctrl+0)"
+  },
+  "project": {
+    "error": {
+      "folder_missing": "The folder doesn't exist: {path}",
+      "wsl_distro": "Choose a distribution for the WSL environment."
+    }
+  },
+  "js": {
+    "window": {
+      "restore": "Restore",
+      "maximize": "Maximize"
+    },
+    "chat": {
+      "image_transfer_failed": "The image couldn't be passed to the app.",
+      "image_still_too_large": "The image is still too large after shrinking."
+    },
+    "terminal": {
+      "drop_failed": "The path of the dropped file could not be read.",
+      "drop_app_only": "The path of a dropped file is entered only in the app window.",
+      "paste_unavailable": "Images cannot be pasted here.",
+      "image_too_large": "The image is too large (at most 20 MB).",
+      "paste_image_hint": "Paste the image with Ctrl+V.",
+      "paste_hint": "Paste with Ctrl+V."
+    },
+    "db": {
+      "sort_by": "Sort by {column} (ascending)",
+      "sorted_desc": "Sorted descending — click: ascending",
+      "sorted_asc": "Sorted ascending — click: descending",
+      "row_header": "Row"
+    },
+    "git_log": {
+      "label": "Commit history",
+      "ref_local": "{name} — local branch",
+      "ref_local_current": "{name} — local branch (current)",
+      "ref_remote": "{name} — remote branch",
+      "ref_tag": "{name} — tag",
+      "ref_head": "{name} — detached HEAD"
+    },
+    "diff": {
+      "image_failed": "The image can't be shown"
+    },
+    "image": {
+      "percent": "{n}%"
+    }
+  },
+  "migration": {
+    "failed": "Data from the previous version could not be updated. Settings are temporarily set to their defaults; your data is saved and the update will be retried at the next start."
+  }
+}

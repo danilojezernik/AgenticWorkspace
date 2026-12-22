@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agenticworkspace"
+description = "AgenticWorkspace — desktop application (NiceGUI + pywebview)"
+requires-python = ">=3.11"
+dynamic = ["version"]
+dependencies = [
+    "nicegui>=3.18,<4",       # ui.xterm, ui.codemirror (decorations, line_anchors, on_viewport_change ≥ 3.18)
+    "pywebview>=6.2,<7",
+    "sqlmodel>=0.0.39",
+    "pywinpty>=2.0.13; sys_platform == 'win32'",   # ConPTY: pravi terminali (terminal/pty.py)
+    "watchfiles>=1.0",        # spremljanje sprememb datotek projekta (projects/watcher.py)
+    "cryptography>=42",       # posodobitve: Studiov _studio/update.py preveri podpis izdaje (Ed25519)
+    "pyyaml>=6",              # urejevalnik: sprotna preverba sintakse YAML (core/syntaxcheck.py)
+    "keyring>=25",            # žeton GitHub v Windows Credential Managerju (github/token_store.py)
+    "pygments>=2.20,<3",      # barvanje sintakse v prikazu razlik (ui/components/syntax.py); že z nicegui
+    "claude-agent-sdk>=0.2.190,<0.3",   # zavihek Pogovor (chat/backend.py); CLI je vedno uporabnikov claude
+    "markdown2>=2.5,<3",      # varen izris odgovorov Pogovora (chat_render.md_html, safe_mode); že z nicegui
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6"]
+build = ["pyinstaller>=6.10"]
+
+[project.scripts]
+agenticworkspace = "agenticworkspace.__main__:main"
+
+[project.entry-points.pyinstaller40]
+# hook za pywinpty (OpenConsole.exe) — PyInstaller ga najde med nameščenimi paketi (src/agenticworkspace/_pyinstaller)
+hook-dirs = "agenticworkspace._pyinstaller:get_hook_dirs"
+
+[tool.setuptools.dynamic]
+# različico vpiše Studio ob gradnji izdaje (paket _studio/ je Studiov)
+version = { attr = "agenticworkspace._studio.version.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+extend-exclude = ["poskusi"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "I", "SIM"]
+# SIM117: ugnezdeni `with` v vmesniku NiceGUI namenoma sledi drevesu elementov (vrstica → stolpec → gumb)
+ignore = ["SIM117"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+addopts = "-p nicegui.testing.user_plugin"
+main_file = "src/agenticworkspace/__main__.py"
+pythonpath = ["src"]
+testpaths = ["tests"]
+faulthandler_timeout = 60   # ob zastoju izpiše sklade niti (namesto tihega visenja do roka CI)
+
+[tool.studio]
+# Gradnja namestitve (gumb „Zgradi namestitev" v Studiu) — oboje izbirno:
+ime = "AgenticWorkspace"                            # ime v meniju Start in namestitvi; privzeto APP_NAME
+ikona = "src/agenticworkspace/assets/icon.ico"     # ikona aplikacije in namestitve (.ico)
