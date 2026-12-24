@@ -3,10 +3,14 @@
 Until it is built into the workspace (task 8) the test builds `ChatTab` on its own page."""
 import asyncio
 import dataclasses
+import inspect
+import threading
+from urllib.parse import quote
 
 import pytest
 from claude_agent_sdk import PermissionResultAllow, PermissionResultDeny, PermissionUpdate, ToolResultBlock, UserMessage
 from claude_agent_sdk.types import PermissionRuleValue
+from nicegui import events as ng_events
 from nicegui import ui
 
 from agenticworkspace import events
@@ -15,6 +19,7 @@ from agenticworkspace.chat import session as chats
 from agenticworkspace.chat.model import Item
 from agenticworkspace.i18n import t
 from agenticworkspace.projects import service
+from agenticworkspace.ui.components import chat_tab
 from agenticworkspace.ui.components.chat_tab import (
     HINT,
     IMAGE_MAX_BYTES,
@@ -65,7 +70,7 @@ def _tool_result(tool_id: str, text: str, *, error: bool = False) -> UserMessage
     return UserMessage(content=[ToolResultBlock(tool_id, text, is_error=error)])
 
 
-async def _open(user, chat, path: str, diffs: list | None = None) -> ChatTab:
+async def _open(user, chat, path: str, diffs: list | None = None, on_open=None) -> ChatTab:
     holder: dict[str, ChatTab] = {}
 
     @ui.page(path)
@@ -79,7 +84,7 @@ async def _open(user, chat, path: str, diffs: list | None = None) -> ChatTab:
             if diffs is not None:
                 diffs.append(file_path)
 
-        holder["z"] = ChatTab(chat, tabs, panels, on_close=lambda _t: None, on_diff=on_diff)
+        holder["z"] = ChatTab(chat, tabs, panels, on_close=lambda _t: None, on_diff=on_diff, on_open=on_open)
         tabs.set_value(holder["z"].key)
 
     await user.open(path)
@@ -1035,3 +1040,326 @@ async def test_expanded_row_highlights_command_and_read_file(user, ctx):
     contents = [el.content for el in code_boxes]
     assert any('<span class="aw-hl-s">' in v and "echo" in v for v in contents)               # command
     assert any('<span class="aw-chat-ln">1</span><span class="aw-hl-v">x</span>' in v for v in contents)   # Read
+
+
+# --- links in a reply ------------------------------------------------------------------------------------------------
+async def _link_click(tab: ChatTab, uri) -> None:
+    """An "aw_link" event as `assets/chat.js` emits it on a click on a link in a reply."""
+    args = ng_events.GenericEventArguments(sender=tab.list, client=tab.list.client, args={"uri": uri})
+    for listener in list(tab.list._event_listeners.values()):
+        if listener.type == "aw_link":
+            with tab.list:                  # NiceGUI runs an element's handler in its slot (a notice needs the page)
+                outcome = listener.handler(args)
+                if inspect.isawaitable(outcome):
+                    await outcome
+
+
+def _drawn_html(tab: ChatTab) -> str:
+    """The HTML of all drawn replies (`_reply_html` above waits for one reply by its text)."""
+    return "".join(e.content for row in tab._rows.values() for e in row.descendants() if isinstance(e, ui.html))
+
+
+def _address(candidate: str) -> str:
+    return "#awp:" + quote(candidate, safe="")
+
+
+def _explorer(monkeypatch) -> list[str]:
+    """Explorer is not started: the paths it would show are recorded."""
+    shown: list[str] = []
+    monkeypatch.setattr(chat_tab.fileops, "reveal_path", lambda path: shown.append(str(path)))
+    return shown
+
+
+def _browser(monkeypatch) -> list[str]:
+    opened: list[str] = []
+
+    async def fake_open(url: str) -> bool:
+        opened.append(url)
+        return True
+
+    monkeypatch.setattr(chat_tab.browser, "open_url", fake_open)
+    return opened
+
+
+async def _chat_with_reply(user, ctx, page: str, reply: str, on_open=None):
+    _backend([init(), text(reply), result()])
+    chat = chats.get().new(ctx)
+    tab = await _open(user, chat, page, on_open=on_open)
+    await chat.send("kje")
+    await wait_until(lambda: not chat.active)
+    return tab
+
+
+async def test_reply_path_is_a_link_once_found_on_disk(user, ctx):
+    """What exists becomes a link (with the full path in the tooltip); what only looks like a path stays text."""
+    (ctx.root / "src").mkdir()
+    (ctx.root / "src" / "app.py").write_text("x = 1\n", encoding="utf-8")
+    tab = await _chat_with_reply(user, ctx, "/test-chat-path-link",
+                                 "Glej `src/app.py:2`, ne pa `ni/tega.py`. Stran: https://example.com/a")
+    await wait_until(lambda: f'href="{_address("src/app.py:2")}"' in _drawn_html(tab))
+    html = _drawn_html(tab)
+    assert f'title="{ctx.root / "src" / "app.py"}"' in html
+    assert _address("ni/tega.py") not in html and "<code>ni/tega.py</code>" in html
+    assert '<a href="https://example.com/a">https://example.com/a</a>' in html
+
+
+async def test_restored_chat_gets_its_links(user, ctx):
+    (ctx.root / "a.txt").write_text("", encoding="utf-8")
+    _backend([init(), text("Zapisal `a.txt`."), result()])
+    chat = chats.get().new(ctx)
+    await chat.send("zapiši")
+    await wait_until(lambda: not chat.active)
+    tab = await _open(user, chat, "/test-chat-path-restored")       # the tab is built over a finished chat
+    await wait_until(lambda: _address("a.txt") in _drawn_html(tab))
+
+
+async def test_click_on_file_goes_to_the_editor_with_its_line(user, ctx, monkeypatch):
+    file = ctx.root / "a.py"
+    file.write_text("x = 1\n", encoding="utf-8")
+    shown = _explorer(monkeypatch)
+    opened: list[tuple[str, int | None]] = []
+
+    async def on_open(path: str, line: int | None) -> bool:
+        opened.append((path, line))
+        return True
+
+    tab = await _chat_with_reply(user, ctx, "/test-chat-path-editor", "Glej `a.py:7`.", on_open)
+    await wait_until(lambda: _address("a.py:7") in _drawn_html(tab))
+    await _link_click(tab, _address("a.py:7"))
+    assert opened == [(str(file), 7)] and shown == []
+
+
+async def test_click_on_folder_shows_it_in_explorer(user, ctx, monkeypatch):
+    (ctx.root / "docs").mkdir()
+    shown = _explorer(monkeypatch)
+    asked: list[str] = []
+
+    async def on_open(path: str, line: int | None) -> bool:
+        asked.append(path)
+        return True
+
+    tab = await _chat_with_reply(user, ctx, "/test-chat-path-folder", "Vse je v mapi `docs`.", on_open)
+    await wait_until(lambda: _address("docs") in _drawn_html(tab))
+    await _link_click(tab, _address("docs"))
+    assert shown == [str(ctx.root / "docs")] and asked == []         # a folder is never for the editor
+
+
+@pytest.mark.parametrize("editor", ["declines", "missing"])
+async def test_click_on_file_the_editor_does_not_take_shows_it_in_explorer(user, ctx, monkeypatch, editor):
+    """A file outside the project or one the editor cannot show (the callback says no), and a tab without an editor."""
+    file = ctx.root / "setup.exe"
+    file.write_bytes(b"MZ\0\0")
+    shown = _explorer(monkeypatch)
+
+    async def declines(path: str, line: int | None) -> bool:
+        return False
+
+    tab = await _chat_with_reply(user, ctx, f"/test-chat-path-explorer-{editor}", "Namestitev: `setup.exe`.",
+                                 declines if editor == "declines" else None)
+    await wait_until(lambda: _address("setup.exe") in _drawn_html(tab))
+    await _link_click(tab, _address("setup.exe"))
+    assert shown == [str(file)]
+
+
+async def test_click_on_vanished_target_says_so_and_drops_the_link(user, ctx, monkeypatch):
+    file = ctx.root / "a.txt"
+    file.write_text("", encoding="utf-8")
+    shown = _explorer(monkeypatch)
+    tab = await _chat_with_reply(user, ctx, "/test-chat-path-gone", "Zapisal `a.txt`.")
+    await wait_until(lambda: _address("a.txt") in _drawn_html(tab))
+    file.unlink()
+    await _link_click(tab, _address("a.txt"))
+    assert shown == []
+    assert any("ni več na disku" in m and "a.txt" in m for m in user.notify.messages)
+    await wait_until(lambda: _address("a.txt") not in _drawn_html(tab))
+
+
+async def test_only_paths_this_chat_checked_open(user, ctx, monkeypatch):
+    """The address carries the candidate's text, not a path: what the tab has not found itself opens nothing."""
+    (ctx.root / "a.txt").write_text("", encoding="utf-8")
+    shown, pages = _explorer(monkeypatch), _browser(monkeypatch)
+    asked: list[str] = []
+
+    async def on_open(path: str, line: int | None) -> bool:
+        asked.append(path)
+        return True
+
+    tab = await _chat_with_reply(user, ctx, "/test-chat-path-forged", "Zapisal `a.txt`.", on_open)
+    await wait_until(lambda: _address("a.txt") in _drawn_html(tab))
+    for forged in (_address(r"C:\Windows\win.ini"), _address(r"\\server\share\a.txt"), _address("b.txt"), "#awp:",
+                   "#awp:%00", "#", r"C:\Windows\win.ini", "file:///C:/Windows/win.ini", None, 7):
+        await _link_click(tab, forged)
+    assert (shown, asked, pages) == ([], [], [])
+
+
+async def test_web_link_opens_in_the_browser(user, ctx, monkeypatch):
+    pages = _browser(monkeypatch)
+    tab = await _chat_with_reply(user, ctx, "/test-chat-web-link", "Stran: https://example.com/a?b=1")
+    await _link_click(tab, "https://example.com/a?b=1")
+    for unsafe in ("javascript:alert(1)", "file:///C:/Windows/system32/calc.exe", "ms-settings:", "http://", ""):
+        await _link_click(tab, unsafe)
+    assert pages == ["https://example.com/a?b=1"]
+
+
+async def test_path_made_during_a_reply_becomes_a_link_when_the_reply_ends(user, ctx):
+    made = asyncio.Event()
+
+    async def wait_made(_ask) -> None:
+        await made.wait()
+
+    _backend([init(), text("Ustvaril bom `nov.txt`."), wait_made, result()])
+    chat = chats.get().new(ctx)
+    tab = await _open(user, chat, "/test-chat-path-later")
+    await chat.send("ustvari")
+    await wait_until(lambda: "nov.txt" in tab.links)             # checked: nothing there yet
+    assert tab.links["nov.txt"] is None and _address("nov.txt") not in _drawn_html(tab)
+    (ctx.root / "nov.txt").write_text("", encoding="utf-8")
+    made.set()
+    await wait_until(lambda: _address("nov.txt") in _drawn_html(tab))
+
+
+async def test_check_that_outlasts_the_reply_does_not_hide_a_file_made_meanwhile(user, ctx, monkeypatch):
+    """A slow disk (asleep, a network drive letter): the check read it before the reply's file existed and answers
+    after the reply has ended. Its "nothing there" is out of date, so the path is checked again."""
+    read, release, made = threading.Event(), threading.Event(), asyncio.Event()
+    real = chat_tab.links.resolve
+    calls: list[int] = []
+
+    def slow(candidates, cwd):
+        found = real(candidates, cwd)
+        calls.append(len(calls))
+        if len(calls) == 1:
+            read.set()
+            release.wait(5)
+        return found
+
+    async def wait_made(_ask) -> None:
+        await made.wait()
+
+    monkeypatch.setattr(chat_tab.links, "resolve", slow)
+    _backend([init(), text("Ustvaril bom `nov.txt`."), wait_made, result()])
+    chat = chats.get().new(ctx)
+    tab = await _open(user, chat, "/test-chat-path-slow-check")
+    await chat.send("ustvari")
+    await wait_until(read.is_set)                               # the check has read the disk: nothing there yet
+    (ctx.root / "nov.txt").write_text("", encoding="utf-8")
+    made.set()
+    await wait_until(lambda: not chat.active)
+    release.set()                                               # the check answers only now
+    await wait_until(lambda: _address("nov.txt") in _drawn_html(tab))
+
+
+def _aside_html(tab: ChatTab) -> str:
+    return "".join(e.content for e in tab.aside.descendants() if isinstance(e, ui.html))
+
+
+async def test_side_answer_has_its_links_too(user, ctx):
+    """The side answer (/btw) is a reply as well: a path that is on disk is a link from its first draw (the box is
+    drawn once), and a click opens it like one in the chat."""
+    file = ctx.root / "a.py"
+    file.write_text("x = 1\n", encoding="utf-8")
+    opened: list[tuple[str, int | None]] = []
+
+    async def on_open(path: str, line: int | None) -> bool:
+        opened.append((path, line))
+        return True
+
+    z = _backend()
+    chat = chats.get().new(ctx)
+    tab = await _open(user, chat, "/test-chat-btw-links", on_open=on_open)
+    user.find(marker="chat-input").type("prvo").trigger("keydown.enter")
+    await wait_until(lambda: not chat.active and chat.session_id == "s1")
+    z.aside_replies = [backend.Aside("To je v `a.py:3`, ne v `ni/tega.py`. Več: https://example.com/a")]
+    user.find(marker="chat-input").type("/btw Kje je to?").trigger("keydown.enter")
+    await user.should_see(marker="chat-aside-copy")                 # the answer is drawn
+    html = _aside_html(tab)
+    assert f'href="{_address("a.py:3")}"' in html and _address("ni/tega.py") not in html
+    assert '<a href="https://example.com/a">https://example.com/a</a>' in html
+    await _link_click(tab, _address("a.py:3"))
+    assert opened == [(str(file), 3)]
+
+
+async def test_link_event_takes_only_the_address_from_the_page(user, ctx):
+    """`assets/chat.js` sends the click as a DOM event of the list (a plain element has no Vue `$emit`); of all the
+    properties of that event the server asks for `uri` alone."""
+    chat = chats.get().new(ctx)
+    tab = await _open(user, chat, "/test-chat-link-event")
+    listeners = [lst for lst in tab.list._event_listeners.values() if lst.type == "aw_link"]
+    assert len(listeners) == 1 and listeners[0].args == [["uri"]]
+
+
+async def test_vanished_target_notice_has_a_short_title_and_the_path_as_its_detail(user, ctx, monkeypatch):
+    """DESIGN §7: a notice is a bold title with a detail below it — the name in the title, the full path (it can be
+    long) in the detail."""
+    file = ctx.root / "a.txt"
+    file.write_text("", encoding="utf-8")
+    said: list[tuple[str, str, str | None]] = []
+    monkeypatch.setattr(chat_tab.toast, "notify",
+                        lambda message, type="info", **kw: said.append((str(message), type, kw.get("caption"))))  # noqa: A006
+    tab = await _chat_with_reply(user, ctx, "/test-chat-path-gone-notice", "Zapisal `a.txt`.")
+    await wait_until(lambda: _address("a.txt") in _drawn_html(tab))
+    file.unlink()
+    await _link_click(tab, _address("a.txt"))
+    assert said == [("Tega ni več na disku: a.txt", "warning", str(file))]
+
+
+async def test_reply_with_an_address_that_cannot_be_parsed_is_still_drawn(user, ctx):
+    """A restored chat is drawn while the page is built: one reply must not be able to break the project's page."""
+    _backend([init(), text("Strežnik je na http://[::1 in `http://[`, glej tudi http://[::1]:8000/."), result()])
+    chat = chats.get().new(ctx)
+    await chat.send("kje")
+    await wait_until(lambda: not chat.active)
+    tab = await _open(user, chat, "/test-chat-bad-address")       # the tab is built over the finished chat
+    html = _drawn_html(tab)
+    assert "http://[::1 in" in html and '<a href="http://[::1]:8000/">' in html
+
+
+async def test_side_answer_asks_again_about_a_path_that_was_not_there(user, ctx, monkeypatch):
+    """The box is drawn once: a "not there" this tab remembers from before must not decide it."""
+    file = ctx.root / "a.txt"
+    file.write_text("", encoding="utf-8")
+    _explorer(monkeypatch)
+    z = _backend([init(), text("Zapisal `a.txt`."), result()])
+    chat = chats.get().new(ctx)
+    tab = await _open(user, chat, "/test-chat-btw-again")
+    user.find(marker="chat-input").type("prvo").trigger("keydown.enter")
+    await wait_until(lambda: _address("a.txt") in _drawn_html(tab))
+    file.unlink()
+    await _link_click(tab, _address("a.txt"))                   # the tab now knows: not there
+    assert tab.links["a.txt"] is None
+    file.write_text("", encoding="utf-8")
+    z.aside_replies = [backend.Aside("Je v `a.txt`.")]
+    user.find(marker="chat-input").type("/btw Kje je?").trigger("keydown.enter")
+    await user.should_see(marker="chat-aside-copy")
+    assert f'href="{_address("a.txt")}"' in _aside_html(tab)
+
+
+async def test_side_answer_does_not_come_back_after_clear(user, ctx, monkeypatch):
+    """The paths of a side answer are checked before it is drawn; `/clear` during that check (a slow disk) closes the
+    box for good — the answer is about the previous context."""
+    (ctx.root / "a.py").write_text("x = 1\n", encoding="utf-8")
+    read, release = threading.Event(), threading.Event()
+    real = chat_tab.links.resolve
+
+    def slow(candidates, cwd):
+        found = real(candidates, cwd)
+        if "a.py" in candidates:
+            read.set()
+            release.wait(5)
+        return found
+
+    z = _backend()
+    chat = chats.get().new(ctx)
+    tab = await _open(user, chat, "/test-chat-btw-clear")
+    user.find(marker="chat-input").type("prvo").trigger("keydown.enter")
+    await wait_until(lambda: not chat.active and chat.session_id == "s1")
+    monkeypatch.setattr(chat_tab.links, "resolve", slow)
+    z.aside_replies = [backend.Aside("Glej `a.py`.")]
+    user.find(marker="chat-input").type("/btw Kje?").trigger("keydown.enter")
+    await wait_until(read.is_set)                               # the answer is here, its paths are being checked
+    user.find(marker="chat-input").type("/clear").trigger("keydown.enter")
+    await wait_until(lambda: not tab.aside.visible)
+    release.set()
+    await wait_until(lambda: "a.py" in tab.links)               # the check is over
+    await asyncio.sleep(0.1)
+    assert not tab.aside.visible

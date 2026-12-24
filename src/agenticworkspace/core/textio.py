@@ -100,6 +100,19 @@ def read_text(path: str | Path, *, max_bytes: int = MAX_BYTES) -> TextFile:
     return read_bytes_as_text(data, Fingerprint(stat.st_mtime_ns, len(data), _sha1(data)))
 
 
+def is_text(path: str | Path, *, max_bytes: int = MAX_BYTES) -> bool:
+    """Whether `read_text` would open the file, judged by its size and its first bytes only (the encoding of the rest
+    is not checked). A file that cannot be read is not text."""
+    try:
+        if os.stat(path).st_size > max_bytes:
+            return False
+        with open(path, "rb") as f:
+            start = f.read(_BINARY_PROBE)
+    except OSError:
+        return False
+    return start.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)) or b"\0" not in start
+
+
 def line_endings(path: str | Path, expect: Fingerprint) -> list[str] | None:
     """The ending of every line (`\\r\\n` or `\\n`; the last line has none) — so writing the changed lines of a file
     with mixed endings does not change the others. None: the file does not exist or the content on disk no longer has

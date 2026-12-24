@@ -1,28 +1,30 @@
 # Contributing
 
-Thanks for your interest in AgenticWorkspace. This guide covers how to set up, check and submit a change.
+Thanks for your interest in AgenticWorkspace.
 
-Please read [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) first. To report a security problem, follow [SECURITY.md](SECURITY.md). Do not open a public issue for it.
+Please read the [Code of Conduct](CODE_OF_CONDUCT.md) first. Report security problems as described in the [Security Policy](SECURITY.md), not in public issues.
 
 ## Set up
 
-You need Windows and Python 3.11 or newer. CI uses Python 3.12. Git must be on your `PATH`, because many tests create temporary Git repositories.
+You need:
+
+- Windows
+- Python 3.11 or newer (CI uses 3.12)
+- Git on your `PATH`, because many tests create temporary repositories
+- Optional: Node.js, without which some JavaScript tests are skipped
 
 ```
 python -m pip install -e .[dev]
-```
-
-To run the app:
-
-```
 python -m agenticworkspace
 ```
+
+To keep your development data apart from an installed copy, run with `--data-dir` and a folder of your choice. Note that only one instance of the app runs at a time.
 
 Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before a larger change.
 
 ## Before you open a pull request
 
-Run these from the repository root. They are the same commands as in CI (`.github/workflows/ci.yml`).
+Run these from the repository root:
 
 ```
 python -m ruff check .
@@ -30,38 +32,38 @@ python -m pytest -q
 python -m agenticworkspace --smoke
 ```
 
-All three must pass. Add or update tests for what you change. Logic goes in `tests/test_<module>.py`, and UI goes in `tests/test_ui_<screen>.py`.
+All three must pass. CI runs them on Windows.
 
-Tests must not touch the real Windows registry, real remotes or real accounts. They must not start the real `claude`. Use temporary repositories and the fakes in `tests/`.
+Add or update tests for what you change. Tests must not touch the real Windows registry, real remotes or real accounts, and must not start the real `claude`. Use temporary repositories and the fakes in `tests/`.
 
 ## Code style
 
-- Python 3.11+. Ruff enforces the rules in `pyproject.toml` (line length 120).
-- Identifiers are in English.
-- UI text goes through `i18n.t`. Add every new key to both `src/agenticworkspace/locales/sl.json` and `en.json`. `tests/test_i18n_guard.py` checks this.
-- Keep layers separate. Services under `projects/`, `git/`, `merge/`, `terminal/`, `github/` and `chat/` must not import `nicegui`.
-- Do not block the UI. Run disk, process and network work with `await run.io_bound(...)`.
-- Run external commands as `list[str]` through `core.proc.run`, never through a shell.
-- Do not add behavior that runs `reset --hard`, `clean` or force push. Dangerous Git actions must need an explicit user click.
-- Do not put tokens, passwords or keys in code, settings, logs or tests. Mask credentials with `proc.redact`.
-- Database changes must be additive: new columns must be nullable or have a `DEFAULT`.
-- Do not add JavaScript bundles or `npm`.
-- Do not edit `src/agenticworkspace/_studio/` or `src/agenticworkspace/identity.py`. They are maintained separately.
+- Ruff enforces the rules in `pyproject.toml` (line length 120).
+- File names, identifiers, comments and docstrings are in English.
+- UI text goes through `i18n.t`. Add each new key to both `locales/en.json` and `locales/sl.json`.
+- Services (`projects/`, `git/`, `merge/`, `terminal/`, `github/`, `chat/`) must not import `nicegui`.
+- Do not block the UI; use `await run.io_bound(...)`.
+- Run external commands as argument lists, never through a shell.
+- Do not add `reset --hard`, `clean` or force push. Dangerous Git actions need an explicit user click.
+- Keep credentials out of code, settings, logs and tests.
+- Database changes must be additive.
+- Do not add `npm` or JavaScript bundles.
+- Do not edit `src/agenticworkspace/_studio/` or `src/agenticworkspace/identity.py`.
 
 ## Pull requests
 
-- Keep a pull request focused on one change.
-- Describe what changed and why, and how you checked it. Use the pull request template in `.github/pull_request_template.md`.
-- Only Windows is supported. Say so if a change was verified only partly or not on every setup (for example WSL).
+- Keep each pull request to one change.
+- Say what changed, why, and how you checked it, using the pull request template.
+- Say what you could not verify, for example behavior in WSL.
 
 ## Reporting bugs and requesting features
 
-Open an issue with the templates in `.github/ISSUE_TEMPLATE/`. For a bug, include:
+Open an issue using one of the templates. For a bug, include:
 
 - what you did and what you expected
 - what happened instead
 - the app version, if you know it, and your Windows version
-- whether the project is in Windows or WSL
+- whether the project runs in Windows or WSL
 
 Do not paste tokens, passwords or private repository contents into an issue.
 

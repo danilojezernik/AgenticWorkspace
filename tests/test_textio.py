@@ -78,3 +78,23 @@ def test_atomic_leaves_no_tmp(tmp_path):
     tf = textio.read_text(f)
     textio.write_text(f, "y\n", tf, expect=tf.fingerprint)
     assert [p.name for p in tmp_path.iterdir()] == ["a.txt"]
+
+
+def test_is_text_matches_what_read_text_opens(tmp_path):
+    """The probe reads only the start of the file: text within the size limit, also UTF-16 with a BOM; not binary data,
+    a file over the limit or one that is gone."""
+    text, wide, binary = tmp_path / "a.txt", tmp_path / "w.txt", tmp_path / "b.bin"
+    text.write_text("čšž\n" * 10, encoding="utf-8")
+    wide.write_bytes(codecs.BOM_UTF16_LE + "čšž\n".encode("utf-16-le"))
+    binary.write_bytes(b"MZ\0\0" + b"x" * 100)
+    assert textio.is_text(text) and textio.is_text(wide)
+    assert not textio.is_text(binary)
+    assert not textio.is_text(text, max_bytes=10)
+    assert not textio.is_text(tmp_path / "ni.txt")
+    for path in (text, wide, binary):
+        try:
+            textio.read_text(path)
+            opens = True
+        except textio.NotText:
+            opens = False
+        assert textio.is_text(path) is opens

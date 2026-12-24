@@ -964,6 +964,9 @@
       "label": "while working",
       "tip": "Sent while working: Claude received it at the next step of the current work."
     },
+    "link": {
+      "gone": "This is no longer on disk: {name}"
+    },
     "code": {
       "lang_default": "code",
       "copy_aria": "Copy code",

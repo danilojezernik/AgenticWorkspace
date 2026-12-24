@@ -165,12 +165,18 @@ def project_path(rel: str) -> str:
 
 def reveal(ctx: ProjectContext, rel: str) -> None:
     """"Show in Explorer": an Explorer window of the parent folder with the item selected (the project root in its
-    parent folder; in WSL a UNC path). The command is a string because Explorer expects `/select,"path"` without quotes
-    around the whole argument; `"` is not allowed in a Windows path, so a quoted path is safe (also with spaces and
-    commas)."""
+    parent folder; in WSL a UNC path)."""
     path = _item_path(ctx, rel)
     if not _exists(path):
         raise SourceMissing(rel.rpartition("/")[2] or ctx.root.name)
+    reveal_path(path)
+
+
+def reveal_path(path: str | Path) -> None:
+    """An Explorer window of the parent folder with the item `path` selected. The item is only shown, never opened or
+    run, so this also serves a path the caller has checked but does not trust (a link in a chat reply, `chat.links`).
+    The command is a string because Explorer expects `/select,"path"` without quotes around the whole argument; `"` is
+    not allowed in a Windows path, so a quoted path is safe (also with spaces and commas)."""
     target = str(path).rstrip("\\") or str(path)        # a drive root "D:\": Explorer would read `\"` as a quote
     if '"' in target:
         raise FileOpError(t("fileops.reveal_failed"))

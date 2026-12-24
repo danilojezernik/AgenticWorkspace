@@ -5,20 +5,24 @@ from __future__ import annotations
 import difflib
 import html
 import json
+import logging
 import re
 import unicodedata
 from collections import OrderedDict
-from collections.abc import Collection
+from collections.abc import Collection, Mapping
 from html.parser import HTMLParser
 from pathlib import PureWindowsPath
-from urllib.parse import urlparse
+from urllib.parse import quote, unquote, urlparse
 
 import markdown2
 
 from agenticworkspace import i18n
+from agenticworkspace.chat import links
 from agenticworkspace.chat.model import Item
 from agenticworkspace.i18n import t, tn
 from agenticworkspace.ui.components import syntax
+
+log = logging.getLogger(__name__)
 
 MD_EXTRAS = ["fenced-code-blocks", "tables", "break-on-newline"]    # a line break stays (Claude writes line by line)
 _MD_TAGS = frozenset({"p", "br", "hr", "em", "strong", "b", "i", "del", "s", "code", "pre", "blockquote", "ul", "ol",
@@ -371,24 +375,122 @@ def asks_user(text: str) -> bool:
 # --- Markdown of a reply ------------------------------------------------------------------------------------------
 def _http_url(url: str | None) -> str | None:
     url = (url or "").strip()
-    p = urlparse(url)
+    try:
+        p = urlparse(url)
+    except ValueError:      # a host `urlparse` refuses: `http://[::1` (no closing bracket), `http://[name]/`
+        return None
     return url if p.scheme in ("http", "https") and p.netloc else None
 
 
-class _MdClean(HTMLParser):
-    """Of the markdown2 output keeps only Markdown tags without attributes (a link only with an http(s) `href`); an
-    image becomes a link (WebView would load it itself — data leaking in the image URL), everything else only text."""
+PATH_HREF = "#awp:"             # address of a path link: the candidate text, percent-encoded (never a real address)
+LINK_CANDIDATES_MAX = 200       # this many path candidates of one text go to the disk check
+_LEAD = "([{«»\"'„“‘"           # punctuation around a word in running text stays outside the link
+_TRAIL = ".,;:!?)]}«»\"'”’…"
+_PAIRS = {")": "(", "]": "[", "}": "{"}     # a closing bracket stays when the word has its opening one
+_WORD = re.compile(r"\S+")
+_NAME_EXT = re.compile(r"[\w.\-]+\.(?=\d*[^\W\d_])\w{1,8}")     # `README.md`, `app.log`; not `3.14` or `v1.2`
+_ANY_FOLDER = "C:\\"            # `links.local_path` needs a folder; here only the form of the text is asked
 
-    def __init__(self) -> None:
+
+def link_candidate(uri: object) -> str | None:
+    """The candidate text a path link's address carries; None = another address (a web link)."""
+    if not isinstance(uri, str) or not uri.startswith(PATH_HREF):
+        return None
+    return unquote(uri[len(PATH_HREF):]) or None
+
+
+def _path_like(text: str, *, running_text: bool) -> bool:
+    """Text with the form of a local path (worth a disk check). In running text only a word with a folder separator or
+    a name with an extension; in inline code and in a link address anything in one piece — text with a space needs a
+    separator (`git status` is a command)."""
+    separated = "/" in text or "\\" in text
+    if running_text:
+        if not separated and _NAME_EXT.fullmatch(links.split_line(text)[0]) is None:     # `app.py:12` is a name too
+            return False
+    elif " " in text and not separated:
+        return False
+    return links.local_path(text, _ANY_FOLDER) is not None
+
+
+class _MdClean(HTMLParser):
+    """Of the markdown2 output keeps only Markdown tags without attributes; an image becomes a link (WebView would load
+    it itself — data leaking in the image URL), everything else only text.
+
+    Links: a web address (http(s) only) written as a Markdown link, as a word in the text or as inline code; and a
+    local path in the same three places — but only one the caller has found on disk (`found`), with an address that
+    carries the candidate's text (`PATH_HREF`), never the path. Every path candidate goes to `seen`, so the caller
+    knows what to check. No links in code blocks or inside another link; a Markdown link that leads nowhere shows as
+    plain text."""
+
+    def __init__(self, found: Mapping[str, links.Target | None] | None = None, seen: set[str] | None = None) -> None:
         super().__init__(convert_charrefs=True)
         self.out: list[str] = []
+        self.found = found or {}
+        self.seen = seen
         self._skip = 0
+        self._pre = 0                       # depth of code blocks
+        self._anchors: list[bool] = []      # open `<a>` of the source: whether it became a link
+        self._code: list[str] | None = None     # the text of the inline code being read
+
+    def _open(self, text: str, *, running_text: bool = False, web: bool = True) -> str | None:
+        """The opening tag of a link for text that is a web address or a checked path; None = not a link."""
+        if web and text.startswith(("http://", "https://")):
+            url = _http_url(text)
+            return f'<a href="{html.escape(url)}">' if url else None
+        if not _path_like(text, running_text=running_text):
+            return None
+        if self.seen is not None and len(self.seen) < LINK_CANDIDATES_MAX:
+            self.seen.add(text)
+        target = self.found.get(text)
+        if target is None:
+            return None
+        return (f'<a class="aw-chat-path" href="{PATH_HREF}{quote(text, safe="")}" '
+                f'title="{html.escape(target.path)}">')
+
+    @staticmethod
+    def _core(token: str) -> tuple[int, int]:
+        """Where a word starts and ends without the punctuation around it. A closing bracket that has its opening one
+        in the word belongs to it (`…/A_(b)`, `http://[::1]`). Linear — each kind of bracket is counted once: a reply
+        is drawn on the interface loop, and a wall of brackets in it must not stop the app."""
+        start = len(token) - len(token.lstrip(_LEAD))
+        end = len(token)
+        counts: dict[str, int] = {}
+        while end > start and token[end - 1] in _TRAIL:
+            closing = token[end - 1]
+            opening = _PAIRS.get(closing)
+            if opening is not None:
+                for ch in (opening, closing):
+                    if ch not in counts:
+                        counts[ch] = token.count(ch, start, end)
+                if counts[opening] >= counts[closing]:
+                    break
+                counts[closing] -= 1
+            end -= 1
+        return start, end
+
+    def _linked(self, data: str) -> str:
+        """Running text with its web addresses and checked paths as links."""
+        out: list[str] = []
+        done = 0
+        for word in _WORD.finditer(data):
+            token = word.group()
+            start, end = self._core(token)
+            core = token[start:end]
+            tag = self._open(core, running_text=True) if core else None
+            if tag is None:
+                continue
+            at = word.start() + start
+            out.append(html.escape(data[done:at], quote=False))
+            out.append(f"{tag}{html.escape(core, quote=False)}</a>")
+            done = at + len(core)
+        out.append(html.escape(data[done:], quote=False))
+        return "".join(out)
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag in _MD_DROP:
             self._skip += 1
             return
-        if self._skip:
+        if self._skip or self._code is not None:
             return
         a = dict(attrs)
         if tag == "img":
@@ -397,28 +499,81 @@ class _MdClean(HTMLParser):
             self.out.append(f'<a href="{html.escape(href)}">{label}</a>' if href else label)
         elif tag == "a":
             href = _http_url(a.get("href"))
-            self.out.append(f'<a href="{html.escape(href)}">' if href else "<a>")
+            address = a.get("href") or ""
+            opening = (f'<a href="{html.escape(href)}">' if href
+                       else self._open(unquote(address), web=False) if address.strip("#") else None)
+            self._anchors.append(opening is not None)
+            self.out.append(opening or "")
+        elif tag == "code" and not self._pre:
+            self._code = []
         elif tag == "ol" and (a.get("start") or "").isdigit():
             self.out.append(f'<ol start="{a["start"]}">')
         elif tag in _MD_TAGS:
+            self._pre += tag == "pre"
             self.out.append(f"<{tag} />" if tag in _MD_VOID else f"<{tag}>")
 
     def handle_endtag(self, tag: str) -> None:
         if tag in _MD_DROP:
             self._skip = max(0, self._skip - 1)
-        elif not self._skip and tag in _MD_TAGS and tag not in _MD_VOID:
+        elif self._skip:
+            return
+        elif self._code is not None:
+            if tag == "code":
+                text, self._code = "".join(self._code), None
+                code = f"<code>{html.escape(text, quote=False)}</code>"
+                opening = None if self._anchors else self._open(text)       # nothing links inside a source link
+                self.out.append(f"{opening}{code}</a>" if opening else code)
+        elif tag == "a":
+            if self._anchors and self._anchors.pop():
+                self.out.append("</a>")
+        elif tag in _MD_TAGS and tag not in _MD_VOID:
+            self._pre = max(0, self._pre - (tag == "pre"))
             self.out.append(f"</{tag}>")
 
     def handle_data(self, data: str) -> None:
-        if not self._skip:
+        if self._skip:
+            return
+        if self._code is not None:
+            self._code.append(data)
+        elif self._pre or self._anchors:
+            # also the text of a Markdown link that led nowhere: `[README.md](missing/README.md)` names another file
+            # than the `README.md` its text would find
             self.out.append(html.escape(data, quote=False))
+        else:
+            self.out.append(self._linked(data))
 
 
-def md_html(text: str) -> str:
+class _Markdown(markdown2.Markdown):
+    """markdown2 whose safe mode keeps the address of a link. The original swaps every address it does not know for
+    `#` — `C:\\x\\a.py`, `file:///…`, `a b.md` — so a path in a Markdown link would never be seen. The allow list is
+    `_MdClean`: it writes a link only for an http(s) address or a checked path and never copies the address itself."""
+
+    _safe_href = re.compile("")         # matches every address
+
+
+def md_html(text: str, found: Mapping[str, links.Target | None] | None = None, seen: set[str] | None = None) -> str:
     """Markdown of a reply → safe HTML. A reply is untrusted input (prompt injection from files or the web): raw HTML
-    shows as text (`safe_mode`, as in the terminal), and the output also goes through an allow list of tags."""
-    raw = markdown2.markdown(text, extras=MD_EXTRAS, safe_mode="escape")
-    clean = _MdClean()
-    clean.feed(str(raw))
-    clean.close()
-    return "".join(clean.out)
+    shows as text (`safe_mode`, as in the terminal), and the output also goes through an allow list of tags. `found`:
+    the path candidates checked on disk (`chat.links.resolve`) — those with a target become links; `seen` collects the
+    candidates of this text (see `_MdClean`)."""
+    try:
+        raw = _Markdown(extras=MD_EXTRAS, safe_mode="escape").convert(text)
+        clean = _MdClean(found, seen)
+        clean.feed(str(raw))
+        clean.close()
+        return "".join(clean.out)
+    except Exception:
+        # Markdown is a third-party parser fed untrusted text, and a chat is drawn again at every start: a reply it
+        # trips on must not take the page with it — it shows as plain text
+        log.exception("a reply could not be drawn as Markdown; it is shown as plain text")
+        return "<p>" + html.escape(text, quote=False).replace("\n", "<br />") + "</p>"
+
+
+def path_candidates(text: str) -> set[str]:
+    """The path candidates of a whole reply (of its text, not of its code blocks) — for a caller that checks them on
+    disk before it draws the reply, because it draws it only once."""
+    seen: set[str] = set()
+    for kind, _lang, part in split_blocks(text):
+        if kind == "md":
+            md_html(part, seen=seen)
+    return seen

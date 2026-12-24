@@ -1,7 +1,8 @@
 /* Chat tab (DESIGN §4.4a): at the bottom the list follows new messages; while the user reads older ones the position
    does not move and "Latest message" shows (like "To bottom" in the terminal). The jump is instant (no animations,
    §9).
-   Links in replies never open in the app window: the server checks them and opens them in the browser.
+   Links in replies never open in the app window: the server checks them and opens a web address in the browser, a
+   path it has found on disk in the editor or in File Explorer.
    Ctrl+V with an image in the input: the image (shrunk if needed) is sent to the address of the tab's hidden uploader;
    the server (ChatTab._on_image) saves it, attaches it to the next message and with `token` inserts the image label
    ("[Image n]") at the caret position of the paste (like "[Image #1]" in Claude Code). Local, no dependencies. */
@@ -50,23 +51,38 @@
     var ro = new ResizeObserver(changed);
     ro.observe(list);
     if (list.firstElementChild) ro.observe(list.firstElementChild);
+    links((list.closest && list.closest(".aw-chatpanel")) || list, listId);
+    toBottom(list);
+  }
+
+  /* Links of the whole chat panel — the replies in the list and the side answer (/btw) beside it: a click sends the
+     address to the server (`aw_link` of the list's element) and never navigates. Once per panel: when the tab moves to
+     another group the list may be drawn anew in a panel that already listens — the event leaves from the list that is
+     in the page at the click.
+     The list is a plain element, so it has no Vue `$emit`: the server's listener is a DOM listener and the address
+     goes as a property of a DOM event (`uri` — the only one the server asks for). */
+  function links(scope, listId) {
+    if (scope.awLinks) return;
+    scope.awLinks = true;
     function link(e) {
       var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
-      return a && list.contains(a) ? a : null;
+      return a && scope.contains(a) ? a : null;
     }
     function open(e) {
       var a = link(e);
       if (!a) return;
       e.preventDefault();
-      var c = window.getElement ? window.getElement(listId) : null;
-      if (c && c.$emit) c.$emit("aw_link", {uri: a.getAttribute("href")});
+      var list = el(listId);
+      if (!list) return;
+      var ev = new CustomEvent("aw_link");
+      ev.uri = a.getAttribute("href");
+      list.dispatchEvent(ev);
     }
-    list.addEventListener("click", open);
+    scope.addEventListener("click", open);
     /* A middle click would open a new WebView2 window; the right click stays (context menu). */
-    list.addEventListener("auxclick", function (e) { if (e.button === 1) open(e); });
+    scope.addEventListener("auxclick", function (e) { if (e.button === 1) open(e); });
     /* A dragged link dropped into the window would navigate it away from the app. */
-    list.addEventListener("dragstart", function (e) { if (link(e)) e.preventDefault(); });
-    toBottom(list);
+    scope.addEventListener("dragstart", function (e) { if (link(e)) e.preventDefault(); });
   }
 
   /* Click on "Latest message": to the bottom and follow again. */

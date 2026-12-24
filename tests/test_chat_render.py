@@ -1,9 +1,12 @@
 """Pure helpers of chat rendering: action labels, outcome, duration, change counts, grouping, code blocks."""
 import re
+import time
+from urllib.parse import quote
 
 import pytest
 
 from agenticworkspace import i18n
+from agenticworkspace.chat.links import Target
 from agenticworkspace.chat.model import Item
 from agenticworkspace.ui.components import chat_render as render
 from agenticworkspace.ui.components import syntax
@@ -293,3 +296,168 @@ def test_permission_preview_reveals_hidden_chars_before_highlighting():
     out = permission_preview_html(edit_item)
     assert "⟨U+200B⟩b" in _visible(out) and "​" not in out
     assert permission_preview_html(Item("p3", "permission", tool="Bash", input={"command": "ls"})) == ""
+
+
+# --- links in a reply ------------------------------------------------------------------------------------------------
+APP = Target(r"C:\P\src\app.py", False, 12)
+DOCS = Target(r"C:\P\docs\specs", True)
+
+
+def test_md_html_links_a_plain_web_address():
+    html = render.md_html("Glej https://example.com/a?b=1&c=2, potem (https://example.org/wiki/A_(b)) in konec.")
+    assert '<a href="https://example.com/a?b=1&amp;c=2">https://example.com/a?b=1&amp;c=2</a>,' in html
+    assert '(<a href="https://example.org/wiki/A_(b)">https://example.org/wiki/A_(b)</a>)' in html
+
+
+def test_md_html_links_a_web_address_in_inline_code():
+    html = render.md_html("Odpri `http://localhost:3000/` in poženi `git status`.")
+    assert '<a href="http://localhost:3000/"><code>http://localhost:3000/</code></a>' in html
+    assert "<code>git status</code>" in html and html.count("<a ") == 1
+
+
+def test_md_html_links_only_checked_paths():
+    """A path becomes a link only once the caller has found it on disk; what looks like one but is not (`ui.html`)
+    stays text. `seen` collects what the caller should check."""
+    text = "Zapisal `src/app.py:12`, glej tudi `ui.html` in mapo docs/specs ter README.md."
+    seen: set[str] = set()
+    assert "<a" not in render.md_html(text, {}, seen)
+    assert seen == {"src/app.py:12", "ui.html", "docs/specs", "README.md"}
+    html = render.md_html(text, {"src/app.py:12": APP, "ui.html": None, "docs/specs": DOCS,
+                                 "README.md": Target(r"C:\P\README.md", False)})
+    assert ('<a class="aw-chat-path" href="#awp:src%2Fapp.py%3A12" title="C:\\P\\src\\app.py">'
+            "<code>src/app.py:12</code></a>") in html
+    assert "<code>ui.html</code>" in html and "ui.html</code></a>" not in html
+    assert '<a class="aw-chat-path" href="#awp:docs%2Fspecs" title="C:\\P\\docs\\specs">docs/specs</a>' in html
+    assert 'title="C:\\P\\README.md">README.md</a>.' in html
+
+
+def test_md_html_markdown_link_to_a_file():
+    seen: set[str] = set()
+    html = render.md_html("[app.py](src/app.py#L12), [s presledkom](src/a%20b.py), [mrtva](ni/tega.py) in "
+                          "[tudi mrtva](C:\\x\\a.txt)", {"src/app.py#L12": APP, "src/a b.py": APP}, seen)
+    assert '<a class="aw-chat-path" href="#awp:src%2Fapp.py%23L12" title="C:\\P\\src\\app.py">app.py</a>' in html
+    assert 'href="#awp:src%2Fa%20b.py"' in html and ">s presledkom</a>" in html
+    assert seen == {"src/app.py#L12", "src/a b.py", "ni/tega.py", "C:\\x\\a.txt"}
+    # a link that leads nowhere is plain text, not an underlined word without an action
+    assert "mrtva" in html and "tudi mrtva" in html and html.count("<a") == 2 and html.count("</a>") == 2
+
+
+def test_md_html_no_path_links_in_code_blocks_or_inside_links():
+    html = render.md_html("    src/app.py\n\n[src/app.py](https://example.com/) `src/app.py`", {"src/app.py": APP})
+    assert "<pre><code>src/app.py" in html
+    assert '<a href="https://example.com/">src/app.py</a>' in html
+    assert html.count("<a ") == 2 and html.count('class="aw-chat-path"') == 1
+
+
+def test_md_html_punctuation_around_a_path_stays_outside_the_link():
+    found = {"src/app.py": APP, "C:/P/a.txt": Target(r"C:\P\a.txt", False)}
+    html = render.md_html("(glej src/app.py), »C:/P/a.txt«. Vrstica src/app.py: tukaj.", found)
+    assert "(glej <a " in html and ">src/app.py</a>)," in html
+    assert "»<a " in html and ">C:/P/a.txt</a>«." in html
+    assert ">src/app.py</a>: tukaj." in html
+
+
+def test_md_html_path_link_is_escaped():
+    html = render.md_html("`a&b's.txt`", {"a&b's.txt": Target(r"C:\P\a&b's.txt", False)})
+    assert 'href="#awp:a%26b%27s.txt"' in html
+    assert 'title="C:\\P\\a&amp;b&#x27;s.txt"' in html
+    assert "<code>a&amp;b's.txt</code></a>" in html
+
+
+def test_md_html_ordinary_words_are_not_candidates():
+    """Only what has the shape of a path is checked on disk: a folder separator, or a name with an extension."""
+    seen: set[str] = set()
+    render.md_html("Navaden stavek, npr. in/ali 3.14 v1.2 itd. ter `x = 1`, `git status` in `mapa z/a b.txt`. "
+                   "Tudi <b>https://example.com</b> ni pot.", {}, seen)
+    assert seen == {"in/ali", "mapa z/a b.txt"}
+
+
+def test_md_html_candidates_are_bounded():
+    seen: set[str] = set()
+    text = " ".join(f"a{n}/b.txt" for n in range(render.LINK_CANDIDATES_MAX + 50))
+    html = render.md_html(text, {f"a{render.LINK_CANDIDATES_MAX + 10}/b.txt": APP}, seen)
+    assert len(seen) == render.LINK_CANDIDATES_MAX
+    assert html.count("<a ") == 1          # a checked path past the limit is still a link
+
+
+def test_link_candidate_reads_only_path_addresses():
+    assert render.link_candidate("#awp:src%2Fapp.py%3A12") == "src/app.py:12"
+    for other in ("https://example.com/", "#", "#drugo", "awp:src", None, 7):
+        assert render.link_candidate(other) is None
+
+
+def test_path_candidates_of_a_whole_reply():
+    """What a caller checks on disk before it draws a reply only once (the side answer): the candidates of its text,
+    not of its code blocks."""
+    text = "Glej `src/app.py:12`.\n\n```python\nopen('skrito/a.py')\n```\n\nIn docs/specs."
+    assert render.path_candidates(text) == {"src/app.py:12", "docs/specs"}
+
+
+@pytest.mark.parametrize(("target", "candidate"), [
+    ("C:\\P\\src\\app.py", "C:\\P\\src\\app.py"), ("C:/P/src/app.py", "C:/P/src/app.py"),
+    ("file:///C:/P/src/app.py", "file:///C:/P/src/app.py"), ("~\\a.txt", "~\\a.txt"),
+    ("%APPDATA%\\a.txt", "%APPDATA%\\a.txt"), ("src\\app.py", "src\\app.py"), ("docs/my file.md", "docs/my file.md"),
+    ("/c/P/src/app.py", "/c/P/src/app.py"), ("src/app.py#L12", "src/app.py#L12"),
+])
+def test_md_html_markdown_link_takes_every_form_of_a_path(target, candidate):
+    """markdown2's safe mode would swap every address but a relative one with "/" for `#`."""
+    seen: set[str] = set()
+    assert "<a" not in render.md_html(f"[ime]({target})", {}, seen) and seen == {candidate}
+    html = render.md_html(f"[ime]({target})", {candidate: APP})
+    assert (f'<a class="aw-chat-path" href="#awp:{quote(candidate, safe="")}" title="C:\\P\\src\\app.py">ime</a>'
+            in html)
+
+
+@pytest.mark.parametrize("target", ["javascript:alert(1)", "vbscript:x", "data:text/html,x", "ms-settings:",
+                                    "\\\\server\\share\\a.txt", "//server/share/a.txt", "C:a.txt", "#", ""])
+def test_md_html_markdown_link_to_anything_else_is_plain_text(target):
+    """The address of a Markdown link reaches the cleaner as written (`_Markdown`): it writes a link only for an
+    http(s) address or a checked path — never the address itself."""
+    seen: set[str] = set()
+    html = render.md_html(f"[klik]({target})", {target: APP}, seen)
+    assert "<a" not in html and "klik" in html and seen == set()
+
+
+def test_md_html_text_of_a_dead_markdown_link_is_not_linked_on_its_own():
+    """`[README.md](docs/missing/README.md)` names another file than the `README.md` in the chat's folder."""
+    found = {"README.md": Target("C:\\P\\README.md", False)}
+    html = render.md_html("[README.md](docs/missing/README.md) in [`README.md`](docs/missing/x.md)", found)
+    assert "<a" not in html and html.count("README.md") == 2
+
+
+def test_md_html_bare_name_with_a_line_is_a_candidate_in_running_text():
+    seen: set[str] = set()
+    html = render.md_html("Glej app.py:12 in app.py#L3, ne pa 12:30 ali v1.2:3.", {"app.py:12": APP}, seen)
+    assert seen == {"app.py:12", "app.py#L3"}
+    assert ">app.py:12</a> in" in html
+
+
+@pytest.mark.parametrize("text", ["Glej http://[::1 tukaj", "Pišem http://[", "`http://[strežnik]/`", "http://a℀b/"])
+def test_md_html_survives_a_web_address_it_cannot_parse(text):
+    """`urlparse` raises on such a host. The reply is still drawn — a chat is drawn again at every start, so one
+    reply must not be able to take the project's page with it."""
+    assert "<a " not in render.md_html(text)
+
+
+def test_md_html_keeps_the_bracket_of_an_ipv6_address():
+    html = render.md_html("Odpri http://[::1]:8000/a ali (http://[::1]).")
+    assert '<a href="http://[::1]:8000/a">http://[::1]:8000/a</a>' in html
+    assert '(<a href="http://[::1]">http://[::1]</a>).' in html
+
+
+def test_md_html_shows_plain_text_when_drawing_fails(monkeypatch):
+    """Markdown is a third-party parser fed untrusted text: whatever it trips on, the reply shows as plain text."""
+    def boom(self, data):
+        raise RuntimeError("parser")
+
+    monkeypatch.setattr(render._MdClean, "feed", boom)
+    assert render.md_html("a <b>\nc & d") == "<p>a &lt;b&gt;<br />c &amp; d</p>"
+
+
+def test_trimming_punctuation_around_a_word_is_linear():
+    """A wall of brackets in a reply must not freeze the app (it is drawn on the interface loop at every flush)."""
+    clean = render._MdClean({}, None)
+    start = time.perf_counter()
+    clean.feed("<p>x" + ")" * 300_000 + " in " + "]" * 300_000 + "</p>")      # half a minute when quadratic
+    clean.close()
+    assert time.perf_counter() - start < 5

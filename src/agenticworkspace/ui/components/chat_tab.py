@@ -20,15 +20,16 @@ from html import escape
 from pathlib import Path
 from typing import Any
 
-from nicegui import helpers, run, ui
+from nicegui import background_tasks, helpers, run, ui
 
 from agenticworkspace import events
-from agenticworkspace.chat import backend, history
+from agenticworkspace.chat import backend, history, links
 from agenticworkspace.chat import session as chats
 from agenticworkspace.chat.model import Item
 from agenticworkspace.chat.session import ALL_MODE, PROJECT_NOTE, SESSION_NOTE, ChatSession
 from agenticworkspace.core import images as img
 from agenticworkspace.i18n import t, tn
+from agenticworkspace.projects import fileops
 from agenticworkspace.terminal import paste
 from agenticworkspace.ui.components import browser, chat_context, theme, toast
 from agenticworkspace.ui.components import chat_render as render
@@ -393,12 +394,22 @@ def tail_start(items: list[Item]) -> int:
 
 
 class ChatTab(_TabBase):
-    """A middle tab for one chat (`ChatSession`). `on_diff(file_path)` opens the existing diff tab."""
+    """A middle tab for one chat (`ChatSession`). `on_diff(file_path)` opens the existing diff tab. `on_open(path,
+    line)` opens a file a reply links to in the editor and says whether it took it (a file it does not take, and a tab
+    without it, shows the file in Explorer)."""
 
     def __init__(self, chat: ChatSession, tabs: ui.tabs, panels: ui.tab_panels, on_close: Callable[[ChatTab], Any],
-                 on_diff: Callable[[str], Awaitable[None]]) -> None:
+                 on_diff: Callable[[str], Awaitable[None]],
+                 on_open: Callable[[str, int | None], Awaitable[bool]] | None = None) -> None:
         self.chat = chat
         self.on_diff = on_diff
+        self.on_open = on_open
+        self.links: dict[str, links.Target | None] = {}     # path candidates of the replies, checked on disk
+        self._cands: dict[str, set[str]] = {}       # drawn reply → its path candidates (`render.md_html`)
+        self._resolving = False                     # a disk check of candidates runs (one at a time)
+        self._links_epoch = 0                       # grows when a reply ends: an older check may be out of date
+        self._aside_seq = 0                         # grows with every side question and `/clear` (who owns the box)
+        self._was_active = chat.active              # for the end of a reply (`refresh`)
         self._dirty: set[str] = set()
         self._rows: dict[str, ui.element] = {}
         self._open: set[str] = set()            # expanded lines (stay expanded on a redraw)
@@ -458,7 +469,8 @@ class ChatTab(_TabBase):
                         self.more_btn.set_visibility(self._split > 0)
                         self.older = ui.element("div").classes("aw-chat-older")
                         self._build_empty()
-                self.list.on("aw_link", self._on_link)
+                # a DOM event from `assets/chat.js` (a plain element has no `$emit`): only its `uri` comes over
+                self.list.on("aw_link", self._on_link, args=["uri"])
                 self.jump = ui.button(t("chat.tab.jump"), icon="arrow_downward", color=None) \
                     .classes("aw-btn aw-chat-jump").props("no-caps").mark("chat-to-bottom")
                 self.jump.on("click", js_handler=f"() => window.awChat.jump({self.list.id}, {self.jump.id})")
@@ -592,6 +604,13 @@ class ChatTab(_TabBase):
         self._live_paint()
         self._paint_ask()
         self._paint_context()
+        active = self.chat.active
+        if self._was_active and not active:
+            # the reply ended: what was not on disk during it may be there now (a file the reply itself made)
+            self.links = {cand: target for cand, target in self.links.items() if target is not None}
+            self._links_epoch += 1
+            self._resolve_links()
+        self._was_active = active
 
     def _paint_context(self) -> None:
         """The label "Context N % · used/window" (from 80 % a warning colour and icon); hidden without a measurement."""
@@ -760,6 +779,7 @@ class ChatTab(_TabBase):
         if await self.chat.clear_context():
             self.input.set_value("")
             self.aside.set_visibility(False)        # the side answer is about the previous context
+            self._aside_seq += 1                    # … also one whose paths are still being checked (`_ask_aside`)
 
     # --- side question (/btw) ---------------------------------------------------------------------------------------
     async def _ask_aside(self, question: str) -> None:
@@ -770,6 +790,7 @@ class ChatTab(_TabBase):
             return
         self.input.set_value("")
         self._recall_pos, self._recalled = -1, None
+        self._aside_seq += 1
         self._paint_aside(question)
         try:
             answer = await self.chat.side_question(question)
@@ -777,7 +798,16 @@ class ChatTab(_TabBase):
             if not self._disposed:
                 self._paint_aside(question, error=str(exc))
             return
-        if not self._disposed:
+        if self._disposed:
+            return
+        # The box is drawn once (a second draw would be read out again), so its paths are checked on disk first — also
+        # those this tab remembers as "not there": they may be there by now. The check may take a while (a sleeping
+        # disk); a `/clear` or a newer side question in that time owns the box.
+        seq = self._aside_seq
+        unknown = {cand for cand in render.path_candidates(answer) if self.links.get(cand) is None}
+        if unknown:
+            await self._check(unknown)
+        if not self._disposed and seq == self._aside_seq:
             self._paint_aside(question, answer=answer)
 
     def _paint_aside(self, question: str, *, answer: str | None = None, error: str | None = None) -> None:
@@ -906,10 +936,72 @@ class ChatTab(_TabBase):
         await self.chat.set_effort(effort)
 
     async def _on_link(self, e) -> None:
-        """A link in a reply (`assets/chat.js`): only http(s), in the system browser."""
-        url = link_url(e.args.get("uri") if isinstance(e.args, dict) else None)
+        """A link in a reply (`assets/chat.js`): a web address (only http(s)) opens in the system browser, a path in
+        the editor or in Explorer. The address of a path link carries only the candidate's text; the target comes from
+        `links` — what this tab has checked on disk itself — so a forged address opens nothing."""
+        uri = e.args.get("uri") if isinstance(e.args, dict) else None
+        cand = render.link_candidate(uri)
+        if cand is not None:
+            target = self.links.get(cand)
+            if target is not None:
+                await self._open_path(cand, target)
+            return
+        url = link_url(uri)
         if url:
             await browser.open_url(url)
+
+    async def _open_path(self, cand: str, target: links.Target) -> None:
+        """Opens a checked target as it is now: a file in the editor when `on_open` takes it; a folder and every other
+        file (outside the project, binary, too large) is shown in Explorer. Nothing is ever started."""
+        now = await run.io_bound(links.recheck, target)
+        if now is None:
+            self.links[cand] = None
+            self._dirty.update(item_id for item_id, cands in self._cands.items() if cand in cands)
+            name = target.path.rpartition("\\")[2] or target.path       # the root of a drive has no name
+            toast.notify(t("chat.link.gone", name=name), type="warning", caption=target.path)
+            return
+        if not now.is_dir and self.on_open is not None and await self.on_open(now.path, now.line):
+            return
+        try:
+            await run.io_bound(fileops.reveal_path, now.path)
+        except fileops.FileOpError as exc:
+            toast.notify(str(exc), type="warning")
+        except OSError as exc:
+            toast.notify(t("tree.reveal_failed", error=exc.strerror or exc), type="negative")
+
+    def _resolve_links(self) -> None:
+        """Sends the path candidates of the drawn replies that are not checked yet to the disk check (one check at a
+        time; what is drawn meanwhile goes in its next round)."""
+        if self._resolving or self._disposed:
+            return
+        if any(cand not in self.links for cands in self._cands.values() for cand in cands):
+            self._resolving = True
+            background_tasks.create(self._resolve(), name="chat-links")
+
+    async def _resolve(self) -> None:
+        try:
+            while not self._disposed:
+                unknown = {cand for cands in self._cands.values() for cand in cands if cand not in self.links}
+                if not unknown or not await self._check(unknown):
+                    break
+        finally:
+            self._resolving = False
+
+    async def _check(self, cands: set[str]) -> bool:
+        """Checks path candidates on disk and keeps the answers in `links`; a reply in the list with a new target is
+        drawn again by the next `_flush`. In a thread: a sleeping disk must not stop the interface. False = the app is
+        shutting down."""
+        epoch = self._links_epoch
+        found = await run.io_bound(links.resolve, cands, self.chat.cwd)
+        if found is None:
+            return False
+        if epoch != self._links_epoch:
+            # a reply ended while the disk was read: "nothing there" may be out of date, it is asked again
+            found = {cand: target for cand, target in found.items() if target is not None}
+        self.links.update(found)
+        hits = {cand for cand, target in found.items() if target is not None}
+        self._dirty.update(item_id for item_id, drawn in self._cands.items() if drawn & hits)
+        return True
 
     # --- drawing ----------------------------------------------------------------------------------------------------
     def _flush(self) -> None:
@@ -944,6 +1036,7 @@ class ChatTab(_TabBase):
         self._paint_ask()
         self._paint_also()
         self._paint_primary()
+        self._resolve_links()
 
     def _paint_primary(self) -> None:
         """DESIGN §2 (one filled button per view): of several waiting decision cards only the first one in the
@@ -1005,7 +1098,7 @@ class ChatTab(_TabBase):
         if item.kind == "user":
             self._user(item)
         elif item.kind == "text":
-            self._text(item.text)
+            self._text(item.text, item.id)
         elif item.kind == "thinking":
             self._row(item.id, "more_horiz", t("chat.thinking"), "", None,
                       lambda: ui.label(item.text).classes("aw-chat-think"))
@@ -1057,14 +1150,20 @@ class ChatTab(_TabBase):
             if at:
                 ui.label(at).classes("aw-chat-time")
 
-    def _text(self, text: str) -> None:
+    def _text(self, text: str, item_id: str | None = None) -> None:
+        """Markdown of a reply. A path is a link once it is found on disk (`links`); the candidates of a reply in the
+        list (`item_id`) are kept, so they get checked and the reply is drawn again with what was found."""
+        seen: set[str] = set()
         with ui.element("div").classes("aw-chat-msg"):
             for kind, lang, part in render.split_blocks(text):
                 if kind == "md":
                     # drawn on the server (render.md_html): raw HTML and images from a reply never reach the WebView
-                    ui.html(render.md_html(part), sanitize=False).classes("nicegui-markdown aw-chat-md")
+                    ui.html(render.md_html(part, self.links, seen), sanitize=False) \
+                        .classes("nicegui-markdown aw-chat-md")
                 else:
                     self._code(lang, part)
+        if item_id is not None:
+            self._cands[item_id] = seen
 
     def _code(self, lang: str, code: str) -> None:
         with ui.element("div").classes("aw-chat-code"):

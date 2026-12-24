@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import os
 import time
 from pathlib import PureWindowsPath
 from typing import TYPE_CHECKING
@@ -10,7 +11,9 @@ from typing import TYPE_CHECKING
 from nicegui import run
 
 from agenticworkspace import settings
+from agenticworkspace.chat import links
 from agenticworkspace.chat import session as chats
+from agenticworkspace.core import images, sqlitedb, textio
 from agenticworkspace.git import status as gitstatus
 from agenticworkspace.i18n import t
 from agenticworkspace.projects import fileops
@@ -327,7 +330,7 @@ class CentreTabs:
         tab = self.chats.get(key)
         if tab is None:
             tab = ChatTab(chat, *self.ws.chrome.groups.host(gid), on_close=self._close_chat_tab,
-                          on_diff=self.open_chat_diff)
+                          on_diff=self.open_chat_diff, on_open=self.open_chat_file)
             self.chats[key] = tab
             self.ws.chrome.groups.register(key, gid)
         if activate:
@@ -415,6 +418,35 @@ class CentreTabs:
         """The state of some chat changed: "done" on a visible tab is seen, the status bar."""
         self.mark_chats_seen()
         self.update_status()
+
+    async def open_chat_file(self, path: str, line: int | None) -> bool:
+        """A link to a file in a chat reply: the editor on its line, the file shown in the tree. False = not for the
+        editor (outside the project, binary, too large) — the chat tab shows such a file in Explorer."""
+        rel = await run.io_bound(self._editor_rel, path)
+        if rel is None:
+            return False
+        await self.open_found(rel, line)
+        return rel in self.editors
+
+    def _editor_rel(self, path: str) -> str | None:
+        """The project file at `path` as the editor names it: relative, with the names as they are on disk (`SRC/A.py`
+        is `src/a.py` — one tab per file). None = outside the project, or nothing the editor shows (text, an image, an
+        SQLite database). Reads the disk."""
+        ctx = self.ws.ctx
+        rel = links.inside(str(ctx.root), path)
+        if rel is None:
+            return None
+        try:
+            file = project_tree.safe_join(ctx, rel)
+            rel = links.inside(os.path.realpath(ctx.root), os.path.realpath(file))
+            if images.kind_for(file.name) is not None:
+                # an image over the preview limit the editor would only offer to another program
+                shows = os.stat(file).st_size <= images.MAX_BYTES
+            else:
+                shows = textio.is_text(file) or sqlitedb.is_sqlite(file)
+        except (ValueError, OSError):
+            return None
+        return rel if rel is not None and shows else None
 
     async def open_chat_diff(self, file_path: str) -> None:
         """"Diffs" when editing in a chat: the existing diff tab for the file from the Git state."""

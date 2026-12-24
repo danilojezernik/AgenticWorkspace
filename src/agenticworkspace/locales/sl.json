@@ -1022,6 +1022,9 @@
       "label": "med delom",
       "tip": "Poslano med delom: Claude ga je dobil ob naslednjem koraku tekočega dela."
     },
+    "link": {
+      "gone": "Tega ni več na disku: {name}"
+    },
     "code": {
       "lang_default": "koda",
       "copy_aria": "Kopiraj kodo",

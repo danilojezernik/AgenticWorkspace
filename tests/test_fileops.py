@@ -397,3 +397,18 @@ def test_reveal_missing_or_outside_project(ctx, monkeypatch) -> None:
     with pytest.raises(ValueError):
         fileops.reveal(ctx, "../zunaj.txt")
     assert commands == []
+
+
+def test_reveal_path_selects_any_local_item(monkeypatch) -> None:
+    """An item outside a project (a link in a chat reply): the same Explorer command — the item is shown, never opened
+    or run."""
+    commands: list[object] = []
+    monkeypatch.setattr(fileops, "subprocess", types.SimpleNamespace(Popen=lambda cmd, **_: commands.append(cmd)))
+    monkeypatch.setenv("SYSTEMROOT", r"C:\Windows")
+    exe = r'"C:\Windows\explorer.exe"'
+    fileops.reveal_path(r"C:\Users\ana\poročilo, v2.pdf")
+    fileops.reveal_path("D:\\")
+    assert commands == [rf'{exe} /select,"C:\Users\ana\poročilo, v2.pdf"', f'{exe} /select,"D:"']
+    with pytest.raises(fileops.FileOpError):
+        fileops.reveal_path('C:\\a"b')
+    assert len(commands) == 2

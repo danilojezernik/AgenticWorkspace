@@ -1,63 +1,80 @@
 # AgenticWorkspace
 
-![AgenticWorkspace: a Claude Code session, Git changes and the merge tool](docs/images/agenticworkspace-3200x1800.png)
+AgenticWorkspace is a Windows desktop app for working on code projects with AI coding agents. It puts Claude Code and Codex next to a file tree, an editor, real terminals, Git, GitHub and a visual merge tool in one compact, IDE-style window.
 
-AgenticWorkspace is a Windows desktop app for working on software projects with AI coding agents. It has a compact, IDE-style layout. It runs as one local process, with no backend and no website. Its data is stored locally in SQLite.
+It is meant for developers who work with coding agents in local Git repositories and want to review what changed, commit it and resolve conflicts in the same place.
 
-It is for developers on Windows 10/11 who use Claude Code or Codex. They can run the agents next to the project files, a real terminal, Git and GitHub, and a visual merge-conflict tool, all in one window.
+![AgenticWorkspace overview: an agent at work and the Merge Tool](docs/images/agenticworkspace-3200x1800.png)
 
-Windows is the only supported platform. Projects can live in Windows or in WSL. For WSL projects, the terminal, Git and agents run inside the selected distribution.
+![Main window with the file tree, a Claude Code session, the Changes panel and a terminal](docs/images/main-window.png)
 
-## Main features
+## Features
 
-- **Projects.** Open a local folder, create a new project, or clone a repository. Several projects can be open at once as tabs. Terminal and agent sessions of other projects keep running when you switch.
-- **File tree and editor.** Lazy file tree with Git status marks and colored file icons. The editor has syntax highlighting, `.editorconfig` indentation, and syntax checks for JSON, YAML and TOML. If a file changes outside the app, the app warns you and never overwrites it silently. The center area can be split into tab groups.
-- **Viewers.** Image preview, SVG as code and image, HTML page preview in a sandboxed tab, and a read-only SQLite database viewer with a table list, rows, schema and a read-only query tab.
-- **Terminal.** Real interactive terminals (ConPTY) with PowerShell, pwsh, cmd or WSL. Sessions can be moved between the center area and the bottom panel without restarting.
-- **AI agents.** Claude Code and Codex run in terminal tabs. For Windows projects there is also a **Chat** tab. It talks to your local `claude` through the Claude Agent SDK and shows permission requests and questions in the conversation. The app never approves a request on its own.
-- **Parallel tasks.** Each task gets its own Git branch and worktree, so several agents can work on one repository without mixing changes.
-- **Git.** Status, diffs, stage/unstage, commit of selected changes only, branches, fetch, pull, push, merge with a conflict preview, cherry-pick, revert, rebase, and a history view with a branch graph. The app never uses force push, `reset --hard` or `clean`. Git commands run without a shell.
-- **Merge tool.** A three-pane editor for text conflicts (left side, editable result, right side) with links between panes. It also handles other conflict kinds, such as modified vs. deleted and binary files. Saving a result, marking it resolved in Git, and finishing the operation are separate steps that you trigger.
-- **GitHub.** Sign in with OAuth device flow, a personal token, or the optional `gh` CLI. Tokens are stored in Windows Credential Manager. You can list and clone repositories, and open a branch, pull requests or Actions on github.com.
-- **Settings.** A modal settings window with search. Each setting shows its scope (application, project or environment) and the default value.
+**Agents**
 
-## Screenshots
+- Run Claude Code or Codex in a real terminal.
+- Use the Chat tab to talk to your local Claude Code through the Claude Agent SDK, with Markdown answers, tool calls, permission requests, model and effort selection and context usage.
+- See when an agent is waiting for you or has finished, including a Windows notification when the window is not in front.
+- Start a parallel task: a new branch in a separate Git worktree with its own agent or terminal session.
 
-The main window: project files on the left, a Claude Code session in the center, Git changes on the right, and a terminal at the bottom.
+**Projects and files**
 
-![AgenticWorkspace main window](docs/images/main-window.png)
+- Open, create or clone projects and keep several open as tabs.
+- Browse the file tree, search files and text, and edit with syntax highlighting.
+- Split the center area into tab groups.
+- Preview images, SVG and HTML pages, and browse SQLite databases read-only.
 
-## Installation
+**Git and GitHub**
 
-Release builds are published at:
+- Review staged, unstaged and untracked changes with diffs.
+- Commit selected files, manage branches, fetch, pull and push.
+- Browse history with a branch graph, and cherry-pick, revert or rebase.
+- Preview a merge for conflicts before running it.
+- Sign in to GitHub, list your repositories and clone them.
 
-https://github.com/danilojezernik/agentic-workspace-desktop-izdaje/releases
+**Merge tool**
 
-Installed release builds check that page for a newer version at startup and once a day. You choose when to install it, and you can turn the check off with **Automatic updates** in the settings.
+- Resolve conflicts in a three-pane view: one side, the result, the other side.
+- Take either side or both, edit the result by hand, undo and redo.
+- Handle modify/delete and binary conflicts.
+- Mark files resolved and continue or abort the merge, rebase or cherry-pick.
 
-Tools used by the app are not installed by it. Git is required for the Git features. Claude Code, Codex and `gh` are optional. The Tools screen shows which ones were found.
+**Terminal and appearance**
 
-## Build from source
+- Multiple PowerShell, cmd or WSL terminals.
+- Light and dark themes.
+- Interface in English and Slovenian.
 
-Requirements: Windows and Python 3.11 or newer. CI uses Python 3.12.
+## Requirements
+
+- Windows 10 or 11, with the Microsoft Edge WebView2 Runtime for the app window.
+- Git, for the Git features.
+- Claude Code and/or Codex, installed and signed in, to use the agents.
+- Optional: WSL, for projects that run inside a Linux distribution. The Chat tab is available only for Windows projects.
+- Optional: the GitHub CLI (`gh`), as one way to connect to GitHub.
+
+Other operating systems are not supported.
+
+## Install
+
+Releases are published at https://github.com/danilojezernik/agentic-workspace-desktop-izdaje/releases.
+
+## Run from source
+
+You need Python 3.11 or newer.
 
 ```
+git clone https://github.com/danilojezernik/AgenticWorkspace
+cd AgenticWorkspace
 python -m pip install -e .[dev]
-```
-
-Run the app:
-
-```
 python -m agenticworkspace
 ```
 
-Run the startup self-check (also used in CI):
+You can pass a project folder as an argument to open it. Use `--data-dir` to keep the app data somewhere other than the default `%APPDATA%\agentic-workspace`.
 
-```
-python -m agenticworkspace --smoke
-```
+### GitHub sign-in
 
-The `build` extra (`python -m pip install -e .[build]`) adds PyInstaller for packaging.
+You can sign in with a personal access token or through `gh`. Browser sign-in (OAuth device flow) also needs the Client ID of an OAuth app, set in Settings or in the `AW_GITHUB_CLIENT_ID` environment variable. The app does not read `.env` files; see `.env.template`.
 
 ## Tests and checks
 
@@ -67,22 +84,15 @@ python -m pytest -q
 python -m agenticworkspace --smoke
 ```
 
-CI runs the install command above and these three checks on `windows-latest`. See `.github/workflows/ci.yml`.
-
-## Configuration
-
-The interface is available in English and Slovenian. It follows the Windows display language, and you can change it in the settings.
-
-The app does not read `.env` files. The only environment variable you may want to set is `AW_GITHUB_CLIENT_ID`, the public client ID of an OAuth app used for browser sign-in. It is listed in `.env.template`. If it is empty, browser sign-in is not offered. You can still use a personal token or `gh`.
+`--smoke` starts the app without a window, requests the start page and exits. Some JavaScript tests are skipped when Node.js is not installed.
 
 ## Documentation
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): architecture and code layout
-- [AGENTS.md](AGENTS.md): notes for AI agents working on this code
-- [CONTRIBUTING.md](CONTRIBUTING.md): how to contribute
-- [SECURITY.md](SECURITY.md): reporting vulnerabilities
-- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
-- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [Code of conduct](CODE_OF_CONDUCT.md)
+- [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## License
 
